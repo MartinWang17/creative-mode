@@ -72,7 +72,7 @@ export async function reelReviewsLeft(): Promise<number> {
     .from("members")
     .select("*", { count: "exact", head: true })
     .eq("plan", "annual")
-    .gte("created_at", new Date(offer.cartOpens).toISOString());
+    .gte("created_at", new Date(offer.checkoutOpens).toISOString());
   if (error) return REEL_REVIEWS;
   return Math.max(0, REEL_REVIEWS - (count ?? 0));
 }
