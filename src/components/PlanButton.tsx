@@ -3,7 +3,7 @@ import { hasStripe } from "@/lib/env";
 import type { PlanId } from "@/lib/offer";
 
 // HTML for a plan card's button on the sales page. Posts to /api/checkout once the cart is open
-// (Dec 8, or earlier with CHECKOUT_OPEN=true); until then it shows the opening date.
+// (8:30am ET Dec 8 for the waitlist, or earlier for admins with CHECKOUT_OPEN=true); until then it shows the opening date.
 export function planButtonHtml(plan: PlanId, solid: boolean, isAdmin = false) {
   const cls = `pill label${solid ? " solid" : ""}`;
   const name = plan === "annual" ? "Join annual" : "Join monthly";

@@ -13,6 +13,9 @@ export const offer = {
   // Cart dates, Eastern time. Doors open Tue Dec 8 and close Sun Dec 13 (per Martin on Nov 4, pushed two weeks).
   // After the close nobody can join until the next launch (waitlist only), which uses the public prices.
   cartOpens: "2026-12-08T09:00:00-05:00",
+  // Waitlist early access (Martin, Nov 30): checkout works from 8:30am ET, 30 minutes before the public open.
+  // Only the waitlist gets the link (Kit email) before 9; the public site keeps saying 9am and switches at 9.
+  checkoutOpens: "2026-12-08T08:30:00-05:00",
   cartCloses: "2026-12-13T23:59:00-05:00",
   // Annual-only bonus. Shown on the sales page from day one since the Nov 19 offer lock (was a Dec 11 surprise).
   scriptPack: {
@@ -89,7 +92,7 @@ export const offer = {
 export function checkoutOpen(now = new Date(), isAdmin = false) {
   if (cartClosed(now)) return false;
   if (isAdmin && process.env.CHECKOUT_OPEN === "true") return true;
-  return now >= new Date(offer.cartOpens);
+  return now >= new Date(offer.checkoutOpens);
 }
 
 // Date only, ignoring CHECKOUT_OPEN: decides whether the home button goes to the waitlist page

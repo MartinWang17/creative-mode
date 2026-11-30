@@ -66,7 +66,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     .from("members")
     .select("*", { count: "exact", head: true })
     .eq("plan", "annual")
-    .gte("created_at", new Date(offer.cartOpens).toISOString());
+    .gte("created_at", new Date(offer.checkoutOpens).toISOString());
   const db = createAdminClient();
   const [{ data: taggedBreakdowns }, { data: sizeRows }, { count: active }, { count: total }, { count: waitlist }, { data: resources }, { data: survey }, { data: feedback }] = await Promise.all([
     db
