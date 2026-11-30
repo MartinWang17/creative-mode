@@ -93,3 +93,30 @@ export async function tagCount(name: string): Promise<number | null> {
     return null;
   }
 }
+
+// Buyers get tagged on purchase so the launch emails can target them: "buyer" plus "buyer-annual" or
+// "buyer-monthly" (only one plan tag at a time, so a monthly member who upgrades moves to buyer-annual).
+// Sandbox (test-mode) purchases get "test-buyer…" tags instead, so test runs never land in real segments.
+// Not added to the launch list or the freebie form: buying shouldn't trigger the free-breakdown email.
+export async function tagBuyerInKit(email: string, plan: "annual" | "monthly", live: boolean) {
+  if (!hasKit()) return;
+  const prefix = live ? "buyer" : "test-buyer";
+  const made: { subscriber?: { id: number } } = await kit("/subscribers", {
+    method: "POST",
+    body: JSON.stringify({ email_address: email }),
+  });
+  const subscriberId = made.subscriber?.id;
+  for (const t of [prefix, `${prefix}-${plan}`]) {
+    const id = (await tagId(t))!;
+    await kit(`/tags/${id}/subscribers`, { method: "POST", body: JSON.stringify({ email_address: email }) });
+  }
+  const other = `${prefix}-${plan === "annual" ? "monthly" : "annual"}`;
+  const otherId = subscriberId ? await tagId(other, false) : null;
+  if (otherId) {
+    try {
+      await kit(`/tags/${otherId}/subscribers/${subscriberId}`, { method: "DELETE" });
+    } catch {
+      // Not tagged with the other plan: nothing to remove.
+    }
+  }
+}

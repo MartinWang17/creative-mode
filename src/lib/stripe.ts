@@ -1,6 +1,7 @@
 import Stripe from "stripe";
 import { offer, type PlanId } from "@/lib/offer";
 import { createAdminClient } from "@/lib/supabase/server";
+import { tagBuyerInKit } from "@/lib/kit";
 
 let client: Stripe | null = null;
 export function getStripe() {
@@ -76,4 +77,14 @@ export async function syncSubscription(subscriptionId: string) {
       { onConflict: "email" },
     );
   if (error) throw error;
+
+  // Kit tag for the launch emails. A Kit hiccup must never block the membership itself.
+  const plan = item?.price.metadata.plan ?? (item?.price.recurring?.interval === "year" ? "annual" : "monthly");
+  if (["active", "trialing", "past_due"].includes(sub.status) && (plan === "annual" || plan === "monthly")) {
+    try {
+      await tagBuyerInKit(email, plan, sub.livemode);
+    } catch (err) {
+      console.error("kit buyer tag failed", sub.id, err);
+    }
+  }
 }
