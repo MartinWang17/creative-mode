@@ -56,6 +56,7 @@ export const offer = {
   ],
   // The free 3-part series behind /series (keyword GROW). An episode shows from its release time (Eastern);
   // until then its card is locked. Titles and video links can be changed in Admin; these titles are the fallback.
+  // "video" is a built-in fallback link, used when Admin has none saved.
   // "resource" is the free page that goes with the episode. Episode 3 has none: its call to action is
   // first access to Creator Breakdowns, which /series fills in from the cart dates.
   series: [
@@ -64,6 +65,7 @@ export const offer = {
       releases: "2026-12-02T00:00:00-05:00",
       drops: "Dec 2",
       title: "How I grew 224k followers in 30 days after plateauing for 6 months",
+      video: "https://www.youtube.com/watch?v=kMz8SMWzgfg",
       resource: { href: "/grow-1PLC1-free-resource", label: "Get the DO → WHY → HOW worksheet" },
     },
     {
@@ -80,7 +82,7 @@ export const offer = {
       title: "You're wasting 81% of your effort (here's how to fix it)",
       resource: null,
     },
-  ] as { n: number; releases: string; drops: string; title: string; resource: { href: string; label: string } | null }[],
+  ] as { n: number; releases: string; drops: string; title: string; video?: string; resource: { href: string; label: string } | null }[],
   // Shown on the Terms, Privacy and Refund pages and in the footer.
   contactEmail: "martin@joincreativemode.com",
   guarantee:
