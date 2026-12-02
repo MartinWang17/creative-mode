@@ -468,6 +468,11 @@ html:has(.cm){scroll-behavior:smooth}
 .cm .sr-ep h2{font-family:var(--sans);font-weight:700;font-size:clamp(20px,2.4vw,28px);line-height:1.2;margin:0;text-wrap:balance}
 .cm .sr-ep .vid-frame{width:100%;max-width:none;margin:0}
 .cm .sr-ep.locked{border-style:dashed;gap:10px}
+.cm .sr-ep.newest{border-color:var(--birch)}
+.cm .sr-new{display:inline-block;margin-left:10px;padding:2px 8px;background:var(--birch);color:var(--bedrock);letter-spacing:.12em;vertical-align:1px}
+.cm .sr-start{margin:-6px 0 0;color:var(--muted);font-size:15px}
+.cm .sr-start a{color:var(--birch);text-decoration:underline;text-underline-offset:3px}
+.cm .sr-ep{scroll-margin-top:24px}
 .cm .sr-ep.locked h2{color:var(--muted)}
 .cm .sr-ep.locked .eyebrow{color:var(--muted)}
 .cm .sr-gate{color:var(--birch);font-weight:600}

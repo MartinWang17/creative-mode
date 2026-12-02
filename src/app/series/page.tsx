@@ -127,10 +127,18 @@ export default async function SeriesPage({ searchParams }: { searchParams: Promi
 
       <section className="sr">
         <div className="wrap">
-          {out.map((e) => (
-            <article className="sr-ep" key={e.n} id={`episode-${e.n}`}>
-              <p className="label eyebrow">Episode {e.n}</p>
+          {out.map((e, i) => (
+            <article className={`sr-ep${i === 0 && out.length > 1 ? " newest" : ""}`} key={e.n} id={`episode-${e.n}`}>
+              <p className="label eyebrow">
+                Episode {e.n}
+                {i === 0 && out.length > 1 && <span className="sr-new">New</span>}
+              </p>
               <h2>{e.title}</h2>
+              {i === 0 && out.length > 1 && (
+                <p className="sr-start">
+                  New here? <a href="#episode-1">Episode 1 is the place to start ↓</a>
+                </p>
+              )}
               {unlocked ? (
                 <>
                   {e.embed ? (
