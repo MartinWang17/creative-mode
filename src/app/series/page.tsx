@@ -39,7 +39,7 @@ export default async function SeriesPage({ searchParams }: { searchParams: Promi
   const episodes = offer.series.map((e, i) => ({
     ...e,
     title: saved[i]?.title || e.title,
-    embed: saved[i]?.video ? videoEmbedUrl(saved[i].video) : null,
+    embed: videoEmbedUrl(saved[i]?.video || e.video || ""),
     out: now >= new Date(e.releases),
   }));
   const out = episodes.filter((e) => e.out).reverse(); // newest first
