@@ -73,6 +73,7 @@ export const offer = {
       releases: "2026-12-04T00:00:00-05:00",
       drops: "Dec 4",
       title: "How to Get More Views Than You Deserve (My 6-Lever Framework)",
+      video: "https://www.youtube.com/watch?v=YL7OYTaKjuk",
       resource: { href: "/grow-1PLC2-free-resource", label: "Get the Idea Filter" },
     },
     {
