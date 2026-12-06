@@ -3,7 +3,7 @@ import Shell from "@/components/Shell";
 import { hasSupabase } from "@/lib/env";
 import { getViewer } from "@/lib/members";
 import { createAdminClient } from "@/lib/supabase/server";
-import { SIZES } from "@/lib/tags";
+import { DIFFICULTIES, SIZES } from "@/lib/tags";
 import { joinHref, offer } from "@/lib/offer";
 import LibraryGrid from "@/components/LibraryGrid";
 
@@ -26,9 +26,9 @@ type Row = {
 export default async function LibraryPage({
   searchParams,
 }: {
-  searchParams: Promise<{ format?: string; size?: string }>;
+  searchParams: Promise<{ format?: string; size?: string; level?: string }>;
 }) {
-  const { format: picked, size: pickedSize } = await searchParams;
+  const { format: picked, size: pickedSize, level: pickedLevel } = await searchParams;
   const viewer = await getViewer();
   let rows: Row[] = [];
   if (hasSupabase()) {
@@ -62,12 +62,19 @@ export default async function LibraryPage({
   rows = rows.filter((r) => !offer.retiredBreakdowns.includes(r.slug));
   const formats = [...new Set(rows.map((r) => r.format).filter((f): f is string => !!f))].sort();
   const sizes = SIZES.filter((z) => rows.some((r) => r.size === z));
-  const shown = rows.filter((r) => (!picked || r.format === picked) && (!pickedSize || r.size === pickedSize));
-  // Filter links keep the other filter that's already picked.
-  const href = (f?: string, z?: string) => {
+  const levels = DIFFICULTIES.filter((d) => rows.some((r) => r.difficulty === d));
+  const shown = rows.filter(
+    (r) =>
+      (!picked || r.format === picked) &&
+      (!pickedSize || r.size === pickedSize) &&
+      (!pickedLevel || r.difficulty === pickedLevel),
+  );
+  // Filter links keep the other filters that are already picked.
+  const href = (f?: string, z?: string, l: string | undefined = pickedLevel) => {
     const q = new URLSearchParams();
     if (f) q.set("format", f);
     if (z) q.set("size", z);
+    if (l) q.set("level", l);
     const qs = q.toString();
     return qs ? `/library?${qs}` : "/library";
   };
@@ -117,10 +124,23 @@ export default async function LibraryPage({
           ))}
         </div>
       )}
+      {levels.length > 0 && (
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="label mr-1 text-xs text-chalk/50">Difficulty</span>
+          <Link href={href(picked, pickedSize, undefined)} className={chip(!pickedLevel)}>
+            All
+          </Link>
+          {levels.map((d) => (
+            <Link key={d} href={href(picked, pickedSize, d)} className={chip(pickedLevel === d)}>
+              {d}
+            </Link>
+          ))}
+        </div>
+      )}
       <LibraryGrid
         rows={shown}
         hasAccess={!!viewer?.hasAccess}
-        empty={picked || pickedSize ? "No breakdowns match that yet." : "No breakdowns published yet."}
+        empty={picked || pickedSize || pickedLevel ? "No breakdowns match that yet." : "No breakdowns published yet."}
       />
     </Shell>
   );

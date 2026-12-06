@@ -1,3 +1,4 @@
+import { DIFFICULTIES } from "@/lib/tags";
 import { revalidatePath } from "next/cache";
 import Link from "next/link";
 import { headers } from "next/headers";
@@ -43,7 +44,6 @@ const FORMAT_SUGGESTIONS = [
   "Voiceover",
   "Screen tutorial",
 ];
-const DIFFICULTIES = ["Beginner", "Intermediate", "Advanced"];
 
 // Martin's page: upload a breakdown, publish or unpublish it, see member counts.
 export default async function AdminPage({ searchParams }: { searchParams: Promise<{ kit?: string; upload?: string; msg?: string; comp?: string; cmsg?: string; settings?: string }> }) {
