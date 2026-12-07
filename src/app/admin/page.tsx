@@ -752,8 +752,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <section className="mt-14">
         <h2 className="label text-sm">Add a resource</h2>
         <p className="mt-2 max-w-2xl text-sm text-chalk/60">
-          Training videos: paste a YouTube (unlisted), Vimeo or Loom link. PDFs and zips: upload the file. Members only
-          ever get short-lived links, so files stay private.
+          Training videos: paste a YouTube (unlisted), Vimeo or Loom link. PDFs and zips: upload the file. Playbooks
+          and checklists made as an .html page: upload the .html and it opens right on the site (with the video above it
+          if you add a link too). Members only ever get short-lived links, so files stay private.
         </p>
         <div className="mt-4">
           <ResourceForm />

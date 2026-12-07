@@ -77,7 +77,7 @@ export default function ResourceForm({ existing, onDone }: { existing?: Existing
         wide
       />
       <label className="label text-xs text-chalk/60">
-        File (PDF, zip, Notion export…)
+        File (PDF, zip, or an .html page that opens on the site)
         <input type="file" name="file" className={fileCls} />
       </label>
       <label className="label text-xs text-chalk/60">

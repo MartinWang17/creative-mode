@@ -4,7 +4,8 @@ import { notFound, redirect } from "next/navigation";
 import Shell from "@/components/Shell";
 import { hasSupabase } from "@/lib/env";
 import { getViewer } from "@/lib/members";
-import { canOpen, embedUrl, getResource, isVideoFile, signedUrl, visible } from "@/lib/resources";
+import BreakdownFrame from "@/components/BreakdownFrame";
+import { canOpen, embedUrl, getResource, isHtmlFile, isVideoFile, signedUrl, visible } from "@/lib/resources";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +22,7 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
   const embed = embedUrl(r.link);
   const video = isVideoFile(r.storage_path) ? await signedUrl(r.storage_path, 60 * 60 * 3) : null;
   const fileName = r.storage_path?.split("/").pop() ?? null;
+  const page = isHtmlFile(r.storage_path);
 
   return (
     <Shell viewer={viewer}>
@@ -49,7 +51,7 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
       )}
 
       <div className="mt-8 flex flex-wrap gap-4">
-        {r.storage_path && !video && (
+        {r.storage_path && !video && !page && (
           <a
             href={`/api/resources/${r.slug}`}
             className="label rounded-full border-2 border-birch bg-birch px-6 py-4 text-sm text-bedrock hover:bg-chalk"
@@ -68,6 +70,11 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
           </a>
         )}
       </div>
+      {page && (
+        <div className="-mx-6 mt-10 sm:mx-0">
+          <BreakdownFrame src={`/api/resources/${r.slug}?view=1`} title={r.title} />
+        </div>
+      )}
     </Shell>
   );
 }

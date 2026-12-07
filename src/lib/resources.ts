@@ -79,6 +79,11 @@ export function isVideoFile(path: string | null) {
   return !!path && /\.(mp4|webm|mov|m4v)$/i.test(path);
 }
 
+// Pages made as HTML (playbooks, checklists) open on the site instead of downloading.
+export function isHtmlFile(path: string | null) {
+  return !!path && /\.html?$/i.test(path);
+}
+
 export function releaseLabel(iso: string | null) {
   if (!iso) return null;
   return new Date(iso).toLocaleString("en-US", {
