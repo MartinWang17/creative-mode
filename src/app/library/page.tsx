@@ -156,13 +156,13 @@ export default async function LibraryPage({
       {upgradeSavings > 0 && (
         <div className="mt-16 border-2 border-birch p-6 sm:p-8">
           <p className="label text-sm text-birch">Upgrade to annual</p>
-          <p className="font-display mt-3 text-4xl leading-none sm:text-5xl">
-            Save ${(upgradeSavings / 100).toFixed(2)} over the next year
-          </p>
+          <p className="font-display mt-3 text-4xl leading-none sm:text-5xl">Enjoying the breakdowns?</p>
           <p className="mt-4 max-w-2xl text-chalk/85">
-            Switch to annual and you also unlock the <b className="text-chalk">Trial Reels Playbook</b>, the system I
-            use to 10x my best performers once one goes viral, plus the <b className="text-chalk">Hook Vault</b> and
-            the <b className="text-chalk">Script Pack</b> to speed up the whole process.
+            Gift yourself a full year of them and stay committed to improving 1% every week. You&apos;ll save{" "}
+            <b className="text-birch">${(upgradeSavings / 100).toFixed(2)}</b> over the year, and you unlock the{" "}
+            <b className="text-chalk">Trial Reels Playbook</b>, the system I use to 10x my best performers once one
+            goes viral, plus the <b className="text-chalk">Hook Vault</b> and the <b className="text-chalk">Script
+            Pack</b> to speed up the whole process.
           </p>
           <Link
             href="/account/upgrade"
