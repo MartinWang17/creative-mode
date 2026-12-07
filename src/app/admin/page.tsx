@@ -371,9 +371,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           <option key={f} value={f} />
         ))}
       </datalist>
+      <p className="label mt-12 text-xs text-chalk/50">Click a section to open it</p>
 
-      <section className="mt-14">
-        <h2 className="label text-sm">Upload a breakdown</h2>
+      <Section title="Upload a breakdown" open={!!uploadStatus}>
         {uploadStatus && (
           <p
             className={`mt-4 max-w-2xl border-2 p-4 text-sm ${uploadStatus === "ok" ? "border-birch text-birch" : "border-oak text-chalk"}`}
@@ -427,10 +427,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             Upload as draft
           </button>
         </form>
-      </section>
+      </Section>
 
-      <section className="mt-14">
-        <h2 className="label text-sm">Breakdowns</h2>
+      <Section title="Breakdowns" count={(breakdowns ?? []).length}>
         <ul className="mt-4 divide-y-2 divide-oak border-y-2 border-oak">
           {((breakdowns ?? []) as Row[]).map((b) => (
             <li key={b.slug} className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
@@ -519,10 +518,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           ))}
           {(breakdowns ?? []).length === 0 && <li className="py-4 text-chalk/60">Nothing uploaded yet.</li>}
         </ul>
-      </section>
+      </Section>
 
-      <section id="launch" className="mt-14 scroll-mt-24">
-        <h2 className="label text-sm">Launch switches (sales page)</h2>
+      <Section id="launch" title="Launch switches (sales page)" open={!!settingsStatus}>
         {settingsStatus === "missing" && (
           <p className="mt-3 border-2 border-oak p-3 text-sm text-chalk/80">
             Couldn&apos;t save: the site_settings table isn&apos;t in Supabase yet. Run the site_settings part of
@@ -607,10 +605,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             <button className="label mt-2 border-2 border-birch px-4 py-2 text-sm text-birch hover:bg-forest">Save quotes</button>
           </form>
         </div>
-      </section>
+      </Section>
 
-      <section className="mt-14">
-        <h2 className="label text-sm">Paid members (from Stripe)</h2>
+      <Section title="Paid members (from Stripe)" count={(paid ?? []).length}>
         <p className="mt-2 max-w-2xl text-sm text-chalk/60">
           Everyone who has gone through checkout. Status comes from Stripe.
           {testMode
@@ -642,10 +639,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           ))}
           {(paid ?? []).length === 0 && <li className="py-3 text-chalk/60">Nobody yet.</li>}
         </ul>
-      </section>
+      </Section>
 
-      <section className="mt-14">
-        <h2 className="label text-sm">Give a free membership</h2>
+      <Section title="Give a free membership" count={(comps ?? []).length} open={!!compStatus}>
         <p className="mt-2 max-w-2xl text-sm text-chalk/70">
           For featured creators or anyone you want to gift. They get full member access with no payment, and it
           ends on its own after the months you pick.
@@ -694,10 +690,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             })}
           </ul>
         )}
-      </section>
+      </Section>
 
-      <section className="mt-14">
-        <h2 className="label text-sm">Breakdown feedback (private)</h2>
+      <Section title="Breakdown feedback (private)" count={(feedback ?? []).length}>
         <p className="mt-2 text-sm text-chalk/60">
           From the box under free breakdowns. Only you see this.{" "}
           {(["love", "good", "meh"] as const).map((k) => `${ratingEmoji[k]} ${(feedback ?? []).filter((f) => f.rating === k).length}`).join("  ·  ")}{" "}
@@ -726,10 +721,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           )}
           {!feedbackMissing && (feedback ?? []).length === 0 && <li className="py-4 text-chalk/60">No feedback yet.</li>}
         </ul>
-      </section>
+      </Section>
 
-      <section className="mt-14">
-        <h2 className="label text-sm">Survey answers</h2>
+      <Section title="Survey answers" count={(survey ?? []).length}>
         <p className="mt-2 text-sm text-chalk/60">
           Link for emails: https://www.joincreativemode.com/survey?email=&#123;&#123; subscriber.email_address &#125;&#125;
         </p>
@@ -752,11 +746,10 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           )}
           {!surveyMissing && (survey ?? []).length === 0 && <li className="py-4 text-chalk/60">No answers yet.</li>}
         </ul>
-      </section>
+      </Section>
 
-      <section className="mt-14" id="votes">
+      <Section id="votes" title="Creator votes">
         <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <h2 className="label text-sm">Creator votes</h2>
           <a href="/admin/votes" className="label text-xs text-birch hover:text-chalk">
             See this month&apos;s votes →
           </a>
@@ -764,11 +757,10 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         <p className="mt-2 max-w-2xl text-sm text-chalk/60">
           Members vote once a month at /vote for the creator they want broken down next. Only you see the counts.
         </p>
-      </section>
+      </Section>
 
-      <section className="mt-14" id="reel-reviews">
+      <Section id="reel-reviews" title="Reel reviews" count={reviewsWaiting.length} countLabel="waiting">
         <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <h2 className="label text-sm">Reel reviews</h2>
           <a href="/admin/reel-reviews" className="label text-xs text-birch hover:text-chalk">
             Download reel reviews (CSV)
           </a>
@@ -806,10 +798,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           ))}
           {!reviewsMissing && reviews.length === 0 && <li className="py-4 text-chalk/60">No Reels sent yet.</li>}
         </ul>
-      </section>
+      </Section>
 
-      <section className="mt-14">
-        <h2 className="label text-sm">Add a resource</h2>
+      <Section title="Add a resource">
         <p className="mt-2 max-w-2xl text-sm text-chalk/60">
           Training videos: paste a YouTube (unlisted), Vimeo or Loom link. PDFs and zips: upload the file. Playbooks
           and checklists made as an .html page: upload the .html and it opens right on the site (with the video above it
@@ -818,10 +809,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         <div className="mt-4">
           <ResourceForm />
         </div>
-      </section>
+      </Section>
 
-      <section className="mt-14">
-        <h2 className="label text-sm">Resources</h2>
+      <Section title="Resources" count={(resources ?? []).length}>
         <ul className="mt-4 divide-y-2 divide-oak border-y-2 border-oak">
           {((resources ?? []) as Resource[]).map((r) => (
             <li key={r.id} className="py-4">
@@ -876,7 +866,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           ))}
           {(resources ?? []).length === 0 && <li className="py-4 text-chalk/60">No resources yet.</li>}
         </ul>
-      </section>
+      </Section>
     </Shell>
   );
 }
@@ -900,6 +890,41 @@ function toLocalInput(iso: string | null) {
 
 const inputCls =
   "mt-2 block w-full border-2 border-oak bg-bedrock px-3 py-2 font-sans text-base normal-case tracking-normal text-chalk outline-none focus:border-birch";
+
+// Each admin area folds into a dropdown so the page isn't one long list. Native <details>, no JS.
+function Section({
+  id,
+  title,
+  count,
+  countLabel,
+  open,
+  children,
+}: {
+  id?: string;
+  title: string;
+  count?: number;
+  countLabel?: string;
+  open?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <details id={id} open={open} className="group mt-4 scroll-mt-24 border-2 border-oak open:border-birch">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 hover:bg-forest/40 [&::-webkit-details-marker]:hidden">
+        <span className="label text-sm">{title}</span>
+        <span className="flex items-center gap-4">
+          {count !== undefined && (
+            <span className="label text-xs text-chalk/60">
+              {count}
+              {countLabel ? ` ${countLabel}` : ""}
+            </span>
+          )}
+          <span aria-hidden="true" className="text-birch transition-transform group-open:rotate-180">▾</span>
+        </span>
+      </summary>
+      <div className="border-t-2 border-oak px-5 pb-6 pt-2">{children}</div>
+    </details>
+  );
+}
 
 function Stat({ value, label }: { value: number | string; label: string }) {
   return (
