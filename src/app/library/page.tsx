@@ -4,7 +4,7 @@ import { hasSupabase } from "@/lib/env";
 import { getViewer } from "@/lib/members";
 import { createAdminClient } from "@/lib/supabase/server";
 import { DIFFICULTIES, SIZES } from "@/lib/tags";
-import { joinHref, offer } from "@/lib/offer";
+import { foundingPricing, joinHref, offer } from "@/lib/offer";
 import LibraryGrid from "@/components/LibraryGrid";
 
 export const dynamic = "force-dynamic";
@@ -83,6 +83,17 @@ export default async function LibraryPage({
       active ? "border-birch bg-forest text-birch" : "border-oak text-chalk/70 hover:text-chalk"
     }`;
 
+  // Monthly members get an upgrade nudge at the bottom: a year of their monthly price vs. annual today.
+  const m = viewer?.member;
+  const isMonthly =
+    m?.plan === "monthly" && m.status != null && ["active", "trialing", "past_due"].includes(m.status);
+  const monthlyPlan = offer.plans.find((p) => p.id === "monthly")!;
+  const annualPlan = offer.plans.find((p) => p.id === "annual")!;
+  const upgradeSavings = isMonthly
+    ? 12 * (m.founding ? monthlyPlan.founding.cents : monthlyPlan.public.cents) -
+      (foundingPricing() ? annualPlan.founding.cents : annualPlan.public.cents)
+    : 0;
+
   return (
     <Shell viewer={viewer}>
       <div className="pt-10">
@@ -142,6 +153,26 @@ export default async function LibraryPage({
         hasAccess={!!viewer?.hasAccess}
         empty={picked || pickedSize || pickedLevel ? "No breakdowns match that yet." : "No breakdowns published yet."}
       />
+      {upgradeSavings > 0 && (
+        <div className="mt-16 border-2 border-birch p-6 sm:p-8">
+          <p className="label text-sm text-birch">Upgrade to annual</p>
+          <p className="font-display mt-3 text-4xl leading-none sm:text-5xl">
+            Save ${(upgradeSavings / 100).toFixed(2)} over the next year
+          </p>
+          <p className="mt-4 max-w-2xl text-chalk/85">
+            Switch to annual and you also unlock the <b className="text-chalk">Trial Reels Playbook</b>, the system I
+            use to 10x my best performers once one goes viral, plus the <b className="text-chalk">Hook Vault</b> and
+            the <b className="text-chalk">Script Pack</b> to speed up the whole process.
+          </p>
+          <Link
+            href="/account/upgrade"
+            className="label mt-6 inline-block rounded-full border-2 border-birch bg-birch px-6 py-4 text-sm text-bedrock hover:bg-chalk"
+          >
+            See the upgrade →
+          </Link>
+          <p className="mt-3 text-sm text-chalk/60">You&apos;ll see the exact amount before anything is charged.</p>
+        </div>
+      )}
     </Shell>
   );
 }
