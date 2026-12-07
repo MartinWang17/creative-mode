@@ -60,6 +60,13 @@ export default async function WelcomePage({ searchParams }: { searchParams: Sear
             </span>
           </li>
         </ol>
+        <p className="mt-6 text-chalk/75">
+          <b className="text-birch">Joined annual?</b> Send me the Reel you want reviewed from{" "}
+          <Link href="/reel-review" className="text-birch underline">
+            Get your Reel reviewed
+          </Link>{" "}
+          once you&apos;re logged in. Or just reply to your welcome email with the link.
+        </p>
         <Link
           href="/login"
           className="label mt-8 inline-block rounded-full border-2 border-chalk px-6 py-4 text-sm text-chalk hover:bg-chalk hover:text-bedrock"

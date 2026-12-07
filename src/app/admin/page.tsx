@@ -15,6 +15,8 @@ import { SIZES } from "@/lib/tags";
 import { offer } from "@/lib/offer";
 import { getSettings, setSetting, videoEmbedUrl } from "@/lib/settings";
 import { deleteResource, toggleResource } from "./resources/actions";
+import { markReelReview } from "./reel-reviews/actions";
+import { allReviews, firstHundredEmails } from "@/lib/reel-reviews";
 
 export const dynamic = "force-dynamic";
 
@@ -81,6 +83,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     db.from("survey_responses").select("id, email, followers, answer, created_at").order("created_at", { ascending: false }).limit(200),
     db.from("breakdown_feedback").select("id, slug, rating, answer, email, created_at").order("created_at", { ascending: false }).limit(200),
   ]);
+  const [{ rows: reviews, missing: reviewsMissing }, firstHundred] = await Promise.all([allReviews(), firstHundredEmails()]);
+  const reviewsWaiting = reviews.filter((r) => r.status !== "done");
+  const reviewsDone = reviews.filter((r) => r.status === "done");
   const feedbackMissing = !feedback;
   const ratingEmoji: Record<string, string> = { meh: "😕", good: "🙂", love: "🤩" };
   const [kitLaunch, kitFree, kitFormats, kitSeries] = await Promise.all([
@@ -746,6 +751,48 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             </li>
           )}
           {!surveyMissing && (survey ?? []).length === 0 && <li className="py-4 text-chalk/60">No answers yet.</li>}
+        </ul>
+      </section>
+
+      <section className="mt-14" id="reel-reviews">
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <h2 className="label text-sm">Reel reviews</h2>
+          <a href="/admin/reel-reviews" className="label text-xs text-birch hover:text-chalk">
+            Download reel reviews (CSV)
+          </a>
+        </div>
+        <p className="mt-2 max-w-2xl text-sm text-chalk/60">
+          {reviewsWaiting.length} waiting · {reviewsDone.length} done. Annual members send these from /reel-review. Oldest
+          first. &ldquo;Not in first 100&rdquo; means they joined after the first 100 annual members, so it&apos;s your call.
+        </p>
+        <ul className="mt-4 divide-y-2 divide-oak border-y-2 border-oak">
+          {reviewsMissing && (
+            <li className="py-4 text-sm text-red-300">
+              The reel_reviews table is missing in Supabase. Run the Reel reviews SQL block in Supabase.
+            </li>
+          )}
+          {[...reviewsWaiting, ...reviewsDone].map((r) => (
+            <li key={r.id} className={`flex flex-wrap items-start justify-between gap-4 py-4 ${r.status === "done" ? "opacity-50" : ""}`}>
+              <div className="min-w-0">
+                <a href={r.reel_url} target="_blank" rel="noreferrer" className="break-all text-chalk underline-offset-4 hover:underline">
+                  {r.reel_url}
+                </a>
+                {r.question && <p className="mt-1 text-chalk/80">&ldquo;{r.question}&rdquo;</p>}
+                <p className="mt-1 text-xs text-chalk/50">
+                  {r.email} · {new Date(r.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+                  {!firstHundred.has(r.email) && <span className="ml-2 text-birch">Not in first 100</span>}
+                </p>
+              </div>
+              <form action={markReelReview}>
+                <input type="hidden" name="id" value={r.id} />
+                <input type="hidden" name="done" value={r.status === "done" ? "false" : "true"} />
+                <button type="submit" className="label rounded-full border-2 border-oak px-4 py-2 text-xs text-chalk hover:border-birch">
+                  {r.status === "done" ? "Done ✓ (undo)" : "Mark done"}
+                </button>
+              </form>
+            </li>
+          ))}
+          {!reviewsMissing && reviews.length === 0 && <li className="py-4 text-chalk/60">No Reels sent yet.</li>}
         </ul>
       </section>
 

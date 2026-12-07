@@ -97,3 +97,16 @@ create table if not exists public.site_settings (
   updated_at timestamptz not null default now()
 );
 alter table public.site_settings enable row level security;
+
+-- Reel reviews: annual members send one Reel for Martin to review (first 100 annual members, before Jan 1, 2027).
+create table if not exists public.reel_reviews (
+  id uuid primary key default gen_random_uuid(),
+  email text not null,
+  reel_url text not null,
+  question text,
+  status text not null default 'waiting',
+  created_at timestamptz not null default now(),
+  done_at timestamptz
+);
+create index if not exists reel_reviews_email_idx on public.reel_reviews (email);
+alter table public.reel_reviews enable row level security;
