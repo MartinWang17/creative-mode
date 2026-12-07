@@ -110,3 +110,17 @@ create table if not exists public.reel_reviews (
 );
 create index if not exists reel_reviews_email_idx on public.reel_reviews (email);
 alter table public.reel_reviews enable row level security;
+
+-- Vote for your creator: one private vote per member per month (month in Eastern time, e.g. 2026-12).
+-- Members can change or remove their vote that month. Only Admin sees the counts.
+create table if not exists public.creator_votes (
+  id uuid primary key default gen_random_uuid(),
+  email text not null,
+  month text not null,
+  handle text not null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (email, month)
+);
+create index if not exists creator_votes_month_idx on public.creator_votes (month);
+alter table public.creator_votes enable row level security;

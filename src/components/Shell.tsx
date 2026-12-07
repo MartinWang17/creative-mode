@@ -9,7 +9,7 @@ export default function Shell({
   wide = false,
 }: {
   children: React.ReactNode;
-  viewer?: { email: string; isAdmin: boolean } | null;
+  viewer?: { email: string; isAdmin: boolean; hasAccess?: boolean } | null;
   // Full-width main area with no side padding (used by the breakdown viewer).
   wide?: boolean;
 }) {
@@ -24,6 +24,11 @@ export default function Shell({
           <Link href="/resources" className="hover:text-chalk">
             Resources
           </Link>
+          {viewer?.hasAccess && (
+            <Link href="/vote" className="hover:text-chalk">
+              Vote
+            </Link>
+          )}
           {viewer ? (
             <>
               {viewer.isAdmin && (

@@ -754,6 +754,18 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         </ul>
       </section>
 
+      <section className="mt-14" id="votes">
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <h2 className="label text-sm">Creator votes</h2>
+          <a href="/admin/votes" className="label text-xs text-birch hover:text-chalk">
+            See this month&apos;s votes →
+          </a>
+        </div>
+        <p className="mt-2 max-w-2xl text-sm text-chalk/60">
+          Members vote once a month at /vote for the creator they want broken down next. Only you see the counts.
+        </p>
+      </section>
+
       <section className="mt-14" id="reel-reviews">
         <div className="flex flex-wrap items-baseline justify-between gap-4">
           <h2 className="label text-sm">Reel reviews</h2>
