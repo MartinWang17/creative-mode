@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import type Stripe from "stripe";
 import { getStripe, syncSubscription } from "@/lib/stripe";
+import { sendWelcomeEmail } from "@/lib/welcome-email";
 
 // Stripe calls this whenever a subscription starts, changes or ends.
 export async function POST(request: NextRequest) {
@@ -18,6 +19,12 @@ export async function POST(request: NextRequest) {
       const session = event.data.object;
       if (session.mode === "subscription" && typeof session.subscription === "string") {
         await syncSubscription(session.subscription);
+        // A welcome email that fails must never fail the webhook (Stripe would retry and the member is already saved).
+        try {
+          await sendWelcomeEmail(session);
+        } catch (err) {
+          console.error("welcome email failed", session.id, err);
+        }
       }
       break;
     }
