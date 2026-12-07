@@ -65,7 +65,7 @@ export default async function WelcomePage({ searchParams }: { searchParams: Sear
           <Link href="/reel-review" className="text-birch underline">
             Get your Reel reviewed
           </Link>{" "}
-          once you&apos;re logged in. Or just reply to your welcome email with the link.
+          once you&apos;re logged in.
         </p>
         <Link
           href="/login"
