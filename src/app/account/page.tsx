@@ -50,16 +50,14 @@ export default async function AccountPage({
             <p className="label text-sm text-birch">Upgrade to annual</p>
             <p className="mt-3 text-chalk/85">
               Switch to {annualPrice}/year{foundingPricing() ? ", the founding price, locked for life" : ""}, and get
-              the annual bonuses (the Hook Vault, the Trial Reels Playbook and the Script Pack). You pay for the year today, minus credit for the rest of this month.
+              the annual bonuses (the Hook Vault, the Trial Reels Playbook and the Script Pack). You&apos;ll see the exact amount and confirm before anything is charged.
             </p>
-            <form action="/api/upgrade" method="post" className="mt-5">
-              <button
-                type="submit"
-                className="label rounded-full border-2 border-birch bg-birch px-6 py-4 text-sm text-bedrock hover:bg-chalk"
-              >
-                Upgrade to annual · {annualPrice}/yr
-              </button>
-            </form>
+            <Link
+              href="/account/upgrade"
+              className="label mt-5 inline-block rounded-full border-2 border-birch bg-birch px-6 py-4 text-sm text-bedrock hover:bg-chalk"
+            >
+              See the upgrade · {annualPrice}/yr
+            </Link>
           </div>
         )}
 
