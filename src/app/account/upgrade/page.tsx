@@ -49,7 +49,8 @@ export default async function ConfirmUpgradePage({
               : "None"}
           </Row>
           <Row label="Charged today">
-            <b className="text-birch">{money(preview.amountDue, preview.currency)}</b> to the card on file
+            <b className="text-birch">{money(preview.amountDue, preview.currency)}</b> to{" "}
+            {preview.card ? `your ${preview.card.brand} ending ${preview.card.last4}` : "the card you joined with"}
           </Row>
           {renews && <Row label="Renews">{renews}, then once a year until you cancel</Row>}
         </dl>
