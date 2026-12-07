@@ -17,7 +17,8 @@ export const metadata: Metadata = {
 };
 
 const NOTES: Record<string, string> = {
-  joined: "You're on the list. You'll get the link the moment doors open.",
+  joined:
+    "You're on the list. You'll get the link at 8:30am ET on Dec 8, 30 minutes before everyone else.",
   invalid: "That email doesn't look right. Try again?",
   error: "Something went wrong. Try again in a minute.",
 };
@@ -89,6 +90,10 @@ export default async function WaitlistPage({
                 </div>
               </div>
               <p className="when">Tuesday, December 8. 9am Eastern.</p>
+              <p className="when">
+                <strong>Waitlist gets in at 8:30am ET</strong>, 30 minutes
+                before everyone else.
+              </p>
             </>
           )}
           {!joined && (
@@ -121,8 +126,8 @@ export default async function WaitlistPage({
             <p className="wl-note">{note}</p>
           ) : (
             <p className="wl-note muted">
-              Drop your email and I&apos;ll send you the link the moment doors
-              open.
+              Waitlist gets in at 8:30am ET, 30 minutes before everyone else.
+              Drop your email and I&apos;ll send you the link.
             </p>
           )}
           {joined && (
