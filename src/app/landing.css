@@ -485,3 +485,16 @@ html:has(.cm){scroll-behavior:smooth}
 .cm .sr-again{margin-top:18px;color:var(--muted)}
 .cm .sr-again summary{cursor:pointer;color:var(--birch);font-weight:600;width:fit-content}
 .cm .sr-again .wl-form{margin-top:14px}
+
+/* Student result under the proof stats */
+.cm .proof .student{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+.cm .proof .student h3{margin:8px 0 10px;font-size:clamp(22px,3vw,30px);line-height:1.2;color:var(--chalk);text-wrap:balance}
+.cm .proof .student img{display:block;width:100%;height:auto;margin-top:24px;border:1px solid var(--line);border-radius:6px}
+
+/* Plan cards: who it's for + what's included */
+.cm .plan .plan-for{margin:18px 0 0;color:var(--chalk);font-size:16px;line-height:1.45;font-weight:500}
+.cm .plan .incl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+.cm .plan .incl li{position:relative;padding-left:26px;color:var(--chalk);font-size:15px;line-height:1.4}
+.cm .plan .incl li::before{content:"\2713";position:absolute;left:0;top:0;color:var(--birch);font-weight:700}
+.cm .plan .incl li.no{color:var(--faint)}
+.cm .plan .incl li.no::before{content:"\2715";color:var(--faint)}

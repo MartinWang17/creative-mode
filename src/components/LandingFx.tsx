@@ -275,9 +275,9 @@ export default function LandingFx({ deadline }: { deadline?: string }) {
         [["It will take you ", 0], ["half an hour", 1], [" to learn it.", 0]],
       ]),
       makeScene("scene-price", [
-        [["It's not going to be ", 0], ["$200.", 1]],
-        [["It's not going to be ", 0], ["$100.", 1]],
-        [["It's not even going to be ", 0], ["$50.", 1]],
+        [["It's not going to be ", 0], ["$5,000.", 1]],
+        [["It's not even going to be ", 0], ["$500.", 1]],
+        [["Screw it. It's not even going to be ", 0], ["$200.", 1]],
         [["It's going to be ", 0], ["JUST $20", 1], [" a month.", 0]],
       ]),
     ].filter(Boolean) as Array<() => void>;

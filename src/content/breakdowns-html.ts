@@ -98,6 +98,12 @@ export const breakdownsHtml = `<div class="wrap topbar">
       <div class="stat"><b>7.8x</b><small>the account size</small></div>
       <div class="stat"><b>0</b><small>courses. Just patterns from other niches</small></div>
     </div>
+    <div class="student">
+      <p class="label eyebrow">Not just me</p>
+      <h3>Lukas usually got around 2K views. Then he used the method.</h3>
+      <p class="lead">His first Reel built on a pattern from a breakdown hit 886K views. A few days later, the same pattern did it again: 1.1M.</p>
+      <img src="/landing/lukas-results.jpg" alt="Lukas's usual Reels at around 2K views, then two Reels at 886K and 1.1M views" width="1500" height="1005" loading="lazy">
+    </div>
   </div>
 </section>
 
@@ -234,7 +240,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
     <div class="wrap">
       <p class="label eyebrow">Okay but</p>
       <h2 class="omg-h">OMG this sounds SO good ✨ But how much is this going to cost?</h2>
-      <p class="lead" style="margin:-14px 0 26px">I want this to be accessible to everyone.</p>
+      <p class="lead" style="margin:-14px 0 26px">I spent over $5,000 on courses that didn&rsquo;t work. I want this to be accessible to everyone.</p>
       <p class="step label"></p>
       <div class="lines" aria-live="polite"></div>
     </div>
@@ -296,7 +302,13 @@ export const breakdownsHtml = `<div class="wrap topbar">
         <p class="price">$197<small>/year</small></p>
         <p class="permo">That&rsquo;s $16.42/mo · 2 months free</p>
         <p class="lock">$197 locked forever. $267 after Sunday.</p>
-        <p class="bonus">Includes every annual-only bonus: the Hook Vault, the Trial Reels Playbook and the Script Pack.</p>
+        <p class="plan-for">For when you&rsquo;re committed to 1 full year of learning and growth.</p>
+        <ul class="incl">
+          <li>Everything in monthly</li>
+          <li>Bonus 3: The Hook Vault</li>
+          <li>Bonus 4: The Trial Reels Playbook</li>
+          <li>Bonus 5: The Script Pack</li>
+        </ul>
         %%REVIEW_CARD%%
         <p class="newyear"><b>Start 2027 with a system.</b> It took me a full year of showing up, most of it stuck at 44 followers, before my account finally took off. The best gift you can give yourself is a year of turning what's working into your own Reels. One year, one price, one year of consistency.</p>
         %%PLAN_ANNUAL%%
@@ -308,8 +320,18 @@ export const breakdownsHtml = `<div class="wrap topbar">
         <p class="price">$19.99<small>/month</small></p>
         <p class="was">$26.99/month next launch</p>
         <p class="lock">Founding price, locked for life</p>
-        <p class="bonus">Cancel anytime from your account page. Bonuses 1 and 2 included. Bonuses 3, 4 and 5 are annual only.</p>
+        <p class="plan-for">The best place to start if you&rsquo;re iffy and just want to try it out.</p>
+        <ul class="incl">
+          <li>4 creator breakdowns a month</li>
+          <li>The AI Script Button</li>
+          <li>The full library, tagged by difficulty and format</li>
+          <li>Bonus 1: The Founding Library</li>
+          <li>Bonus 2: Your First Viral Reel in 7 Days</li>
+          <li class="no">Bonuses 3, 4 and 5 are annual only</li>
+        </ul>
+        <p class="bonus">Cancel anytime from your account page.</p>
         %%PLAN_MONTHLY%%
+        <div class="mini-guar"><span class="seal-s">30</span><p><b>I-Gotchu Guarantee.</b> Read 4 breakdowns. Don&rsquo;t like it? Full refund within 30 days.</p></div>
       </div>
     </div><!--/open-->
     <div class="guar">
