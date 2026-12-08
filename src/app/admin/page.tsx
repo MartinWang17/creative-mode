@@ -8,7 +8,7 @@ import ResourceForm from "@/components/ResourceForm";
 import CopyField from "@/components/CopyField";
 import { siteUrl } from "@/lib/env";
 import { shareKey } from "@/lib/share";
-import { hasKit, subscribeToKit, tagCount } from "@/lib/kit";
+import { hasKit, subscribeToKit, tagCounts } from "@/lib/kit";
 import { requireAdmin } from "@/lib/members";
 import { RESOURCE_COLS, releaseLabel, type Resource } from "@/lib/resources";
 import { createAdminClient } from "@/lib/supabase/server";
@@ -88,16 +88,17 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   const reviewsDone = reviews.filter((r) => r.status === "done");
   const feedbackMissing = !feedback;
   const ratingEmoji: Record<string, string> = { meh: "😕", good: "🙂", love: "🤩" };
-  const [kitLaunch, kitFree, kitFormats, kitSeries, kitAnnual, kitMonthly, kitCancelling, kitCancelled] =
-    await Promise.all([
-      tagCount(process.env.KIT_TAG || "launch-list"),
-      tagCount("free-resource"),
-      tagCount("formats"),
-      tagCount("series"),
-      tagCount("buyer-annual"),
-      tagCount("buyer-monthly"),
-      tagCount("buyer-cancelling"),
-      tagCount("buyer-cancelled"),
+  const [kitLaunch, kitFree, kitFormats, kitSeries, kitActive, kitAnnual, kitMonthly, kitCancelling, kitCancelled] =
+    await tagCounts([
+      process.env.KIT_TAG || "launch-list",
+      "free-resource",
+      "formats",
+      "series",
+      "buyer-active",
+      "buyer-annual",
+      "buyer-monthly",
+      "buyer-cancelling",
+      "buyer-cancelled",
     ]);
   const surveyMissing = !survey;
   // If the format/difficulty columns aren't added yet, still list breakdowns (without tags).
@@ -331,6 +332,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         <Stat value={active ?? 0} label="active members" />
         <Stat value={total ?? 0} label="people who ever bought" />
         <Stat value={(breakdowns ?? []).filter((b) => b.published).length} label="breakdowns live" />
+        <Stat value={kitActive ?? 0} label="active buyers in Kit (tag buyer-active: email these for member news)" />
         <Stat value={kitAnnual ?? 0} label="annual buyers (Kit tag buyer-annual)" />
         <Stat value={kitMonthly ?? 0} label="monthly buyers (Kit tag buyer-monthly)" />
         <Stat value={kitCancelling ?? 0} label="turned off renewal, still have access (Kit tag buyer-cancelling)" />
@@ -618,11 +620,20 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
 
       <Section title="Paid members (from Stripe)" count={(paid ?? []).length}>
         <p className="mt-2 max-w-2xl text-sm text-chalk/60">
-          Everyone who has gone through checkout. Status comes from Stripe.
+          Everyone who has gone through checkout. Status comes from Stripe. Kit buyer tags update on their own
+          with every purchase, upgrade and cancel. If Kit was ever down, this re-checks everyone and fixes only
+          what&apos;s off (safe to press any time; Kit counts above refresh within a minute).
           {testMode
             ? " The site is on Stripe test keys, so these are sandbox purchases: no real money moved. \"Free until doors close\" turns one into a free membership that ends Dec 13 at 11:59pm ET; buying for real replaces it."
             : ""}
         </p>
+        {hasKit() && (
+          <form action="/api/admin/kit-buyers" method="post" className="mt-3">
+            <button className="label border-2 border-birch px-4 py-2 text-sm text-birch hover:bg-forest">
+              Fix buyer tags in Kit
+            </button>
+          </form>
+        )}
         <ul className="mt-4 divide-y-2 divide-oak border-y-2 border-oak">
           {(paid ?? []).map((m) => (
             <li key={m.email} className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">

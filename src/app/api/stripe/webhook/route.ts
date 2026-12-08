@@ -3,6 +3,9 @@ import type Stripe from "stripe";
 import { getStripe, syncSubscription } from "@/lib/stripe";
 import { sendWelcomeEmail } from "@/lib/welcome-email";
 
+// Room for Kit retries when Kit is busy (launch day).
+export const maxDuration = 60;
+
 // Stripe calls this whenever a subscription starts, changes or ends.
 export async function POST(request: NextRequest) {
   const body = await request.text();
@@ -18,7 +21,7 @@ export async function POST(request: NextRequest) {
     case "checkout.session.completed": {
       const session = event.data.object;
       if (session.mode === "subscription" && typeof session.subscription === "string") {
-        await syncSubscription(session.subscription);
+        await syncSubscription(session.subscription, { kit: false });
         // A welcome email that fails must never fail the webhook (Stripe would retry and the member is already saved).
         try {
           await sendWelcomeEmail(session);
