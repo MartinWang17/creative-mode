@@ -502,3 +502,5 @@ html:has(.cm){scroll-behavior:smooth}
 .cm .mid-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:44px}
 .cm .mid-cta .pill{margin-top:0}
 .cm .mid-cta small{font-size:14px;color:var(--birch);opacity:.85}
+/* A row with only one span (e.g. the Reel review row with the count hidden) must wrap like a normal label */
+.cm .sheet .row.hot>span:only-child{white-space:normal;color:inherit}
