@@ -69,7 +69,8 @@ export default async function LibraryPage({
       (!pickedSize || r.size === pickedSize) &&
       (!pickedLevel || r.difficulty === pickedLevel),
   );
-  // Filter links keep the other filters that are already picked.
+  // Filter links keep the other filters that are already picked. To clear the level pass "" (passing
+  // undefined would fall back to the current level, which is how "All" used to do nothing).
   const href = (f?: string, z?: string, l: string | undefined = pickedLevel) => {
     const q = new URLSearchParams();
     if (f) q.set("format", f);
@@ -138,7 +139,7 @@ export default async function LibraryPage({
       {levels.length > 0 && (
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <span className="label mr-1 text-xs text-chalk/50">Difficulty</span>
-          <Link href={href(picked, pickedSize, undefined)} className={chip(!pickedLevel)}>
+          <Link href={href(picked, pickedSize, "")} className={chip(!pickedLevel)}>
             All
           </Link>
           {levels.map((d) => (
