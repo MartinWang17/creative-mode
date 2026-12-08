@@ -826,7 +826,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                     {r.annual_only ? " · annual only" : " · all members"}
                     {r.available_at ? ` · from ${releaseLabel(r.available_at)} ET` : ""}
                     {r.storage_path ? " · file" : ""}
-                    {r.link ? " · link" : ""}
+                    {r.link ? ` · ${r.link.split(/\n/).filter((l) => l.trim()).length} link(s)` : ""}
                     {r.cover_path ? " · cover" : " · no cover"}
                   </p>
                 </div>

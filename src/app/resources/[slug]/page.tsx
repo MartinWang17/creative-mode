@@ -5,7 +5,7 @@ import Shell from "@/components/Shell";
 import { hasSupabase } from "@/lib/env";
 import { getViewer } from "@/lib/members";
 import BreakdownFrame from "@/components/BreakdownFrame";
-import { canOpen, embedUrl, getResource, isHtmlFile, isVideoFile, signedUrl, visible } from "@/lib/resources";
+import { canOpen, getResource, parseLinks, isHtmlFile, isVideoFile, signedUrl, visible } from "@/lib/resources";
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +19,9 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
   if (!viewer) redirect(`/login?next=${encodeURIComponent(`/resources/${slug}`)}`);
   if (!canOpen(r, viewer)) redirect(viewer.hasAccess ? "/account" : joinHref());
 
-  const embed = embedUrl(r.link);
+  const links = parseLinks(r.link);
+  const videos = links.filter((l) => l.embed);
+  const outside = links.filter((l) => !l.embed);
   const video = isVideoFile(r.storage_path) ? await signedUrl(r.storage_path, 60 * 60 * 3) : null;
   const fileName = r.storage_path?.split("/").pop() ?? null;
   const page = isHtmlFile(r.storage_path);
@@ -37,15 +39,18 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
         {r.blurb && <p className="mt-4 text-chalk/75">{r.blurb}</p>}
       </div>
 
-      {embed && (
-        <iframe
-          src={embed}
-          title={r.title}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-          allowFullScreen
-          className="mt-8 aspect-video w-full max-w-4xl border-2 border-oak bg-bedrock"
-        />
-      )}
+      {videos.map((v, n) => (
+        <div key={v.url} className={n === 0 ? "mt-8" : "mt-12"}>
+          {v.title && <h2 className="font-display mb-3 text-3xl leading-none sm:text-4xl">{v.title}</h2>}
+          <iframe
+            src={v.embed!}
+            title={v.title ?? r.title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+            allowFullScreen
+            className="aspect-video w-full max-w-4xl border-2 border-oak bg-bedrock"
+          />
+        </div>
+      ))}
       {video && (
         <video src={video} controls playsInline className="mt-8 aspect-video w-full max-w-4xl border-2 border-oak bg-bedrock" />
       )}
@@ -59,16 +64,17 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
             Download{fileName ? ` ${fileName.replace(/^[\w-]+-\d+-/, "")}` : ""}
           </a>
         )}
-        {r.link && !embed && (
+        {outside.map((l) => (
           <a
-            href={r.link}
+            key={l.url}
+            href={l.url}
             target="_blank"
             rel="noreferrer"
             className="label rounded-full border-2 border-birch bg-birch px-6 py-4 text-sm text-bedrock hover:bg-chalk"
           >
-            Open →
+            {l.title ?? "Open"} →
           </a>
-        )}
+        ))}
       </div>
       {page && (
         <div className="-mx-6 mt-10 sm:mx-0">
