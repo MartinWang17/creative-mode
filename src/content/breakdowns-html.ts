@@ -104,6 +104,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
       <p class="lead">His first Reel built on a pattern from a breakdown hit 886K views. A few days later, the same pattern did it again: 1.1M.</p>
       <img src="/landing/lukas-results.jpg" alt="Lukas's usual Reels at around 2K views, then two Reels at 886K and 1.1M views" width="1500" height="1005" loading="lazy">
     </div>
+    %%CTA%%
   </div>
 </section>
 
@@ -130,6 +131,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
       <p class="onepct">Improve your content skills <em>1% every week,</em> just by reading about the top creators&rsquo; strategies.</p>
       <p><b>That's exactly what you get from Creator Breakdowns:</b> a brand-new, fresh strategy from another part of the industry, every single week, broken down to the point where you can apply it to your own account.</p>
     </div>
+    %%CTA%%
   </div>
 </section>
 
@@ -144,6 +146,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
       <div class="s4"><span class="k">A</span><h3>Adapt the structure</h3><p>Keep the hook, the format and the order. Not the video.</p></div>
       <div class="s4"><span class="k">P</span><h3>Put yourself in</h3><p>Your own story, your niche, your face. Because you know why it worked, you can change everything else and keep what matters. That's why it's never copying.</p></div>
     </div>
+    %%CTA%%
   </div>
 </section>
 <section class="band flopped">
@@ -154,6 +157,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
       <p class="big-line">That&rsquo;s because you copied the <em>WHAT</em> without the <em>WHY.</em></p>
       <p class="pull">The <b>DO &rarr; WHY &rarr; HOW</b> method fixes that: see what the video does, understand why it worked, then work out how to make it yours. Creator Breakdowns does that for you every week, so you don&rsquo;t have to spend 12 hours analyzing videos and hunting for patterns.</p>
     </div>
+    %%CTA%%
   </div>
 </section>
 <section class="band">
@@ -169,6 +173,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
       <div class="ni"><p class="n">This is NOT about brand deals or monetization.</p><p class="y">This IS about the part that comes before all of that: knowing what to post so people actually watch, share and follow.</p></div>
       <div class="ni"><p class="n">This is NOT 1:1 coaching.</p><p class="y">This IS a weekly breakdown you read on your own time, with the step by step to use it that night.</p></div>
     </div>
+    %%CTA%%
   </div>
 </section>
 
@@ -190,6 +195,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
       <figure class="page"><img src="/landing/peek-10.jpg" alt="10 · All 100 Reels, flop to 42.8x (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">10 · All 100 Reels, flop to 42.8x</figcaption></figure>
     </div>
     <p class="note">Every breakdown also covers the creator&rsquo;s best format in one line, how to apply it to your niche, the AI Script Button, and every Reel in a sortable table.</p>
+    %%CTA%%
   </div>
 </section>
 <section class="band fb">
@@ -210,6 +216,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
       <img src="/landing/fb-09.jpg" alt="DM: I just read through it, it's gold." width="900" height="229" loading="lazy">
     </div>
     <p class="note">Real DMs. Names and photos hidden for privacy.</p>
+    %%CTA%%
   </div>
 </section>
 
@@ -232,6 +239,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
         </div>
       </div>
     </div>
+    %%CTA%%
   </div>
 </section>
 
@@ -398,6 +406,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
         </ul>
       </div>
     </div>
+    %%CTA%%
   </div>
 </section>
 
@@ -424,6 +433,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
       <!--open--><details><summary><span>Does the founding price really stay the same?</span><i>+</i></summary><p>Yes. Join before doors close and you pay $19.99 a month or $197 a year for as long as you stay a member, even when the next launch is priced higher.</p></details><!--/open-->
       <!--closed--><details><summary><span>When do doors open again?</span><i>+</i></summary><p>There's no date yet. Join the waitlist and you'll hear first.</p></details><!--/closed-->
     </div>
+    %%CTA%%
   </div>
 </section>
 
