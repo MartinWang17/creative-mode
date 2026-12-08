@@ -88,12 +88,17 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   const reviewsDone = reviews.filter((r) => r.status === "done");
   const feedbackMissing = !feedback;
   const ratingEmoji: Record<string, string> = { meh: "😕", good: "🙂", love: "🤩" };
-  const [kitLaunch, kitFree, kitFormats, kitSeries] = await Promise.all([
-    tagCount(process.env.KIT_TAG || "launch-list"),
-    tagCount("free-resource"),
-    tagCount("formats"),
-    tagCount("series"),
-  ]);
+  const [kitLaunch, kitFree, kitFormats, kitSeries, kitAnnual, kitMonthly, kitCancelling, kitCancelled] =
+    await Promise.all([
+      tagCount(process.env.KIT_TAG || "launch-list"),
+      tagCount("free-resource"),
+      tagCount("formats"),
+      tagCount("series"),
+      tagCount("buyer-annual"),
+      tagCount("buyer-monthly"),
+      tagCount("buyer-cancelling"),
+      tagCount("buyer-cancelled"),
+    ]);
   const surveyMissing = !survey;
   // If the format/difficulty columns aren't added yet, still list breakdowns (without tags).
   const tagsMissing = !taggedBreakdowns;
@@ -326,6 +331,10 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         <Stat value={active ?? 0} label="active members" />
         <Stat value={total ?? 0} label="people who ever bought" />
         <Stat value={(breakdowns ?? []).filter((b) => b.published).length} label="breakdowns live" />
+        <Stat value={kitAnnual ?? 0} label="annual buyers (Kit tag buyer-annual)" />
+        <Stat value={kitMonthly ?? 0} label="monthly buyers (Kit tag buyer-monthly)" />
+        <Stat value={kitCancelling ?? 0} label="turned off renewal, still have access (Kit tag buyer-cancelling)" />
+        <Stat value={kitCancelled ?? 0} label="membership ended (Kit tag buyer-cancelled)" />
         <Stat value={kitLaunch ?? "?"} label="on the launch list in Kit (every free sign-up)" />
         <Stat value={kitFree ?? "?"} label="free breakdown sign-ups (Kit tag free-resource)" />
         <Stat value={kitFormats ?? "?"} label="formats sign-ups (Kit tag formats)" />

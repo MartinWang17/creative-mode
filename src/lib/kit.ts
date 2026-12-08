@@ -120,3 +120,45 @@ export async function tagBuyerInKit(email: string, plan: "annual" | "monthly", l
     }
   }
 }
+
+// Cancel tracking, kept in sync on every Stripe subscription event:
+//   "buyer-cancelling" = turned off renewal, still has access until the period ends (removed again if they resume).
+//   "buyer-cancelled"  = membership has ended (cancelled, refunded or unpaid). Their plan tag and
+//                        buyer-cancelling come off; "buyer" stays, so it always means "has ever bought".
+// Test-mode subscriptions use the same names with a "test-" prefix.
+export async function syncCancelTagsInKit(
+  email: string,
+  state: "active" | "cancelling" | "cancelled",
+  live: boolean,
+) {
+  if (!hasKit()) return;
+  const prefix = live ? "buyer" : "test-buyer";
+  const made: { subscriber?: { id: number } } = await kit("/subscribers", {
+    method: "POST",
+    body: JSON.stringify({ email_address: email }),
+  });
+  const subscriberId = made.subscriber?.id;
+  const add = async (t: string) => {
+    const id = (await tagId(t))!;
+    await kit(`/tags/${id}/subscribers`, { method: "POST", body: JSON.stringify({ email_address: email }) });
+  };
+  const remove = async (t: string) => {
+    const id = subscriberId ? await tagId(t, false) : null;
+    if (!id) return;
+    try {
+      await kit(`/tags/${id}/subscribers/${subscriberId}`, { method: "DELETE" });
+    } catch {
+      // Didn't have the tag: nothing to remove.
+    }
+  };
+
+  if (state === "cancelling") {
+    await add(`${prefix}-cancelling`);
+  } else if (state === "cancelled") {
+    await add(`${prefix}-cancelled`);
+    for (const t of [`${prefix}-cancelling`, `${prefix}-annual`, `${prefix}-monthly`]) await remove(t);
+  } else {
+    // Active and renewing (new purchase, resumed, or re-joined after cancelling).
+    for (const t of [`${prefix}-cancelling`, `${prefix}-cancelled`]) await remove(t);
+  }
+}

@@ -1,7 +1,7 @@
 import Stripe from "stripe";
 import { offer, type PlanId } from "@/lib/offer";
 import { createAdminClient } from "@/lib/supabase/server";
-import { tagBuyerInKit } from "@/lib/kit";
+import { tagBuyerInKit, syncCancelTagsInKit } from "@/lib/kit";
 
 let client: Stripe | null = null;
 export function getStripe() {
@@ -80,11 +80,22 @@ export async function syncSubscription(subscriptionId: string) {
 
   // Kit tag for the launch emails. A Kit hiccup must never block the membership itself.
   const plan = item?.price.metadata.plan ?? (item?.price.recurring?.interval === "year" ? "annual" : "monthly");
-  if (["active", "trialing", "past_due"].includes(sub.status) && (plan === "annual" || plan === "monthly")) {
+  const hasAccess = ["active", "trialing", "past_due"].includes(sub.status);
+  if (hasAccess && (plan === "annual" || plan === "monthly")) {
     try {
       await tagBuyerInKit(email, plan, sub.livemode);
     } catch (err) {
       console.error("kit buyer tag failed", sub.id, err);
+    }
+  }
+  // Cancel tracking in Kit. "incomplete" = first payment still processing: not a buyer yet, leave tags alone.
+  const ended = ["canceled", "unpaid", "incomplete_expired"].includes(sub.status);
+  if (hasAccess || ended) {
+    const state = ended ? "cancelled" : sub.cancel_at_period_end || sub.cancel_at ? "cancelling" : "active";
+    try {
+      await syncCancelTagsInKit(email, state, sub.livemode);
+    } catch (err) {
+      console.error("kit cancel tag failed", sub.id, err);
     }
   }
 }
