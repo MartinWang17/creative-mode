@@ -7,11 +7,14 @@ export default function Shell({
   children,
   viewer,
   wide = false,
+  pending = false,
 }: {
   children: React.ReactNode;
   viewer?: { email: string; isAdmin: boolean; hasAccess?: boolean } | null;
   // Full-width main area with no side padding (used by the breakdown viewer).
   wide?: boolean;
+  // Shown for a moment while the next page loads: we don't know who is logged in yet, so no Log in / Account link.
+  pending?: boolean;
 }) {
   return (
     <div className="flex min-h-dvh flex-col">
@@ -29,7 +32,7 @@ export default function Shell({
               Vote
             </Link>
           )}
-          {viewer ? (
+          {pending ? null : viewer ? (
             <>
               {viewer.isAdmin && (
                 <Link href="/admin" className="hover:text-chalk">
