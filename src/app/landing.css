@@ -437,12 +437,7 @@ html:has(.cm){scroll-behavior:smooth}
 .cm .plan .review .left span{white-space:nowrap}
 .cm .plan .review .left span b{color:var(--chalk)}
 .cm .plan .review .bar{flex:1;height:10px;background:rgba(18,20,17,.55);border:1px solid var(--birch);min-width:0}
-.cm .plan .review .bar{display:flex;justify-content:space-between}
 .cm .plan .review .bar i{display:block;height:100%;background:var(--birch)}
-.cm .plan .review .bar em{display:block;height:100%;background:repeating-linear-gradient(135deg,rgba(214,188,142,.45) 0 3px,transparent 3px 7px);border-left:1px solid var(--birch)}
-.cm .plan .review s{opacity:.6}
-.cm .plan .review .left small{font-size:12px}
-.cm .plan .row.hot s{opacity:.6}
 .cm .plan .review.gone{color:var(--muted);border-style:solid;border-color:var(--line)}
 .cm .story .tell .win{font-family:var(--display);font-size:clamp(28px,3vw,42px);line-height:1;color:var(--chalk);margin-top:22px;text-wrap:balance}
 .cm .story .tell .win em{font-style:normal;color:var(--birch)}

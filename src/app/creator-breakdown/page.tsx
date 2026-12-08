@@ -3,7 +3,7 @@ import LandingFx from "@/components/LandingFx";
 import { planButtonHtml } from "@/components/PlanButton";
 import { breakdownsHtml } from "@/content/breakdowns-html";
 import { cartClosed, offer } from "@/lib/offer";
-import { getSettings, reelReviewsLeft, REEL_REVIEWS, REEL_REVIEWS_OPEN, videoEmbedUrl } from "@/lib/settings";
+import { getSettings, reelReviewsLeft, REEL_REVIEWS, videoEmbedUrl } from "@/lib/settings";
 import { getViewer } from "@/lib/members";
 
 // Rendered per request so the plan buttons switch on by themselves when the cart opens.
@@ -42,15 +42,11 @@ export default async function CreatorBreakdownPage({
   const left = settings.reelReviewBonus ? await reelReviewsLeft() : 0;
   const review = settings.reelReviewBonus && left > 0;
   const gone = settings.reelReviewBonus && left === 0;
-  // Bar is out of the original 100: the cut part is a hatched block, so it can't read as "already claimed".
-  const cut = REEL_REVIEWS_OPEN < REEL_REVIEWS;
   const pct = Math.round((left / REEL_REVIEWS) * 100);
-  const cutPct = Math.round(((REEL_REVIEWS - REEL_REVIEWS_OPEN) / REEL_REVIEWS) * 100);
-  const firstN = cut ? `First <s>${REEL_REVIEWS}</s> ${REEL_REVIEWS_OPEN} annual members` : `First ${REEL_REVIEWS} annual members`;
   const reviewCard = review
-    ? `<div class="review"><p><b>${firstN}</b> get a Reel reviewed by me, delivered before January 1, 2027.${cut ? ` I cut it from ${REEL_REVIEWS} to ${REEL_REVIEWS_OPEN} so every review gets my full attention.` : ""}</p><div class="left"><div class="bar" role="img" aria-label="${left} of ${REEL_REVIEWS_OPEN} Reel reviews left${cut ? `, cut from ${REEL_REVIEWS}` : ""}"><i style="width:${pct}%"></i>${cut ? `<em style="width:${cutPct}%"></em>` : ""}</div><span><b>${left}</b> of ${REEL_REVIEWS_OPEN} left${cut ? ` <small>(cut from ${REEL_REVIEWS})</small>` : ""}</span></div></div>`
+    ? `<div class="review"><p><b>First ${REEL_REVIEWS} annual members</b> get a Reel reviewed by me, delivered before January 1, 2027.</p><div class="left"><div class="bar" role="img" aria-label="${left} of ${REEL_REVIEWS} Reel reviews left"><i style="width:${pct}%"></i></div><span><b>${left}</b> of ${REEL_REVIEWS} left</span></div></div>`
     : gone
-      ? `<p class="review gone">All ${REEL_REVIEWS_OPEN} Reel reviews have been claimed${cut ? ` (cut from ${REEL_REVIEWS})` : ""}.</p>`
+      ? `<p class="review gone">All ${REEL_REVIEWS} Reel reviews have been claimed.</p>`
       : "";
   const html = breakdownsHtml
     .replace(closed ? /<!--open-->[\s\S]*?<!--\/open-->/g : /<!--closed-->[\s\S]*?<!--\/closed-->/g, "")
@@ -59,7 +55,7 @@ export default async function CreatorBreakdownPage({
     .replace("%%WL_NOTE%%", note)
     .replace(
       "%%REVIEW_ROW%%",
-      review ? `<div class="row hot"><span><b>${firstN}</b><small>A Reel of yours, reviewed by me before January 1, 2027</small></span><span>${left} left</span></div>` : "",
+      review ? `<div class="row hot"><span><b>First 100 annual members</b><small>A Reel of yours, reviewed by me before January 1, 2027</small></span><span>${left} left</span></div>` : "",
     )
     .replace("%%REVIEW_CARD%%", reviewCard)
     .replace("%%PROOF%%", proofHtml(settings.proofQuotes, isAdmin))

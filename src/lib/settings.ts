@@ -62,20 +62,17 @@ export function videoEmbedUrl(link: string): string | null {
   return null;
 }
 
-export const REEL_REVIEWS = 100; // what was first promised
-// Martin (Dec 8, 9:30am): cut to 50. The page shows 100 crossed out, and the bar shows the cut 50 as
-// a hatched "cut" block, so nobody reads it as 50 already claimed. Set back to 100 to undo the cut.
-export const REEL_REVIEWS_OPEN = 50;
+export const REEL_REVIEWS = 100;
 
-// How many of the open Reel reviews are left: REEL_REVIEWS_OPEN minus the real number of annual members
+// How many of the first-100 Reel reviews are left: 100 minus the real number of annual members
 // who joined since the cart opened. Never a made-up number.
 export async function reelReviewsLeft(): Promise<number> {
-  if (!hasSupabase()) return REEL_REVIEWS_OPEN;
+  if (!hasSupabase()) return REEL_REVIEWS;
   const { count, error } = await createAdminClient()
     .from("members")
     .select("*", { count: "exact", head: true })
     .eq("plan", "annual")
     .gte("created_at", new Date(offer.checkoutOpens).toISOString());
-  if (error) return REEL_REVIEWS_OPEN;
-  return Math.max(0, REEL_REVIEWS_OPEN - (count ?? 0));
+  if (error) return REEL_REVIEWS;
+  return Math.max(0, REEL_REVIEWS - (count ?? 0));
 }

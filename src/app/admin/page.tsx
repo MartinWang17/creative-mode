@@ -14,7 +14,7 @@ import { RESOURCE_COLS, releaseLabel, type Resource } from "@/lib/resources";
 import { createAdminClient } from "@/lib/supabase/server";
 import { SIZES } from "@/lib/tags";
 import { offer } from "@/lib/offer";
-import { getSettings, setSetting, videoEmbedUrl, REEL_REVIEWS_OPEN } from "@/lib/settings";
+import { getSettings, setSetting, videoEmbedUrl } from "@/lib/settings";
 import { deleteResource, toggleResource } from "./resources/actions";
 import { markReelReview } from "./reel-reviews/actions";
 import { allReviews, firstHundredEmails } from "@/lib/reel-reviews";
@@ -787,7 +787,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         </div>
         <p className="mt-2 max-w-2xl text-sm text-chalk/60">
           {reviewsWaiting.length} waiting · {reviewsDone.length} done. Annual members send these from /reel-review. Oldest
-          first. &ldquo;Not in first {REEL_REVIEWS_OPEN}&rdquo; means they joined after the first {REEL_REVIEWS_OPEN} annual members (the reviews you promised), so it&apos;s your call.
+          first. &ldquo;Not in first 100&rdquo; means they joined after the first 100 annual members, so it&apos;s your call.
         </p>
         <ul className="mt-4 divide-y-2 divide-oak border-y-2 border-oak">
           {reviewsMissing && (
@@ -804,7 +804,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                 {r.question && <p className="mt-1 text-chalk/80">&ldquo;{r.question}&rdquo;</p>}
                 <p className="mt-1 text-xs text-chalk/50">
                   {r.email} · {new Date(r.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
-                  {!firstHundred.has(r.email) && <span className="ml-2 text-birch">Not in first {REEL_REVIEWS_OPEN}</span>}
+                  {!firstHundred.has(r.email) && <span className="ml-2 text-birch">Not in first 100</span>}
                 </p>
               </div>
               <form action={markReelReview}>
