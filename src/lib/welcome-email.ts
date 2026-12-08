@@ -7,7 +7,7 @@ const SUBJECT = "you're in 🎉 (start here)";
 const LIBRARY = "https://www.joincreativemode.com/library";
 const IG = "https://instagram.com/martinwang.mp4";
 // "Post this on your story" ask (Martin, Dec 8). Drop REPOST if he stops promising reposts.
-const STORY_ASK = "If you're excited to be in, screenshot this email (or your first breakdown) and post it on your story tagging @martinwang.mp4.";
+const STORY_ASK = "If you're excited to be in, open your library, screenshot it and post it on your story tagging @martinwang.mp4.";
 const REPOST = "I'll repost as many as I can to my 500k followers, so it's free exposure for you too.";
 
 function firstName(full: string | null | undefined) {
@@ -34,7 +34,7 @@ export function welcomeEmailContent(name: string) {
     "3. Read your first breakdown and pick the creator whose style fits you.",
     "",
     "One favour 🙏",
-    `${STORY_ASK} ${REPOST}`,
+    `${STORY_ASK.replace("open your library", `open your library (${LIBRARY})`)} ${REPOST}`,
     "",
     "Questions or anything not working? Just reply to this email and I'll get back to you.",
     "",
@@ -59,7 +59,7 @@ export function welcomeEmailContent(name: string) {
     <a href="${LIBRARY}" style="display:inline-block;background:#D6BC8E;color:#121411;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:999px;margin:0 0 24px">Log in to start</a>
     <div style="border:2px solid #1F4A33;background:#1F4A33;padding:18px 20px;margin:0 0 24px">
       <p style="font-size:17px;line-height:1.5;margin:0 0 8px;font-weight:700;color:#D6BC8E">One favour 🙏</p>
-      <p style="font-size:17px;line-height:1.5;margin:0">${esc(STORY_ASK).replace("@martinwang.mp4", `<a href="${IG}" style="color:#D6BC8E">@martinwang.mp4</a>`).replace(/'/g, "&rsquo;")} ${esc(REPOST).replace(/'/g, "&rsquo;")}</p>
+      <p style="font-size:17px;line-height:1.5;margin:0">${esc(STORY_ASK).replace("open your library", `open your <a href="${LIBRARY}" style="color:#D6BC8E">library</a>`).replace("@martinwang.mp4", `<a href="${IG}" style="color:#D6BC8E">@martinwang.mp4</a>`).replace(/'/g, "&rsquo;")} ${esc(REPOST).replace(/'/g, "&rsquo;")}</p>
     </div>
     <p ${p}>Questions or anything not working? Just reply to this email and I&rsquo;ll get back to you.</p>
     <p ${p}>Martin</p>
