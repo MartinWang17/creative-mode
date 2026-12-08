@@ -8,7 +8,7 @@ const LIBRARY = "https://www.joincreativemode.com/library";
 const IG = "https://instagram.com/martinwang.mp4";
 // "Post this on your story" ask (Martin, Dec 8). Drop REPOST if he stops promising reposts.
 const STORY_ASK = "If you're excited to be in, screenshot this email (or your first breakdown) and post it on your story tagging @martinwang.mp4.";
-const REPOST = "I'll repost as many as I can, so it's free exposure for you too.";
+const REPOST = "I'll repost as many as I can to my 500k followers, so it's free exposure for you too.";
 
 function firstName(full: string | null | undefined) {
   const first = (full ?? "").trim().split(/\s+/)[0] ?? "";
