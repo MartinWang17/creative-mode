@@ -3,7 +3,7 @@ import LandingFx from "@/components/LandingFx";
 import { planButtonHtml } from "@/components/PlanButton";
 import { breakdownsHtml } from "@/content/breakdowns-html";
 import { cartClosed, offer } from "@/lib/offer";
-import { getSettings, reelReviewsLeft, REEL_REVIEWS, videoEmbedUrl } from "@/lib/settings";
+import { getSettings, reelReviewsLeft, REEL_REVIEWS, REEL_REVIEWS_OPEN, videoEmbedUrl } from "@/lib/settings";
 import { getViewer } from "@/lib/members";
 
 // Rendered per request so the plan buttons switch on by themselves when the cart opens.
@@ -42,11 +42,16 @@ export default async function CreatorBreakdownPage({
   const left = settings.reelReviewBonus ? await reelReviewsLeft() : 0;
   const review = settings.reelReviewBonus && left > 0;
   const gone = settings.reelReviewBonus && left === 0;
-  const pct = Math.round((left / REEL_REVIEWS) * 100);
+  const pct = Math.round((left / REEL_REVIEWS_OPEN) * 100);
+  const roundOne = REEL_REVIEWS_OPEN < REEL_REVIEWS;
   const reviewCard = review
-    ? `<div class="review"><p><b>First ${REEL_REVIEWS} annual members</b> get a Reel reviewed by me, delivered before January 1, 2027.</p><div class="left"><div class="bar" role="img" aria-label="${left} of ${REEL_REVIEWS} Reel reviews left"><i style="width:${pct}%"></i></div><span><b>${left}</b> of ${REEL_REVIEWS} left</span></div></div>`
+    ? roundOne
+      ? `<div class="review"><p><b>Up to ${REEL_REVIEWS} Reel reviews by me</b>, released in rounds of ${REEL_REVIEWS_OPEN}. Round 1 goes to the first ${REEL_REVIEWS_OPEN} annual members, delivered before January 1, 2027.</p><div class="left"><div class="bar" role="img" aria-label="Round 1: ${left} of ${REEL_REVIEWS_OPEN} Reel reviews left"><i style="width:${pct}%"></i></div><span>Round 1: <b>${left}</b> of ${REEL_REVIEWS_OPEN} left</span></div></div>`
+      : `<div class="review"><p><b>First ${REEL_REVIEWS} annual members</b> get a Reel reviewed by me, delivered before January 1, 2027.</p><div class="left"><div class="bar" role="img" aria-label="${left} of ${REEL_REVIEWS} Reel reviews left"><i style="width:${pct}%"></i></div><span><b>${left}</b> of ${REEL_REVIEWS} left</span></div></div>`
     : gone
-      ? `<p class="review gone">All ${REEL_REVIEWS} Reel reviews have been claimed.</p>`
+      ? roundOne
+        ? `<p class="review gone">Round 1 of the Reel reviews is all claimed. If I open another round, annual members hear first.</p>`
+        : `<p class="review gone">All ${REEL_REVIEWS} Reel reviews have been claimed.</p>`
       : "";
   const html = breakdownsHtml
     .replace(closed ? /<!--open-->[\s\S]*?<!--\/open-->/g : /<!--closed-->[\s\S]*?<!--\/closed-->/g, "")
@@ -55,7 +60,7 @@ export default async function CreatorBreakdownPage({
     .replace("%%WL_NOTE%%", note)
     .replace(
       "%%REVIEW_ROW%%",
-      review ? `<div class="row hot"><span><b>First 100 annual members</b><small>A Reel of yours, reviewed by me before January 1, 2027</small></span><span>${left} left</span></div>` : "",
+      review ? `<div class="row hot"><span><b>${roundOne ? `Reel review, round 1: first ${REEL_REVIEWS_OPEN} annual` : `First ${REEL_REVIEWS} annual members`}</b><small>A Reel of yours, reviewed by me before January 1, 2027</small></span><span>${left} left</span></div>` : "",
     )
     .replace("%%REVIEW_CARD%%", reviewCard)
     .replace("%%PROOF%%", proofHtml(settings.proofQuotes, isAdmin))

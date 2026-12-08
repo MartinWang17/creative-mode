@@ -62,17 +62,20 @@ export function videoEmbedUrl(link: string): string | null {
   return null;
 }
 
-export const REEL_REVIEWS = 100;
+export const REEL_REVIEWS = 100; // the headline: "up to 100 Reel reviews"
+// Martin (Dec 8): released in rounds. This many are open right now and the bar counts against it.
+// To open round 2, raise this to 100 (and email annual members, since they hear first).
+export const REEL_REVIEWS_OPEN = 50;
 
-// How many of the first-100 Reel reviews are left: 100 minus the real number of annual members
+// How many of the open Reel reviews are left: REEL_REVIEWS_OPEN minus the real number of annual members
 // who joined since the cart opened. Never a made-up number.
 export async function reelReviewsLeft(): Promise<number> {
-  if (!hasSupabase()) return REEL_REVIEWS;
+  if (!hasSupabase()) return REEL_REVIEWS_OPEN;
   const { count, error } = await createAdminClient()
     .from("members")
     .select("*", { count: "exact", head: true })
     .eq("plan", "annual")
     .gte("created_at", new Date(offer.checkoutOpens).toISOString());
-  if (error) return REEL_REVIEWS;
-  return Math.max(0, REEL_REVIEWS - (count ?? 0));
+  if (error) return REEL_REVIEWS_OPEN;
+  return Math.max(0, REEL_REVIEWS_OPEN - (count ?? 0));
 }

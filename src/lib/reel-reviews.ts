@@ -1,5 +1,5 @@
 import { offer } from "@/lib/offer";
-import { REEL_REVIEWS } from "@/lib/settings";
+import { REEL_REVIEWS_OPEN } from "@/lib/settings";
 import { createAdminClient } from "@/lib/supabase/server";
 
 export type ReelReview = {
@@ -14,7 +14,7 @@ export type ReelReview = {
 
 export const REVIEW_COLS = "id, email, reel_url, question, status, created_at, done_at";
 
-// The emails of the first 100 annual members since checkout opened: the people the sales page promised a review.
+// The emails of the first REEL_REVIEWS_OPEN annual members since checkout opened: the people the sales page promised a review.
 // Same rule as the "x of 100 left" counter, so the two always agree.
 export async function firstHundredEmails(): Promise<Set<string>> {
   const { data } = await createAdminClient()
@@ -23,7 +23,7 @@ export async function firstHundredEmails(): Promise<Set<string>> {
     .eq("plan", "annual")
     .gte("created_at", new Date(offer.checkoutOpens).toISOString())
     .order("created_at", { ascending: true })
-    .limit(REEL_REVIEWS);
+    .limit(REEL_REVIEWS_OPEN);
   return new Set((data ?? []).map((m) => String(m.email).toLowerCase()));
 }
 
