@@ -1,4 +1,5 @@
 import type Stripe from "stripe";
+import { getStripe } from "@/lib/stripe";
 
 // Welcome email sent once per purchase (checkout.session.completed) through Resend.
 // Needs RESEND_API_KEY in Vercel; without it nothing is sent and nothing breaks.
@@ -69,11 +70,14 @@ export function welcomeEmailContent(name: string) {
   return { text, html };
 }
 
-export async function sendWelcomeEmail(session: Stripe.Checkout.Session) {
+// Returns true when an email went out. Marks the subscription (metadata welcome_sent) so the Admin
+// "send missed welcome emails" button never sends anyone a second copy.
+export async function sendWelcomeEmail(session: Stripe.Checkout.Session): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
-  if (!key) return;
+  if (!key) return false;
   const to = session.customer_details?.email;
-  if (!to || typeof session.subscription !== "string") return;
+  const subId = typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
+  if (!to || !subId) return false;
 
   const { text, html } = welcomeEmailContent(firstName(session.customer_details?.name));
 
@@ -88,4 +92,10 @@ export async function sendWelcomeEmail(session: Stripe.Checkout.Session) {
     body: JSON.stringify({ from: FROM, to, reply_to: "support@joincreativemode.com", subject: SUBJECT, text, html }),
   });
   if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
+  try {
+    await getStripe().subscriptions.update(subId, { metadata: { welcome_sent: new Date().toISOString() } });
+  } catch (err) {
+    console.error("could not mark welcome_sent", subId, err);
+  }
+  return true;
 }

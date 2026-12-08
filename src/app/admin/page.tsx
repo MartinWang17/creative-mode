@@ -634,6 +634,11 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             </button>
           </form>
         )}
+        <form action="/api/admin/welcome-backfill" method="post" className="mt-3">
+          <button className="label border-2 border-birch px-4 py-2 text-sm text-birch hover:bg-forest">
+            Send missed welcome emails
+          </button>
+        </form>
         <ul className="mt-4 divide-y-2 divide-oak border-y-2 border-oak">
           {(paid ?? []).map((m) => (
             <li key={m.email} className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
