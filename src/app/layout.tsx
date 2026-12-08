@@ -3,6 +3,7 @@ import { Jersey_10, Silkscreen, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import "./landing.css";
 import PressFx from "@/components/PressFx";
+import { Analytics } from "@vercel/analytics/next";
 
 const jersey = Jersey_10({
   variable: "--font-jersey",
@@ -40,6 +41,7 @@ export default function RootLayout({
       <body className="antialiased">
         {children}
         <PressFx />
+        <Analytics />
       </body>
     </html>
   );
