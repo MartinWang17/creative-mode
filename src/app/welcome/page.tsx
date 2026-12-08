@@ -3,16 +3,29 @@ import Shell from "@/components/Shell";
 import { hasStripe } from "@/lib/env";
 import { getStripe } from "@/lib/stripe";
 
-type Search = Promise<{ session_id?: string }>;
+type Search = Promise<{ session_id?: string; email_moved?: string; email_error?: string }>;
+
+const EMAIL_ERRORS: Record<string, string> = {
+  invalid: "That doesn't look like an email address. Try again.",
+  taken: "That email already has an active membership. Email martin@joincreativemode.com and we'll sort it out.",
+  late: "Email changes here only work in the first 48 hours. Email martin@joincreativemode.com and we'll change it for you.",
+  session: "We couldn't find that purchase. Email martin@joincreativemode.com and we'll change it for you.",
+  failed: "Something went wrong. Try again, or email martin@joincreativemode.com.",
+};
 
 // Stripe sends buyers here after paying.
 export default async function WelcomePage({ searchParams }: { searchParams: Search }) {
-  const { session_id } = await searchParams;
+  const { session_id, email_moved, email_error } = await searchParams;
   let email: string | null = null;
   if (session_id && hasStripe()) {
     try {
-      const session = await getStripe().checkout.sessions.retrieve(session_id);
-      email = session.customer_details?.email ?? null;
+      const session = await getStripe().checkout.sessions.retrieve(session_id, { expand: ["customer"] });
+      const customer = session.customer;
+      // The customer's email is the live one (it changes if they used "Use a different email" below).
+      email =
+        (customer && typeof customer !== "string" && !customer.deleted ? customer.email : null) ??
+        session.customer_details?.email ??
+        null;
     } catch {
       email = null;
     }
@@ -60,6 +73,39 @@ export default async function WelcomePage({ searchParams }: { searchParams: Sear
             </span>
           </li>
         </ol>
+        {email && session_id && (
+          <div className="mt-6 border-2 border-oak px-5 py-4">
+            <p className="text-chalk/85">
+              Your membership is on <b className="text-chalk">{email}</b>.
+            </p>
+            {email_moved && <p className="mt-2 text-sm text-birch">Done. Log in with this email from now on.</p>}
+            {email_error && <p className="mt-2 text-sm text-birch">{EMAIL_ERRORS[email_error] ?? EMAIL_ERRORS.failed}</p>}
+            <details className="mt-3" open={!!email_error}>
+              <summary className="label cursor-pointer text-xs text-birch">Not the email you use? Change it</summary>
+              <p className="mt-3 text-sm text-chalk/70">
+                Apple Pay, Google Pay and Link sometimes fill in a different email (like your Apple ID). Pick the one you
+                want to log in with.
+              </p>
+              <form action="/api/welcome/email" method="post" className="mt-3 flex flex-col gap-3 sm:flex-row">
+                <input type="hidden" name="session_id" value={session_id} />
+                <input
+                  name="email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  className="min-w-0 flex-1 border-2 border-oak bg-bedrock px-4 py-3 text-chalk outline-none focus:border-birch"
+                />
+                <button
+                  type="submit"
+                  className="label rounded-full border-2 border-birch px-5 py-3 text-xs text-birch hover:bg-forest"
+                >
+                  Use this email
+                </button>
+              </form>
+            </details>
+          </div>
+        )}
         <p className="mt-6 text-chalk/75">
           <b className="text-birch">Joined annual?</b> Send me the Reel you want reviewed from{" "}
           <Link href="/reel-review" className="text-birch underline">

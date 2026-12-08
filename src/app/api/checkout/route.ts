@@ -25,6 +25,8 @@ export async function POST(request: NextRequest) {
     mode: "subscription",
     line_items: [{ price, quantity: 1 }],
     allow_promotion_codes: true,
+    // Logged-in visitors buy on the email they log in with (stops Apple Pay swapping in another one).
+    ...(viewer?.email ? { customer_email: viewer.email } : {}),
     automatic_tax: { enabled: tax },
     billing_address_collection: tax ? "required" : "auto",
     success_url: `${base}/welcome?session_id={CHECKOUT_SESSION_ID}`,
