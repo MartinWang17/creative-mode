@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Jersey_10, Silkscreen, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import "./landing.css";
+import PressFx from "@/components/PressFx";
 
 const jersey = Jersey_10({
   variable: "--font-jersey",
@@ -38,6 +39,7 @@ export default function RootLayout({
     >
       <body className="antialiased">
         {children}
+        <PressFx />
       </body>
     </html>
   );
