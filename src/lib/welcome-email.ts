@@ -5,6 +5,10 @@ import type Stripe from "stripe";
 const FROM = "Creative Mode <support@joincreativemode.com>";
 const SUBJECT = "you're in 🎉 (start here)";
 const LIBRARY = "https://www.joincreativemode.com/library";
+const IG = "https://instagram.com/martinwang.mp4";
+// "Post this on your story" ask (Martin, Dec 8). Drop REPOST if he stops promising reposts.
+const STORY_ASK = "If you're excited to be in, screenshot this email (or your first breakdown) and post it on your story tagging @martinwang.mp4.";
+const REPOST = "I'll repost as many as I can, so it's free exposure for you too.";
 
 function firstName(full: string | null | undefined) {
   const first = (full ?? "").trim().split(/\s+/)[0] ?? "";
@@ -29,6 +33,9 @@ export function welcomeEmailContent(name: string) {
     `2. Open "Your First Viral Reel in 7 Days" under Resources and do Day 1 today. It takes 20 minutes.`,
     "3. Read your first breakdown and pick the creator whose style fits you.",
     "",
+    "One favour 🙏",
+    `${STORY_ASK} ${REPOST}`,
+    "",
     "Questions or anything not working? Just reply to this email and I'll get back to you.",
     "",
     "Martin",
@@ -50,6 +57,10 @@ export function welcomeEmailContent(name: string) {
       <li ${li}>Read your first breakdown and pick the creator whose style fits you.</li>
     </ol>
     <a href="${LIBRARY}" style="display:inline-block;background:#D6BC8E;color:#121411;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:999px;margin:0 0 24px">Log in to start</a>
+    <div style="border:2px solid #1F4A33;background:#1F4A33;padding:18px 20px;margin:0 0 24px">
+      <p style="font-size:17px;line-height:1.5;margin:0 0 8px;font-weight:700;color:#D6BC8E">One favour 🙏</p>
+      <p style="font-size:17px;line-height:1.5;margin:0">${esc(STORY_ASK).replace("@martinwang.mp4", `<a href="${IG}" style="color:#D6BC8E">@martinwang.mp4</a>`).replace(/'/g, "&rsquo;")} ${esc(REPOST).replace(/'/g, "&rsquo;")}</p>
+    </div>
     <p ${p}>Questions or anything not working? Just reply to this email and I&rsquo;ll get back to you.</p>
     <p ${p}>Martin</p>
     <p style="font-size:15px;line-height:1.5;color:#A9A598;margin:24px 0 0">P.S. Vote for the creator you want me to break down next. It&rsquo;s in the Vote tab once you&rsquo;re logged in (one vote a month).</p>
