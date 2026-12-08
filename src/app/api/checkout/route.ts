@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
     success_url: `${base}/welcome?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${base}/creator-breakdown#pricing`,
     ...(plan === "annual" && (await getSettings()).reelReviewBonus && (await reelReviewsLeft()) > 0
-      ? { custom_text: { submit: { message: REEL_REVIEWS_OPEN < REEL_REVIEWS ? `Reel reviews, round 1: the first ${REEL_REVIEWS_OPEN} annual members get a Reel reviewed by Martin, delivered before January 1, 2027. You'll get the details by email after you join.` : `First ${REEL_REVIEWS} annual members get a Reel reviewed by Martin, delivered before January 1, 2027. You'll get the details by email after you join.` } } }
+      ? { custom_text: { submit: { message: REEL_REVIEWS_OPEN < REEL_REVIEWS ? `The first ${REEL_REVIEWS_OPEN} annual members (cut from ${REEL_REVIEWS}) get a Reel reviewed by Martin, delivered before January 1, 2027. You'll get the details by email after you join.` : `First ${REEL_REVIEWS} annual members get a Reel reviewed by Martin, delivered before January 1, 2027. You'll get the details by email after you join.` } } }
       : {}),
   });
   return NextResponse.redirect(session.url!, 303);

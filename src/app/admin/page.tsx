@@ -787,7 +787,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         </div>
         <p className="mt-2 max-w-2xl text-sm text-chalk/60">
           {reviewsWaiting.length} waiting · {reviewsDone.length} done. Annual members send these from /reel-review. Oldest
-          first. &ldquo;Not in first {REEL_REVIEWS_OPEN}&rdquo; means they joined after the first {REEL_REVIEWS_OPEN} annual members (the open round), so it&apos;s your call.
+          first. &ldquo;Not in first {REEL_REVIEWS_OPEN}&rdquo; means they joined after the first {REEL_REVIEWS_OPEN} annual members (the reviews you promised), so it&apos;s your call.
         </p>
         <ul className="mt-4 divide-y-2 divide-oak border-y-2 border-oak">
           {reviewsMissing && (

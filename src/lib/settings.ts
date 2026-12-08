@@ -62,9 +62,9 @@ export function videoEmbedUrl(link: string): string | null {
   return null;
 }
 
-export const REEL_REVIEWS = 100; // the headline: "up to 100 Reel reviews"
-// Martin (Dec 8): released in rounds. This many are open right now and the bar counts against it.
-// To open round 2, raise this to 100 (and email annual members, since they hear first).
+export const REEL_REVIEWS = 100; // what was first promised
+// Martin (Dec 8, 9:30am): cut to 50. The page shows 100 crossed out, and the bar shows the cut 50 as
+// a hatched "cut" block, so nobody reads it as 50 already claimed. Set back to 100 to undo the cut.
 export const REEL_REVIEWS_OPEN = 50;
 
 // How many of the open Reel reviews are left: REEL_REVIEWS_OPEN minus the real number of annual members
