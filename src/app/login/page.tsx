@@ -62,7 +62,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
             {error && (
               <p className="text-sm text-birch">
                 {error === "link"
-                  ? "That link has expired. Request a new one."
+                  ? "That link has expired or was already used. Request a new one below."
                   : "Couldn't send the link. Check the email and try again."}
                 {why && <span className="mt-1 block text-sm text-chalk/50">Reason: {why}</span>}
               </p>
