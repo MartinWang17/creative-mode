@@ -53,6 +53,10 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
               className="border-2 border-oak bg-bedrock px-4 py-3 text-chalk outline-none focus:border-birch"
               placeholder="you@example.com"
             />
+            <p className="text-sm text-chalk/60">
+              Paid with Apple Pay, Google Pay or Link? Use the email on your Stripe receipt. It&apos;s often your
+              Apple ID or Google email, not the one you usually use.
+            </p>
             <button
               type="submit"
               className="label rounded-full border-2 border-chalk px-6 py-4 text-sm text-chalk hover:bg-chalk hover:text-bedrock"

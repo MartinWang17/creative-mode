@@ -109,6 +109,25 @@ export default async function LibraryPage({
             to unlock the rest.
           </p>
         )}
+        {viewer && !viewer.hasAccess && (
+          <div className="mt-4 max-w-xl border-2 border-oak px-4 py-3 text-sm text-chalk/75">
+            <p>
+              <b className="text-chalk">Already paid?</b> You&apos;re logged in as {viewer.email}, and there&apos;s no
+              membership on that email. If you paid with Apple Pay, Google Pay or Link, your membership is on the email from
+              your Stripe receipt (often your Apple ID or Google email). Log out and log in with that one.
+            </p>
+            <div className="mt-3 flex flex-wrap items-center gap-4">
+              <form action="/auth/signout" method="post">
+                <button type="submit" className="label text-xs text-birch underline">
+                  Log out
+                </button>
+              </form>
+              <span className="text-chalk/50">
+                Still stuck? Email {offer.contactEmail} with your receipt.
+              </span>
+            </div>
+          </div>
+        )}
       </div>
       {formats.length > 1 && (
         <div className="mt-8 flex flex-wrap items-center gap-2">
