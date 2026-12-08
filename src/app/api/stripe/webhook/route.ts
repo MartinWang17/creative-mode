@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import type Stripe from "stripe";
 import { getStripe, syncSubscription } from "@/lib/stripe";
 import { sendWelcomeEmail } from "@/lib/welcome-email";
+import { track } from "@vercel/analytics/server";
 
 // Room for Kit retries when Kit is busy (launch day).
 export const maxDuration = 60;
@@ -22,6 +23,10 @@ export async function POST(request: NextRequest) {
       const session = event.data.object;
       if (session.mode === "subscription" && typeof session.subscription === "string") {
         await syncSubscription(session.subscription, { kit: false });
+        if (session.livemode) {
+          const plan = (session.amount_subtotal ?? 0) >= 10000 ? "annual" : "monthly";
+          await track("Purchase", { plan }).catch(() => {});
+        }
         // A welcome email that fails must never fail the webhook (Stripe would retry and the member is already saved).
         try {
           await sendWelcomeEmail(session);

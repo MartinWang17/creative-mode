@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { track } from "@vercel/analytics";
 
 // The motion on the home page and the Creator Breakdowns page, ported from the approved preview:
 // drifting blocks, the local hover break on CREATIVE MODE and BREAKDOWNS, the scroll scenes
@@ -29,6 +30,20 @@ export default function LandingFx({ deadline }: { deadline?: string }) {
     document.querySelectorAll<HTMLAnchorElement>(".cm [data-scroll]").forEach((a) => {
       on(a, "click", (e) => {
         const id = a.getAttribute("href")?.slice(1);
+        // Which Join button people use (Vercel Analytics > Events), to see which sections sell.
+        if (id === "pricing" || id === "waitlist") {
+          const sec = a.closest("section");
+          const where = a.closest("header") || a.classList.contains("pricing")
+            ? "top bar"
+            : sec?.classList.contains("cbhero")
+              ? "hero"
+              : sec?.classList.contains("cta-final")
+                ? "bottom"
+                : (sec?.querySelector("h2")?.textContent ?? "other").slice(0, 40);
+          try {
+            track("Join clicked", { where });
+          } catch {}
+        }
         const target = id ? document.getElementById(id) : null;
         if (!target) return;
         e.preventDefault();

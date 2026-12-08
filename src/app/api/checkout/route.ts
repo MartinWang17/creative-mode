@@ -4,6 +4,7 @@ import { hasStripe, siteUrl } from "@/lib/env";
 import { getPriceId, getStripe } from "@/lib/stripe";
 import { getViewer } from "@/lib/members";
 import { getSettings, reelReviewsLeft } from "@/lib/settings";
+import { track } from "@vercel/analytics/server";
 
 // The pricing buttons post here; we send the buyer to Stripe's hosted checkout.
 export async function POST(request: NextRequest) {
@@ -32,5 +33,7 @@ export async function POST(request: NextRequest) {
       ? { custom_text: { submit: { message: "First 100 annual members get a Reel reviewed by Martin, delivered before January 1, 2027. You'll get the details by email after you join." } } }
       : {}),
   });
+  // Funnel step 2 in Vercel Analytics > Events (step 1 "Join clicked", step 3 "Purchase").
+  await track("Checkout started", { plan }).catch(() => {});
   return NextResponse.redirect(session.url!, 303);
 }
