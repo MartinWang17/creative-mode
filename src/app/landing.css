@@ -369,6 +369,8 @@ html:has(.cm){scroll-behavior:smooth}
 .cm .flopped .flop-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px;align-items:center;margin-top:30px}
 .cm .flopped .big-line{font-family:var(--display);font-size:clamp(30px,3.6vw,50px);line-height:1;margin:0;color:var(--chalk);text-wrap:balance}
 .cm .flopped .big-line em{color:var(--birch);font-style:normal}
+.cm .flopped .one-video{grid-column:1/-1;max-width:68ch;margin:0;font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:var(--chalk)}
+.cm .flopped .one-video b{color:var(--birch)}
 .cm .flopped .pull{margin:0;padding:22px 24px;background:var(--forest);border:2px solid var(--birch);color:var(--chalk);font-size:19px}
 @media(max-width:900px){.cm .flopped .flop-copy{grid-template-columns:1fr}}
 .cm .story .tell .pull{margin-top:26px;padding:20px 22px;background:var(--forest);border:2px solid var(--birch);color:var(--chalk);font-size:18px}

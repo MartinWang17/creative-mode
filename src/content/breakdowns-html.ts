@@ -16,7 +16,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
         <p class="label tagline" style="margin-top:14px">A weekly membership · 4 breakdowns a month</p>
         <h1>Turn any viral video into <em>your next Reel.</em></h1>
         <p class="subline">&hellip;without copying it and watching it flop.</p>
-        <p class="lead">It&rsquo;s a weekly system. I find what's working, I break down exactly why it went viral, and I give you a step by step to use it in your next Reel. So you're never copying. You're using what worked and <b>making it your own.</b></p>
+        <p class="lead">Every week you get an in-depth breakdown that tells you <b>EXACTLY</b> what to post, why it's working right now, and how to make it work in your niche. So you're never copying. You're using what worked and <b>making it your own.</b></p>
         <div class="cta">
           <!--open--><a class="pill solid plain" href="#pricing" data-scroll><span class="sq"></span><span>Join now</span><span aria-hidden="true">→</span></a>
           <span class="ends">30-day guarantee</span><!--/open-->
@@ -101,7 +101,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
     <div class="student">
       <p class="label eyebrow">Not just me</p>
       <h3>Lukas usually got around 2K views. Then he used the method.</h3>
-      <p class="lead">His first Reel built on a pattern from a breakdown hit 886K views. A few days later, the same pattern did it again: 1.1M.</p>
+      <p class="lead">His first Reel built on a pattern from a breakdown hit 886K views. A few days later, the same pattern did it again: 1.1M. <b>Not luck. Twice in a row.</b></p>
       <img src="/landing/lukas-results.jpg" alt="Lukas's usual Reels at around 2K views, then two Reels at 886K and 1.1M views" width="1500" height="1005" loading="lazy">
     </div>
     %%CTA%%
@@ -154,6 +154,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
     <p class="label eyebrow">But I already tried that</p>
     <h2 class="big">Tried copying viral videos and they flopped?</h2>
     <div class="flop-copy">
+      <p class="one-video">Breaking down ONE viral video doesn&rsquo;t work. It might be luck, and you end up copying the wrong thing. So every week I break down <b>100 Reels from one creator</b> and find the pattern that keeps showing up. That&rsquo;s not a coincidence. <b>That&rsquo;s the thing to copy.</b></p>
       <p class="big-line">That&rsquo;s because you copied the <em>WHAT</em> without the <em>WHY.</em></p>
       <p class="pull">The <b>DO &rarr; WHY &rarr; HOW</b> method fixes that: see what the video does, understand why it worked, then work out how to make it yours. Creator Breakdowns does that for you every week, so you don&rsquo;t have to spend 12 hours analyzing videos and hunting for patterns.</p>
     </div>
@@ -227,10 +228,10 @@ export const breakdownsHtml = `<div class="wrap topbar">
     <div class="course">
       <figure class="shot"><img src="/landing/start.jpg" alt="Martin Wang's Instagram profile when he started: 35 posts, 44 followers" width="760" height="511"><figcaption class="tag label">35 posts in · 44 followers</figcaption></figure>
       <div class="copy">
-        <p>This is my account after my first 35 posts. By then I had already paid for two courses that cost me over $5,000 combined, and I still hadn't learned anything I could use.</p>
+        <p>This is my account after my first 35 posts. By then I had already paid for two courses that cost me over $5,000 combined, and I still hadn't learned anything I could use. I spent months studying hook theory while the algorithm was literally showing me what goes viral every day.</p>
         <p>Everything was <b>prerecorded</b>. Prerecorded means generic advice that won't stay up to date: just the fundamentals, the same ones you can find anywhere else for free.</p>
         <p>What actually worked was <b>breaking down other creators and watching their strategy in real time.</b> What's working for them right now is probably what's going to work for the next few months at least. I could take their strategy, study what was working, and study <b>why</b> they were doing what they were doing.</p>
-        <div class="pull">You don't need a course. Every creator's lessons are already in their content.</div>
+        <div class="pull">Courses teach you the theory of why videos go viral. Creator Breakdowns shows you exactly what's working right now, why it works, and how to make it yours.</div>
         <p>So that's what this is. I break down the creators, I explain why they're doing what they're doing, and you learn at the same time as you find out the best strategies from the best people in the industry.</p>
         <div class="receipts">
           <div><b>$5K+</b><small>on two courses. Nothing to show for it</small></div>
