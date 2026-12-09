@@ -154,9 +154,20 @@ export const breakdownsHtml = `<div class="wrap topbar">
     <p class="label eyebrow">But I already tried that</p>
     <h2 class="big">Tried copying viral videos and they flopped?</h2>
     <div class="flop-copy">
-      <p class="one-video">Breaking down ONE viral video doesn&rsquo;t work. It might be luck, and you end up copying the wrong thing. So every week I break down <b>100 Reels from one creator</b> and find the pattern that keeps showing up. That&rsquo;s not a coincidence. <b>That&rsquo;s the thing to copy.</b></p>
-      <p class="big-line">That&rsquo;s because you copied the <em>WHAT</em> without the <em>WHY.</em></p>
-      <p class="pull">The <b>DO &rarr; WHY &rarr; HOW</b> method fixes that: see what the video does, understand why it worked, then work out how to make it yours. Creator Breakdowns does that for you every week, so you don&rsquo;t have to spend 12 hours analyzing videos and hunting for patterns.</p>
+      <p class="big-line">It&rsquo;s not your fault. You copied <em>ONE</em> video.</p>
+      <p class="one-video">One viral video can be luck. Good timing, a trend, a lucky push from the algorithm. When you copy it, you&rsquo;re guessing which part made it blow up. Most of the time you copy the wrong part, and it flops.</p>
+      <div class="flop-vs">
+        <div class="vs-card vs-no">
+          <p class="label">What most people do</p>
+          <ol><li>Find one viral video</li><li>Copy it</li><li>It flops</li><li>Wonder what went wrong</li></ol>
+        </div>
+        <div class="vs-card vs-yes">
+          <p class="label">What Creator Breakdowns does</p>
+          <ol><li>I go through <b>100 Reels</b> from one creator</li><li>I find the pattern that goes viral <b>again and again</b></li><li>I explain <b>why</b> it works, in plain English</li><li>I show you <b>exactly how</b> to use it in your niche</li></ol>
+        </div>
+      </div>
+      <p class="big-line flop-end">Once can be luck. Over and over is a pattern. <em>That&rsquo;s the thing to copy.</em></p>
+      <p class="one-video flop-note">Doing this yourself takes 12+ hours a week. I do it for you, every week.</p>
     </div>
     %%CTA%%
   </div>
