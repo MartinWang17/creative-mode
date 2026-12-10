@@ -40,9 +40,9 @@ html:has(.cm){scroll-behavior:smooth}
 .cm .by{margin-top:36px;color:var(--muted)}
 .cm .by a{color:var(--chalk);text-decoration:none;border-bottom:2px solid var(--oak);padding-bottom:3px;transition:border-color .2s}
 .cm .by a:hover{border-color:var(--birch)}
-.cm .hlinks{margin-top:18px;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px 12px;font-size:15px;color:var(--muted)}
-.cm .hlinks a{color:var(--chalk);text-decoration:none;border-bottom:1px solid var(--oak);padding-bottom:2px;overflow-wrap:anywhere}
-.cm .hlinks a:hover{border-color:var(--birch)}
+.cm .hlinks{margin-top:18px;margin-left:-8px;display:flex;gap:6px}
+.cm .hlinks a{color:var(--muted);display:inline-flex;padding:8px;border-radius:10px;transition:color .2s}
+.cm .hlinks a:hover,.cm .hlinks a:focus-visible{color:var(--birch)}
 .cm .hero .pill{margin-top:44px}
 .cm .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px}
 .cm .topbar a.home{font-family:var(--display);font-size:30px;line-height:1;text-decoration:none}
