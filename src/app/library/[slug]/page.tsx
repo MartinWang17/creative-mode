@@ -117,7 +117,7 @@ function EndBlock() {
   if (doorsOpen(now)) {
     heading = "You just read 1 breakdown. Members get one every week.";
     body =
-      "A new creator decoded every week, the AI Script Button to turn it into your own Reel, and the full library. Founding price is $19.99 a month (or $197 a year), locked in for life. Doors close Sunday, December 13 at 11:59pm ET.";
+      "A new creator decoded every week, the AI Script Button to turn it into your own Reel, and the full library. Founding price is $19.99 every 4 weeks (or $197 a year), locked in for life. Doors close Sunday, December 13 at 11:59pm ET.";
     cta = { href: "/creator-breakdown", label: "Join now" };
   } else if (cartClosed(now)) {
     heading = "Doors are closed";

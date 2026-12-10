@@ -246,9 +246,9 @@ export const breakdownsHtml = `<div class="wrap topbar">
 </section><!--/open-->
 <!--open--><section class="bigmac">
   <div class="wrap">
-    <p class="lead">$19.99 a month for four breakdowns. Here's what that actually is.</p>
+    <p class="lead">$19.99 every 4 weeks for four breakdowns. Here's what that actually is.</p>
     <div class="grid">
-      <div class="tile"><b>1.5</b><span>Big Mac meals. That's the whole month.</span></div>
+      <div class="tile"><b>1.5</b><span>Big Mac meals. That's 4 whole weeks.</span></div>
       <div class="tile"><b>$5</b><span>per breakdown. Literally.</span></div>
       <div class="tile"><b>1 day</b><span>a week without Starbucks and you can afford this.</span></div>
     </div>
@@ -282,12 +282,12 @@ export const breakdownsHtml = `<div class="wrap topbar">
       </div>
       <div class="total"><span>Total value on annual</span><span>$642+</span></div>
       <div class="today">
-        <div><p class="label eyebrow">Founding price</p><p class="t" style="margin:8px 0 0">Today's price</p><p class="off">All of it for <em>$197 a year</em>. That&rsquo;s <em>$16.42 a month, 2 months free</em>, and every annual-only bonus is yours. Or $19.99 a month for the core and Bonuses 1 and 2.</p></div>
-        <p class="p" style="margin:0">$197<small>/year</small><span class="yr">$16.42/mo · or $19.99 monthly</span></p>
+        <div><p class="label eyebrow">Founding price</p><p class="t" style="margin:8px 0 0">Today's price</p><p class="off">All of it for <em>$197 a year</em>. That&rsquo;s <em>$3.79 a week, 24% off</em>, and every annual-only bonus is yours. Or $19.99 every 4 weeks for the core and Bonuses 1 and 2.</p></div>
+        <p class="p" style="margin:0">$197<small>/year</small><span class="yr">$3.79 a week · or $19.99 every 4 weeks</span></p>
       </div><!--/open-->
       <!--closed--><div class="today">
-        <div><p class="label eyebrow">Next launch</p><p class="t" style="margin:8px 0 0">Doors are closed</p><p class="off">When doors open again it's <em>$26.99 a month</em> or <em>$267 a year</em>. The waitlist hears first.</p></div>
-        <p class="p" style="margin:0">$26.99<small>/month</small><span class="yr">or $267/year</span></p>
+        <div><p class="label eyebrow">Next launch</p><p class="t" style="margin:8px 0 0">Doors are closed</p><p class="off">When doors open again it's <em>$26.99 every 4 weeks</em> or <em>$267 a year</em>. The waitlist hears first.</p></div>
+        <p class="p" style="margin:0">$26.99<small> every 4 weeks</small><span class="yr">or $267/year</span></p>
       </div><!--/closed-->
     </div>
     <!--closed--><a class="pill label solid" href="#waitlist" data-scroll style="margin-top:30px"><span class="sq"></span><span>Join the waitlist</span><span aria-hidden="true">→</span></a><!--/closed-->
@@ -297,7 +297,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
         <span class="best-tag label">Best deal</span>
         <p class="label">Annual</p>
         <p class="price">$197<small> every 52 weeks</small></p>
-        <p class="permo">That&rsquo;s $3.79 a week · 2 months free</p>
+        <p class="permo">That&rsquo;s $3.79 a week · save 24%</p>
         <p class="lock">$197 locked forever. $267 after Sunday.</p>
         <p class="plan-for">For when you&rsquo;re committed to 1 full year of learning and growth.</p>
         <ul class="incl">
@@ -314,13 +314,13 @@ export const breakdownsHtml = `<div class="wrap topbar">
       </div>
       <div class="plan">
         <p class="label">Monthly</p>
-        <p class="price">$19.99<small> a month</small></p>
-        <p class="permo">About $4.61 a week · a new breakdown every week</p>
-        <p class="was">$26.99/month next launch</p>
+        <p class="price">$19.99<small> every 4 weeks</small></p>
+        <p class="permo">About $5 a week · a new breakdown every week</p>
+        <p class="was">$26.99 every 4 weeks next launch</p>
         <p class="lock">Founding price, locked for life</p>
         <p class="plan-for">The best place to start if you&rsquo;re iffy and just want to try it out.</p>
         <ul class="incl">
-          <li>4 creator breakdowns a month</li>
+          <li>A new creator breakdown every week</li>
           <li>The AI Script Button</li>
           <li>The full library, tagged by difficulty and format</li>
           <li>Bonus 1: The Founding Library</li>
@@ -354,7 +354,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
       <div><b data-u="m">0</b><small>minutes</small></div>
       <div><b data-u="s">0</b><small>seconds</small></div>
     </div>
-    <p class="after">Whoever joins before then keeps $19.99 a month or $197 a year for as long as they stay a member. The next launch will be $26.99 a month or $267 a year.</p>
+    <p class="after">Whoever joins before then keeps $19.99 every 4 weeks or $197 a year for as long as they stay a member. The next launch will be $26.99 every 4 weeks or $267 a year.</p>
   </div>
 </section><!--/open-->
 <!--closed--><section class="deadline" id="waitlist">
@@ -420,7 +420,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
       <details><summary><span>Is it just Instagram?</span><i>+</i></summary><p>The data comes from Instagram Reels. The hook, topic and format patterns carry to TikTok and Shorts.</p></details>
       <details><summary><span>Can I cancel?</span><i>+</i></summary><p>Anytime, from your account page. No emails, no calls. You keep access until the end of the period you paid for.</p></details>
       <details><summary><span>Is there a guarantee?</span><i>+</i></summary><p>Yes, the I-Gotchu Guarantee. Read 4 breakdowns and try it. If for any reason you don't like it, ask for a refund within 30 days and we'll handle it for you, on monthly or annual.</p></details>
-      <!--open--><details><summary><span>Does the founding price really stay the same?</span><i>+</i></summary><p>Yes. Join before doors close and you pay $19.99 a month or $197 a year for as long as you stay a member, even when the next launch is priced higher.</p></details><!--/open-->
+      <!--open--><details><summary><span>Does the founding price really stay the same?</span><i>+</i></summary><p>Yes. Join before doors close and you pay $19.99 every 4 weeks or $197 a year for as long as you stay a member, even when the next launch is priced higher.</p></details><!--/open-->
       <!--closed--><details><summary><span>When do doors open again?</span><i>+</i></summary><p>There's no date yet. Join the waitlist and you'll hear first.</p></details><!--/closed-->
     </div>
     %%CTA%%
@@ -430,11 +430,11 @@ export const breakdownsHtml = `<div class="wrap topbar">
 <section class="cta-final">
   <div class="wrap">
     <!--open--><div class="doors wide" role="note"><span class="label">Doors close</span><b>Sun Dec 13 · 11:59pm ET</b><span class="sub">After that, nobody can join until the next launch. And I don't know when that is yet lol.</span></div>
-    <h2 class="big" style="margin-top:34px">Four breakdowns a month. $5 each.</h2>
+    <h2 class="big" style="margin-top:34px">One breakdown a week. $5 each.</h2>
     <p class="lead">A fresh strategy from a different niche every week. Lock in the founding price before doors close.</p>
     <a class="pill label solid" href="#pricing" data-scroll style="margin-top:30px"><span class="sq"></span><span>Join now</span><span aria-hidden="true">→</span></a><!--/open-->
     <!--closed--><p class="label eyebrow">Doors are closed</p>
-    <h2 class="big">Four breakdowns a month.</h2>
+    <h2 class="big">One breakdown a week.</h2>
     <p class="lead">A fresh strategy from a different niche every week. Join the waitlist and you'll hear first when doors open again.</p>
     <a class="pill label solid" href="#waitlist" data-scroll style="margin-top:30px"><span class="sq"></span><span>Join the waitlist</span><span aria-hidden="true">→</span></a><!--/closed-->
   </div>

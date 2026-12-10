@@ -21,7 +21,7 @@ export default function TermsPage() {
       </p>
       <h2>Billing</h2>
       <ul>
-        <li>Plans renew automatically every month or every year until you cancel.</li>
+        <li>Plans renew automatically every 4 weeks (monthly plan; older monthly memberships renew each calendar month) or every year until you cancel.</li>
         <li>Payments are handled by Stripe. We never see or store your full card number.</li>
         <li>
           Founding prices stay locked for as long as your subscription stays active. If you cancel

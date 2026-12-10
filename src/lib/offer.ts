@@ -36,6 +36,7 @@ export const offer = {
       id: "annual" as PlanId,
       name: "Annual",
       interval: "year" as const,
+      intervalCount: 1,
       per: "/year",
       founding: { cents: 19700, label: "$197" },
       public: { cents: 26700, label: "$267" },
@@ -46,8 +47,10 @@ export const offer = {
     {
       id: "monthly" as PlanId,
       name: "Monthly",
-      interval: "month" as const,
-      per: "/month",
+      // Billed every 4 weeks (13 times a year), not by calendar month (Martin, Dec 10 2026).
+      interval: "week" as const,
+      intervalCount: 4,
+      per: " every 4 weeks",
       founding: { cents: 1999, label: "$19.99" },
       public: { cents: 2699, label: "$26.99" },
       bonus: null,

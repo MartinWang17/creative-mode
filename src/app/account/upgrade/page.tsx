@@ -45,7 +45,7 @@ export default async function ConfirmUpgradePage({
           </Row>
           <Row label="Credit">
             {preview.credit > 0
-              ? `-${money(preview.credit, preview.currency)} for the unused part of your current month`
+              ? `-${money(preview.credit, preview.currency)} for the unused part of your current billing period`
               : "None"}
           </Row>
           <Row label="Charged today">

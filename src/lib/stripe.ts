@@ -16,7 +16,9 @@ export async function getPriceId(planId: PlanId, founding: boolean) {
   if (!plan) throw new Error(`Unknown plan ${planId}`);
   const tier = founding ? "founding" : "public";
   const amount = plan[tier];
-  const lookupKey = `${tier}_${plan.id}_${amount.cents}_${offer.currency}`;
+  // The 4-week monthly plan gets its own key so it never reuses the old calendar-month price.
+  const cadence = plan.interval === "week" ? `_${plan.intervalCount}w` : "";
+  const lookupKey = `${tier}_${plan.id}_${amount.cents}_${offer.currency}${cadence}`;
 
   const stripe = getStripe();
   const existing = await stripe.prices.list({ lookup_keys: [lookupKey], limit: 1 });
@@ -27,7 +29,7 @@ export async function getPriceId(planId: PlanId, founding: boolean) {
     product,
     currency: offer.currency,
     unit_amount: amount.cents,
-    recurring: { interval: plan.interval },
+    recurring: { interval: plan.interval, interval_count: plan.intervalCount },
     lookup_key: lookupKey,
     nickname: `${tier === "founding" ? "Founding" : "Public"} ${plan.name}`,
     metadata: { plan: plan.id, tier },
