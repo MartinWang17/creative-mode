@@ -2,8 +2,9 @@ import Link from "next/link";
 import Shell from "@/components/Shell";
 import { hasStripe } from "@/lib/env";
 import { getStripe } from "@/lib/stripe";
+import { addInstagramAfterCheckout } from "@/app/instagram-actions";
 
-type Search = Promise<{ session_id?: string; email_moved?: string; email_error?: string }>;
+type Search = Promise<{ session_id?: string; email_moved?: string; email_error?: string; ig?: string }>;
 
 const EMAIL_ERRORS: Record<string, string> = {
   invalid: "That doesn't look like an email address. Try again.",
@@ -15,7 +16,7 @@ const EMAIL_ERRORS: Record<string, string> = {
 
 // Stripe sends buyers here after paying.
 export default async function WelcomePage({ searchParams }: { searchParams: Search }) {
-  const { session_id, email_moved, email_error } = await searchParams;
+  const { session_id, email_moved, email_error, ig } = await searchParams;
   let email: string | null = null;
   if (session_id && hasStripe()) {
     try {
@@ -104,6 +105,37 @@ export default async function WelcomePage({ searchParams }: { searchParams: Sear
                 </button>
               </form>
             </details>
+          </div>
+        )}
+        {session_id && (
+          <div className="mt-6 border-2 border-oak px-5 py-4">
+            {ig === "saved" ? (
+              <p className="text-chalk/85">
+                <b className="text-birch">Got it.</b> I&apos;ll keep an eye out for your Reels. When one pops off, I want to hear about it.
+              </p>
+            ) : (
+              <>
+                <p className="text-chalk/85">
+                  <b className="text-chalk">What&apos;s your Instagram?</b> I want to see what you post with this, and cheer you on
+                  when a Reel takes off.
+                </p>
+                {ig === "bad" && <p className="mt-2 text-sm text-birch">That doesn&apos;t look like an Instagram handle. Try again, like @yourname.</p>}
+                <form action={addInstagramAfterCheckout} className="mt-3 flex flex-col gap-3 sm:flex-row">
+                  <input type="hidden" name="session_id" value={session_id} />
+                  <input
+                    name="instagram"
+                    required
+                    autoComplete="off"
+                    autoCapitalize="none"
+                    placeholder="@yourname"
+                    className="min-w-0 flex-1 border-2 border-oak bg-bedrock px-4 py-3 text-chalk outline-none focus:border-birch"
+                  />
+                  <button type="submit" className="label rounded-full border-2 border-birch px-5 py-3 text-xs text-birch hover:bg-forest">
+                    Save
+                  </button>
+                </form>
+              </>
+            )}
           </div>
         )}
         <p className="mt-6 text-chalk/75">

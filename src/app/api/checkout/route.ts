@@ -29,6 +29,10 @@ export async function POST(request: NextRequest) {
     ...(viewer?.email ? { customer_email: viewer.email } : {}),
     automatic_tax: { enabled: tax },
     billing_address_collection: tax ? "required" : "auto",
+    // Buyer Instagram tracker: optional handle so Martin can cheer on (and spot) members who pop off.
+    custom_fields: [
+      { key: "instagram", label: { type: "custom", custom: "Your Instagram handle (optional)" }, type: "text", optional: true },
+    ],
     success_url: `${base}/welcome?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${base}/creator-breakdown#pricing`,
     ...(plan === "annual" && (await getSettings()).reelReviewBonus && (await reelReviewsLeft()) > 0

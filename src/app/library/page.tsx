@@ -6,6 +6,7 @@ import { createAdminClient } from "@/lib/supabase/server";
 import { DIFFICULTIES, SIZES } from "@/lib/tags";
 import { foundingPricing, joinHref, offer } from "@/lib/offer";
 import LibraryGrid from "@/components/LibraryGrid";
+import { addMyInstagram } from "@/app/instagram-actions";
 
 export const dynamic = "force-dynamic";
 
@@ -26,9 +27,9 @@ type Row = {
 export default async function LibraryPage({
   searchParams,
 }: {
-  searchParams: Promise<{ format?: string; size?: string; level?: string }>;
+  searchParams: Promise<{ format?: string; size?: string; level?: string; ig?: string }>;
 }) {
-  const { format: picked, size: pickedSize, level: pickedLevel } = await searchParams;
+  const { format: picked, size: pickedSize, level: pickedLevel, ig } = await searchParams;
   const viewer = await getViewer();
   let rows: Row[] = [];
   if (hasSupabase()) {
@@ -95,11 +96,50 @@ export default async function LibraryPage({
       (foundingPricing() ? annualPlan.founding.cents : annualPlan.public.cents)
     : 0;
 
+  // Members without an Instagram handle yet get a small ask (buyer tracker). If the column isn't there yet, no ask.
+  let askInstagram = false;
+  if (viewer?.member && viewer.hasAccess && !viewer.isAdmin) {
+    const { data: igRow, error: igError } = await createAdminClient()
+      .from("members")
+      .select("instagram")
+      .eq("email", viewer.email)
+      .maybeSingle<{ instagram: string | null }>();
+    askInstagram = !igError && !igRow?.instagram;
+  }
+
   return (
     <Shell viewer={viewer}>
       <div className="pt-10">
         <p className="label text-sm text-birch">Library</p>
         <h1 className="font-display mt-3 text-6xl sm:text-7xl">Creator breakdowns</h1>
+        {ig === "saved" && (
+          <p className="mt-4 max-w-xl border-2 border-oak px-4 py-3 text-sm text-chalk/85">
+            <b className="text-birch">Got it.</b> I&apos;ll keep an eye out for your Reels.
+          </p>
+        )}
+        {askInstagram && (
+          <div className="mt-4 max-w-xl border-2 border-oak px-4 py-3 text-sm text-chalk/85">
+            <p>
+              <b className="text-chalk">What&apos;s your Instagram?</b> I want to see what you post with this, and cheer you on when a
+              Reel takes off.
+            </p>
+            {ig === "bad" && <p className="mt-2 text-birch">That doesn&apos;t look like an Instagram handle. Try again, like @yourname.</p>}
+            <form action={addMyInstagram} className="mt-3 flex flex-col gap-3 sm:flex-row">
+              <input type="hidden" name="back" value="/library" />
+              <input
+                name="instagram"
+                required
+                autoComplete="off"
+                autoCapitalize="none"
+                placeholder="@yourname"
+                className="min-w-0 flex-1 border-2 border-oak bg-bedrock px-4 py-2 text-chalk outline-none focus:border-birch"
+              />
+              <button type="submit" className="label rounded-full border-2 border-birch px-5 py-2 text-xs text-birch hover:bg-forest">
+                Save
+              </button>
+            </form>
+          </div>
+        )}
         {!viewer?.hasAccess && (
           <p className="mt-4 max-w-xl text-chalk/75">
             Free breakdowns are open to everyone.{" "}

@@ -326,6 +326,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <div className="pt-10">
         <p className="label text-sm text-birch">Admin</p>
         <h1 className="font-display mt-3 text-6xl sm:text-7xl">Dashboard</h1>
+        <a href="/admin/instagram" className="label mt-4 inline-block rounded-full border-2 border-birch px-4 py-2 text-xs text-birch hover:bg-forest">
+          🔥 Buyer tracker: who&apos;s popping off →
+        </a>
       </div>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
