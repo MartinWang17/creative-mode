@@ -513,3 +513,17 @@ html:has(.cm){scroll-behavior:smooth}
 .cm .mid-cta small{font-size:14px;color:var(--birch);opacity:.85}
 /* A row with only one span (e.g. the Reel review row with the count hidden) must wrap like a normal label */
 .cm .sheet .row.hot>span:only-child{white-space:normal;color:inherit}
+
+/* Lana free-sample section (Dec 9) */
+.cm .lana .lead b{color:var(--chalk);font-weight:600}
+.cm .lana .lead b.q{color:var(--birch)}
+.cm .lana .howto{margin:44px 0 0;color:var(--birch)}
+.cm .lana .steps4{margin-top:16px}
+.cm .lana .s4 p b{color:var(--chalk);font-weight:600}
+.cm .lana .howknow{margin-top:28px;padding:24px 26px;background:var(--forest);border:2px solid var(--birch);max-width:820px}
+.cm .lana .howknow .label{margin:0 0 10px;color:var(--birch)}
+.cm .lana .howknow p:last-child{margin:0;color:var(--chalk);font-size:clamp(17px,1.5vw,19px);line-height:1.55}
+.cm .lana .howknow b{color:var(--birch);font-weight:600}
+.cm .lana .oneline{font-family:var(--display);font-size:clamp(30px,3.6vw,50px);line-height:1;margin:44px 0 0;color:var(--chalk);text-wrap:balance}
+.cm .lana .oneline em{color:var(--birch);font-style:normal}
+.cm .lana .lead.small{font-size:16px;margin-top:16px}

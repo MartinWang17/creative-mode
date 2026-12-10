@@ -108,47 +108,28 @@ export const breakdownsHtml = `<div class="wrap topbar">
   </div>
 </section>
 
-<section class="band">
+<section class="band lana">
   <div class="wrap">
-    <p class="label eyebrow">Every week is different</p>
-    <h2 class="big">A different niche, a different style, a different strategy. Every single week.</h2>
-    <p class="lead">The best strategies rarely come from your own niche. They come from a corner of the industry you'd never think to look at. Every week, Creator Breakdowns brings you one of those.</p>
-    <div class="niche three two">
-      <div class="ncard">
-        <div class="from"><span>Solo lifestyle</span><i>→</i><span class="to">Fitness</span></div>
-        <h3>Label yourself before anyone else can.</h3>
-        <p>A lifestyle creator opens her Reels with one sentence that labels her: &ldquo;single, childfree, lives alone, no friends&rdquo;. That one pattern drove 72% of her views.</p>
-        <p class="res"><span class="label">Same pattern in fitness</span>&ldquo;pov: you&rsquo;re 34, just started lifting, and you&rsquo;re the weakest one in the gym.&rdquo;</p>
-      </div>
-      <div class="ncard">
-        <div class="from"><span>Learning</span><i>→</i><span class="to">Cooking</span></div>
-        <h3>Start a timer and learn it on camera.</h3>
-        <p>A creator names something he doesn&rsquo;t understand, starts a timer and learns it in 60 seconds. You stay to see if he pulls it off. One of these did 182x his usual views.</p>
-        <p class="res"><span class="label">Same pattern in cooking</span>&ldquo;Sourdough. I have no clue how it works. Starting timer now.&rdquo;</p>
-      </div>
+    <p class="label eyebrow">A free sample</p>
+    <h2 class="big">Here&rsquo;s ONE pattern from ONE breakdown.</h2>
+    <p class="lead"><b class="q">&ldquo;Single dude, never had a girlfriend, working a 9-5.&rdquo;</b> This kind of hook is making average people go insanely viral. My Trial Reel with it hit <b>1.1M views</b> and got me <b>28K followers</b>. Lukas went from around 2K views to <b>886K</b>, then <b>1.1M</b>.</p>
+    <p class="label howto">How to do it in 4 steps</p>
+    <div class="steps4">
+      <div class="s4"><span class="k">1</span><h3>List your labels</h3><p>Write down about 10 labels people would put on you. Single, sober, child-free, lives in a basement. Ask your friends and family too. Your best friend and your mom will say very different things.</p></div>
+      <div class="s4"><span class="k">2</span><h3>Stack the judgy ones</h3><p>Pick the 3 or 4 most unique to you. Bonus points if people might judge you for them. Stack them, like &ldquo;dropout, living in a basement, girlfriend of 4.5 years.&rdquo;</p></div>
+      <div class="s4"><span class="k">3</span><h3>Show the opposite</h3><p><b>The most important part.</b> Show your day as the OPPOSITE of what people expect. Lukas&rsquo;s labels sound kinda sad. But when you watch, he&rsquo;s actually happy, living a cozy, comfortable life.</p></div>
+      <div class="s4"><span class="k">4</span><h3>Keep it ordinary</h3><p>Skip big holidays like Christmas. Use a Friday night, a Sunday reset, a lunch break. Then spam it in Trial Reels.</p></div>
     </div>
-    <div class="weekly stack">
-      <p class="onepct">Improve your content skills <em>1% every week,</em> just by reading about the top creators&rsquo; strategies.</p>
-      <p><b>That's exactly what you get from Creator Breakdowns:</b> a brand-new, fresh strategy from another part of the industry, every single week, broken down to the point where you can apply it to your own account.</p>
+    <div class="howknow">
+      <p class="label">How do I know? Is this just &ldquo;trust me bro&rdquo;?</p>
+      <p>Nuh uh. I spent 12 hours breaking down every Reel from Lana, who grew to <b>253K followers in just 68 posts</b>. One video can just be lucky. But this showed up across all of them, and her holiday videos did way worse.</p>
     </div>
+    <p class="oneline">This is one pattern. <em>You get one like this every week.</em></p>
+    <p class="lead small">I don&rsquo;t guess. I do the studying and show you what&rsquo;s working, from a new creator every week, with the steps to make it yours.</p>
     %%CTA%%
   </div>
 </section>
 
-<section class="band swap">
-  <div class="wrap">
-    <p class="label eyebrow">The method</p>
-    <h2 class="big">SWAP: swap your own story into a format that's already proven.</h2>
-    <p class="lead">Every breakdown runs on the same four steps. You learn them once in the free training, then practise them on a new creator every week.</p>
-    <div class="steps4">
-      <div class="s4"><span class="k">S</span><h3>Spot it</h3><p>Find the Reels that did 10x or more of the creator's usual views. Check them against the 6 levers that make a video worth using. If it doesn't hit them, skip it.</p></div>
-      <div class="s4"><span class="k">W</span><h3>Why it worked</h3><p>Use the <b>DO &rarr; WHY &rarr; HOW</b> method: what the video DOES, WHY that works on people, and HOW you&rsquo;d do it in your niche. This is the part most people skip, and it's exactly why I break down whole accounts to spot the patterns.</p></div>
-      <div class="s4"><span class="k">A</span><h3>Adapt the structure</h3><p>Keep the hook, the format and the order. Not the video.</p></div>
-      <div class="s4"><span class="k">P</span><h3>Put yourself in</h3><p>Your own story, your niche, your face. Because you know why it worked, you can change everything else and keep what matters. That's why it's never copying.</p></div>
-    </div>
-    %%CTA%%
-  </div>
-</section>
 <section class="band flopped">
   <div class="wrap">
     <p class="label eyebrow">But I already tried that</p>
