@@ -527,3 +527,11 @@ html:has(.cm){scroll-behavior:smooth}
 .cm .lana .oneline{font-family:var(--display);font-size:clamp(30px,3.6vw,50px);line-height:1;margin:44px 0 0;color:var(--chalk);text-wrap:balance}
 .cm .lana .oneline em{color:var(--birch);font-style:normal}
 .cm .lana .lead.small{font-size:16px;margin-top:16px}
+/* Lana section readability (Dec 9) */
+.cm .lana .lead{color:var(--chalk);font-size:clamp(19px,1.7vw,22px);line-height:1.6;max-width:62ch}
+.cm .lana .s4 h3{font-size:32px}
+.cm .lana .s4 p{color:var(--chalk);opacity:.92;font-size:18px;line-height:1.6}
+.cm .lana .howknow p:last-child{font-size:clamp(18px,1.6vw,21px);line-height:1.6}
+.cm .lana .lead.small{font-size:clamp(18px,1.5vw,20px);opacity:.9}
+.cm .lana .howto{font-size:12px}
+@media(min-width:961px){.cm .lana .steps4{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.cm .lana .s4{padding:28px 30px}}
