@@ -130,6 +130,21 @@ export const breakdownsHtml = `<div class="wrap topbar">
   </div>
 </section>
 
+<section class="band peek">
+  <div class="wrap">
+    <p class="label eyebrow">Peek inside</p>
+    <h2 class="big">This is what a breakdown looks like.</h2>
+    <p class="lead">Every breakdown looks like this. The numbers, the charts, and the patterns nobody else noticed. These 4 pages are from a real one.</p>
+    <div class="pages">
+      <figure class="page"><img src="/landing/peek-01.jpg" alt="1 · What matters most (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">1 · What matters most</figcaption></figure>
+      <figure class="page"><img src="/landing/peek-02.jpg" alt="2 · The turn: one video split the account (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">2 · The turn: one video split the account</figcaption></figure>
+      <figure class="page"><img src="/landing/peek-03.jpg" alt="3 · The hook (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">3 · The hook</figcaption></figure>
+      <figure class="page"><img src="/landing/peek-04.jpg" alt="4 · Subtle pattern 1: a virtue plus mischief (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">4 · Subtle pattern 1: a virtue plus mischief</figcaption></figure>
+    </div>
+    <p class="note">Every breakdown also covers the creator&rsquo;s best format in one line, how to apply it to your niche, the AI Script Button, and every Reel in a sortable table.</p>
+    %%CTA%%
+  </div>
+</section>
 <section class="band flopped">
   <div class="wrap">
     <p class="label eyebrow">But I already tried that</p>
@@ -170,27 +185,6 @@ export const breakdownsHtml = `<div class="wrap topbar">
   </div>
 </section>
 
-<section class="band peek">
-  <div class="wrap">
-    <p class="label eyebrow">Peek inside</p>
-    <h2 class="big">This is what a breakdown looks like.</h2>
-    <p class="lead">Ten pages from the free breakdown. The numbers, the charts, and the subtle things the creator does that nobody else noticed. Every Reel it quotes links to the Reel.</p>
-    <div class="pages">
-      <figure class="page"><img src="/landing/peek-01.jpg" alt="1 · What matters most (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">1 · What matters most</figcaption></figure>
-      <figure class="page"><img src="/landing/peek-02.jpg" alt="2 · The turn: one video split the account (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">2 · The turn: one video split the account</figcaption></figure>
-      <figure class="page"><img src="/landing/peek-03.jpg" alt="3 · The hook (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">3 · The hook</figcaption></figure>
-      <figure class="page"><img src="/landing/peek-04.jpg" alt="4 · Subtle pattern 1: a virtue plus mischief (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">4 · Subtle pattern 1: a virtue plus mischief</figcaption></figure>
-      <figure class="page"><img src="/landing/peek-05.jpg" alt="5 · Subtle pattern 2: the job-title comparison (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">5 · Subtle pattern 2: the job-title comparison</figcaption></figure>
-      <figure class="page"><img src="/landing/peek-06.jpg" alt="6 · Subtle pattern 3: same trait, 32x the views (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">6 · Subtle pattern 3: same trait, 32x the views</figcaption></figure>
-      <figure class="page"><img src="/landing/peek-07.jpg" alt="7 · Where the views come from (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">7 · Where the views come from</figcaption></figure>
-      <figure class="page"><img src="/landing/peek-08.jpg" alt="8 · The core pattern (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">8 · The core pattern</figcaption></figure>
-      <figure class="page"><img src="/landing/peek-09.jpg" alt="9 · Share of Reels vs share of views (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">9 · Share of Reels vs share of views</figcaption></figure>
-      <figure class="page"><img src="/landing/peek-10.jpg" alt="10 · All 100 Reels, flop to 42.8x (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">10 · All 100 Reels, flop to 42.8x</figcaption></figure>
-    </div>
-    <p class="note">Every breakdown also covers the creator&rsquo;s best format in one line, how to apply it to your niche, the AI Script Button, and every Reel in a sortable table.</p>
-    %%CTA%%
-  </div>
-</section>
 <section class="band fb">
   <div class="wrap">
     <p class="label eyebrow">From the free breakdown</p>
