@@ -296,8 +296,8 @@ export const breakdownsHtml = `<div class="wrap topbar">
       <div class="plan best">
         <span class="best-tag label">Best deal</span>
         <p class="label">Annual</p>
-        <p class="price">$197<small>/year</small></p>
-        <p class="permo">That&rsquo;s $16.42/mo · 2 months free</p>
+        <p class="price">$197<small> every 52 weeks</small></p>
+        <p class="permo">That&rsquo;s $3.79 a week · 2 months free</p>
         <p class="lock">$197 locked forever. $267 after Sunday.</p>
         <p class="plan-for">For when you&rsquo;re committed to 1 full year of learning and growth.</p>
         <ul class="incl">
@@ -314,7 +314,8 @@ export const breakdownsHtml = `<div class="wrap topbar">
       </div>
       <div class="plan">
         <p class="label">Monthly</p>
-        <p class="price">$19.99<small>/month</small></p>
+        <p class="price">$19.99<small> a month</small></p>
+        <p class="permo">About $4.61 a week · a new breakdown every week</p>
         <p class="was">$26.99/month next launch</p>
         <p class="lock">Founding price, locked for life</p>
         <p class="plan-for">The best place to start if you&rsquo;re iffy and just want to try it out.</p>
