@@ -141,6 +141,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
       <figure class="page"><img src="/landing/peek-03.jpg" alt="3 · The hook (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">3 · The hook</figcaption></figure>
       <figure class="page"><img src="/landing/peek-04.jpg" alt="4 · Subtle pattern 1: a virtue plus mischief (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">4 · Subtle pattern 1: a virtue plus mischief</figcaption></figure>
     </div>
+    <p class="swipe-hint">Swipe to see more →</p>
     <p class="note">Every breakdown also covers the creator&rsquo;s best format in one line, how to apply it to your niche, the AI Script Button, and every Reel in a sortable table.</p>
     %%CTA%%
   </div>
@@ -202,6 +203,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
       <img src="/landing/fb-08.jpg" alt="DM: That freebie is cracked. Very very valuable." width="900" height="426" loading="lazy">
       <img src="/landing/fb-09.jpg" alt="DM: I just read through it, it's gold." width="900" height="229" loading="lazy">
     </div>
+    <p class="swipe-hint">Swipe to see more →</p>
     <p class="note">Real DMs. Names and photos hidden for privacy.</p>
     %%CTA%%
   </div>
@@ -290,7 +292,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
     </div>
     <!--closed--><a class="pill label solid" href="#waitlist" data-scroll style="margin-top:30px"><span class="sq"></span><span>Join the waitlist</span><span aria-hidden="true">→</span></a><!--/closed-->
     <!--open--><div class="doors wide" role="note"><span class="label">Doors close</span><b>Sun Dec 13 · 11:59pm ET</b><span class="sub">After that, nobody can join until the next launch. And I don't know when that is yet lol.</span></div>
-    <div class="plans">
+    <div class="plans" id="plans">
       <div class="plan best">
         <span class="best-tag label">Best deal</span>
         <p class="label">Annual</p>

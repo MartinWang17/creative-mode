@@ -27,6 +27,8 @@ const WL_NOTES: Record<string, string> = {
   error: "Something went wrong. Try again in a minute.",
 };
 
+// Phones only: a slim Join bar pinned to the bottom once the hero is scrolled away (hidden again at the plans).
+const STICKY_JOIN = `<!--open--><div class="mjoin" id="mjoin" aria-hidden="true"><span><b>Doors close Sunday</b><small>30-day guarantee</small></span><a class="pill label solid" href="#pricing" data-scroll><span>Join now</span><span aria-hidden="true">→</span></a></div><!--/open-->`;
 const MID_CTA = `<div class="mid-cta"><!--open--><a class="pill label solid" href="#pricing" data-scroll><span class="sq"></span><span>Join now</span><span aria-hidden="true">→</span></a><small>Founding price ends Sunday · 30-day I-Gotchu Guarantee</small><!--/open--><!--closed--><a class="pill label solid" href="#waitlist" data-scroll><span class="sq"></span><span>Join the waitlist</span><span aria-hidden="true">→</span></a><!--/closed--></div>`;
 
 // The page carries both versions of the launch copy; <!--open--> parts show until doors close,
@@ -53,7 +55,7 @@ export default async function CreatorBreakdownPage({
     : gone
       ? `<p class="review gone">All ${REEL_REVIEWS} Reel reviews have been claimed.</p>`
       : "";
-  const html = breakdownsHtml
+  const html = (breakdownsHtml + STICKY_JOIN)
     // A Join button after most sections (Martin, Dec 8), so a buyer never has to scroll to find one.
     .replaceAll("%%CTA%%", MID_CTA)
     .replace(closed ? /<!--open-->[\s\S]*?<!--\/open-->/g : /<!--closed-->[\s\S]*?<!--\/closed-->/g, "")

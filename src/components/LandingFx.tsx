@@ -33,7 +33,9 @@ export default function LandingFx({ deadline }: { deadline?: string }) {
         // Which Join button people use (Vercel Analytics > Events), to see which sections sell.
         if (id === "pricing" || id === "waitlist") {
           const sec = a.closest("section");
-          const where = a.closest("header") || a.classList.contains("pricing")
+          const where = a.closest(".mjoin")
+            ? "sticky bar"
+            : a.closest("header") || a.classList.contains("pricing")
             ? "top bar"
             : sec?.classList.contains("cbhero")
               ? "hero"
@@ -44,7 +46,9 @@ export default function LandingFx({ deadline }: { deadline?: string }) {
             track("Join clicked", { where });
           } catch {}
         }
-        const target = id ? document.getElementById(id) : null;
+        let target = id ? document.getElementById(id) : null;
+        // On phones the value list is ~3 screens long, so Join goes straight to the plan buttons.
+        if (id === "pricing" && innerWidth <= 760) target = document.getElementById("plans") ?? target;
         if (!target) return;
         e.preventDefault();
         target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
@@ -197,6 +201,26 @@ export default function LandingFx({ deadline }: { deadline?: string }) {
         cleanups.push(() => ro.disconnect());
       }
       if (document.fonts) document.fonts.ready.then(layout);
+    }
+
+    // Phone Join bar: shows after the hero button scrolls away, hides while plans or the last CTA are on screen
+    const mjoin = document.getElementById("mjoin");
+    const heroCta = document.querySelector(".cm .cbhero .pill");
+    if (mjoin && heroCta && "IntersectionObserver" in window) {
+      const vis = new Set<Element>();
+      let pastHero = false;
+      const sync = () => mjoin.classList.toggle("on", pastHero && vis.size === 0);
+      const io = new IntersectionObserver((es) => {
+        es.forEach((e) => {
+          if (e.target === heroCta) pastHero = !e.isIntersecting && e.boundingClientRect.top < 0;
+          else if (e.isIntersecting) vis.add(e.target);
+          else vis.delete(e.target);
+        });
+        sync();
+      });
+      io.observe(heroCta);
+      document.querySelectorAll(".cm #plans, .cm .cta-final, .cm .mid-cta").forEach((el) => io.observe(el));
+      cleanups.push(() => io.disconnect());
     }
 
     // Scroll scenes: each line breaks apart to reveal the next

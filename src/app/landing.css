@@ -536,3 +536,63 @@ html:has(.cm){scroll-behavior:smooth}
 .cm .lana .howto{font-size:12px}
 @media(min-width:961px){.cm .lana .steps4{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.cm .lana .s4{padding:28px 30px}}
 .cm .peek .lead,.cm .peek .note{color:var(--chalk);font-size:clamp(18px,1.6vw,21px);line-height:1.6}
+
+/* ===== Phone pass (Dec 9): shorter page, brighter text, swipe galleries, pinned Join bar ===== */
+.cm .mjoin{display:none}
+@media(max-width:760px){
+.cm{--muted:rgba(242,239,231,.82)}
+.cm section.band{padding-block:64px}
+.cm .spillband{padding-block:0 64px}
+.cm .label{font-size:12px;letter-spacing:.2em}
+.cm p.lead{font-size:17px;line-height:1.55;margin-top:16px}
+.cm .mid-cta{margin-top:32px}
+.cm .mid-cta .pill{width:100%;justify-content:center}
+.cm .mid-cta small{width:100%;text-align:center}
+/* scroll scenes: same animation, about a third less scrolling */
+.cm .scene{height:230vh!important}
+.cm .scene.price{height:270vh!important}
+/* tap targets */
+.cm .topbar a.pricing{padding:14px 0 14px 18px;margin:-14px 0;color:var(--chalk)}
+.cm footer .legal a{display:inline-block;padding:12px 4px}
+.cm:has(.mjoin) footer{padding-bottom:110px}
+/* proof stats: one compact box, number left / text right */
+.cm .stats{gap:0;background:var(--forest)}
+.cm .stat{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center;padding:14px 18px;background:none}
+.cm .stat+.stat{border-top:1px solid rgba(242,239,231,.18)}
+.cm .stat b{font-size:44px}
+.cm .stat small{margin-top:0;font-size:15px}
+/* Big Mac tiles: same compact rows */
+.cm .bigmac .grid{gap:0;border:2px solid var(--line)}
+.cm .bigmac .tile{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;border:0;padding:16px 18px}
+.cm .bigmac .tile+.tile{border-top:1px solid var(--line)}
+.cm .bigmac .tile b{font-size:40px}
+.cm .bigmac .tile span{margin-top:0;font-size:16px}
+/* Lana steps: number beside the title, less padding */
+.cm .lana .steps4{gap:12px}
+.cm .lana .s4{display:grid;grid-template-columns:40px 1fr;column-gap:14px;align-items:center;padding:18px 18px 20px}
+.cm .lana .s4 .k{width:40px;height:40px;font-size:28px}
+.cm .lana .s4 h3{margin:0;font-size:28px}
+.cm .lana .s4 p{grid-column:1/-1;font-size:17px;line-height:1.5;margin-top:12px}
+.cm .lana .howto{margin-top:32px}
+.cm .lana .oneline{margin-top:32px}
+/* DMs and breakdown pages: swipe sideways, not a 3-screen stack */
+.cm .fb .dms,.cm .pages{display:flex;columns:auto;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;align-items:flex-start;margin-inline:-24px;padding:0 24px 6px;scroll-padding-left:24px;scrollbar-width:none}
+.cm .fb .dms::-webkit-scrollbar,.cm .pages::-webkit-scrollbar{display:none}
+.cm .fb .dms>*,.cm .pages>*{flex:0 0 84%;scroll-snap-align:start;margin:0}
+.cm .fb .dms{margin-top:28px}.cm .pages{margin-top:28px}
+.cm .fb .wrap,.cm .peek .wrap{overflow:hidden}
+.cm .swipe-hint{display:block}
+/* What this is / isn't: tighter rows */
+.cm .notis .ni{padding:18px 0;gap:8px}
+/* pricing: one deadline card is enough right above the plans' own deadline section */
+.cm #pricing .doors.wide{display:none}
+.cm .sheet{padding:22px 16px}
+/* pinned Join bar */
+.cm .mjoin{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(18,20,17,.96);border-top:2px solid var(--birch);transform:translateY(110%);transition:transform .25s ease;backdrop-filter:blur(6px)}
+.cm .mjoin.on{transform:none}
+.cm .mjoin span b{display:block;font-family:var(--display);font-size:22px;line-height:1;color:var(--chalk);font-weight:400}
+.cm .mjoin span small{display:block;margin-top:3px;font-size:13px;color:var(--birch)}
+.cm .mjoin .pill{margin:0;padding:13px 20px;flex:none}
+}
+.cm .swipe-hint{display:none;margin:10px 0 0;font-size:13px;color:var(--birch);opacity:.85}
+@media(max-width:760px){.cm .swipe-hint{display:block}}
