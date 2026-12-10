@@ -4,7 +4,7 @@ import { cleanHandle } from "@/lib/votes";
 // Buyer Instagram tracker (Martin, Dec 10 2026): every buyer's handle, checked once a day, so Martin can spot
 // members who are popping off and ask them for a testimonial. Data comes from ScrapeCreators
 // (SCRAPECREATORS_API_KEY in Vercel). Each check costs 1 credit per handle, and each handle is checked
-// every CHECK_EVERY_DAYS days (default 2) to keep credits low.
+// every CHECK_EVERY_DAYS days (default 7, Martin Dec 10) to keep credits low.
 
 export { cleanHandle };
 
@@ -26,7 +26,7 @@ export type IgCheck = {
   error: string | null;
 };
 
-export const checkEveryDays = () => Math.max(1, Number(process.env.CHECK_EVERY_DAYS) || 2);
+export const checkEveryDays = () => Math.max(1, Number(process.env.CHECK_EVERY_DAYS) || 7);
 
 export const hasScrapeCreators = () => Boolean(process.env.SCRAPECREATORS_API_KEY);
 
