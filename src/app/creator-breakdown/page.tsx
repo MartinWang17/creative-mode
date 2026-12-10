@@ -45,11 +45,11 @@ export default async function CreatorBreakdownPage({
   const review = settings.reelReviewBonus && left > 0;
   const gone = settings.reelReviewBonus && left === 0;
   const pct = Math.round((left / REEL_REVIEWS) * 100);
-  // Martin (Dec 8): hide the "x of 100 left" bar and count for now. Set to true to bring them back.
-  // The bonus copy still shows, and it still disappears by itself once all 100 are claimed.
-  const SHOW_REVIEW_BAR = false;
+  // Martin (Dec 9): bar and real "x of 100 left" count are back, card copy is his line. Set to false to hide them again.
+  // The bonus copy disappears by itself once all 100 are claimed.
+  const SHOW_REVIEW_BAR = true;
   const reviewCard = review
-    ? `<div class="review"><p><b>First ${REEL_REVIEWS} annual members</b> get a Reel reviewed by me, delivered before January 1, 2027.</p>${SHOW_REVIEW_BAR ? `<div class="left"><div class="bar" role="img" aria-label="${left} of ${REEL_REVIEWS} Reel reviews left"><i style="width:${pct}%"></i></div><span><b>${left}</b> of ${REEL_REVIEWS} left</span></div>` : ""}</div>`
+    ? `<div class="review"><p><b>100 more Reel reviews as a bonus 👀</b></p>${SHOW_REVIEW_BAR ? `<div class="left"><div class="bar" role="img" aria-label="${left} of ${REEL_REVIEWS} Reel reviews left"><i style="width:${pct}%"></i></div><span><b>${left}</b> of ${REEL_REVIEWS} left</span></div>` : ""}</div>`
     : gone
       ? `<p class="review gone">All ${REEL_REVIEWS} Reel reviews have been claimed.</p>`
       : "";
