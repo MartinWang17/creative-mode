@@ -3,7 +3,8 @@ import { cleanHandle } from "@/lib/votes";
 
 // Buyer Instagram tracker (Martin, Dec 10 2026): every buyer's handle, checked once a day, so Martin can spot
 // members who are popping off and ask them for a testimonial. Data comes from ScrapeCreators
-// (SCRAPECREATORS_API_KEY in Vercel). Each check costs 2 credits per handle.
+// (SCRAPECREATORS_API_KEY in Vercel). Each check costs 1 credit per handle, and each handle is checked
+// every CHECK_EVERY_DAYS days (default 2) to keep credits low.
 
 export { cleanHandle };
 
@@ -24,6 +25,8 @@ export type IgCheck = {
   popping: boolean;
   error: string | null;
 };
+
+export const checkEveryDays = () => Math.max(1, Number(process.env.CHECK_EVERY_DAYS) || 2);
 
 export const hasScrapeCreators = () => Boolean(process.env.SCRAPECREATORS_API_KEY);
 
@@ -63,10 +66,24 @@ export async function checkHandle(handle: string, firstFollowers: number | null)
   const followers = (user.edge_followed_by as { count?: number } | undefined)?.count ?? null;
   if (user.is_private) return { ...empty, followers, error: "private account" };
 
-  const reels = await sc(`/v1/instagram/user/reels?user_id=${encodeURIComponent(String(user.id))}`);
-  type Media = { code?: string; play_count?: number; ig_play_count?: number; taken_at?: number; caption?: { text?: string } | null };
-  const items = ((reels?.items as { media?: Media }[] | undefined) ?? []).map((i) => i.media).filter((m): m is Media => !!m);
-  const views = (m: Media) => m.play_count ?? m.ig_play_count ?? 0;
+  // The profile already includes the latest 12 posts with view counts (same numbers as the Reels tab),
+  // so one call (1 credit) is enough.
+  type Node = { shortcode?: string; is_video?: boolean; video_view_count?: number; taken_at_timestamp?: number; edge_media_to_caption?: { edges?: { node?: { text?: string } }[] } };
+  const edges = (user.edge_owner_to_timeline_media as { edges?: { node?: Node }[] } | undefined)?.edges ?? [];
+  type Media = { code?: string; play_count?: number; taken_at?: number; caption?: { text?: string } | null };
+  // Pinned posts come first and out of date order (Instagram doesn't mark them here): drop any post that is
+  // older than a post listed after it, so pinned old hits don't skew "usual".
+  const nodes = edges.map((e) => e.node).filter((n): n is Node => !!n);
+  const unpinned = nodes.filter((n, i) => !nodes.slice(i + 1).some((m) => (m.taken_at_timestamp ?? 0) > (n.taken_at_timestamp ?? 0)));
+  const items: Media[] = unpinned
+    .filter((n) => !!n.is_video)
+    .map((n) => ({
+      code: n.shortcode,
+      play_count: n.video_view_count ?? 0,
+      taken_at: n.taken_at_timestamp,
+      caption: { text: n.edge_media_to_caption?.edges?.[0]?.node?.text },
+    }));
+  const views = (m: Media) => m.play_count ?? 0;
   const usual = middle(items.map(views));
   const since = Date.now() / 1000 - POP.days * 86400;
   const best = items.filter((m) => (m.taken_at ?? 0) >= since).sort((a, b) => views(b) - views(a))[0];
@@ -94,7 +111,7 @@ export async function checkHandle(handle: string, firstFollowers: number | null)
 
 const ACTIVE = ["active", "trialing", "past_due"];
 
-// Checks every active buyer's handle that hasn't been checked in the last 20 hours. Stops before the time
+// Checks every active buyer's handle that is due (last checked CHECK_EVERY_DAYS ago, minus a few hours of slack). Stops before the time
 // budget runs out; whatever is left gets picked up on the next run.
 export async function runDailyCheck({ budgetMs = 250_000, force = false } = {}) {
   const started = Date.now();
@@ -117,7 +134,7 @@ export async function runDailyCheck({ budgetMs = 250_000, force = false } = {}) 
     if (!first.has(p.handle) && p.followers != null) first.set(p.handle, p.followers);
     last.set(p.handle, new Date(p.checked_at).getTime());
   }
-  const due = handles.filter((h) => force || Date.now() - (last.get(h) ?? 0) > 20 * 3600_000);
+  const due = handles.filter((h) => force || Date.now() - (last.get(h) ?? 0) > (checkEveryDays() * 24 - 4) * 3600_000);
 
   const results: Omit<IgCheck, "checked_at">[] = [];
   let i = 0;

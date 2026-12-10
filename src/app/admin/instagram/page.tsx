@@ -3,7 +3,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import Shell from "@/components/Shell";
 import { requireAdmin } from "@/lib/members";
-import { POP, hasScrapeCreators, runDailyCheck, saveInstagram, trackerRows, type TrackerRow } from "@/lib/instagram";
+import { POP, checkEveryDays, hasScrapeCreators, runDailyCheck, saveInstagram, trackerRows, type TrackerRow } from "@/lib/instagram";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
@@ -52,7 +52,7 @@ export default async function InstagramTrackerPage({ searchParams }: { searchPar
         <p className="label mt-6 text-sm text-birch">Buyer tracker</p>
         <h1 className="font-display mt-3 text-6xl leading-none">Who&apos;s popping off</h1>
         <p className="mt-4 max-w-2xl text-chalk/75">
-          Every buyer&apos;s Instagram, checked once a day. Popping off means a Reel from the last {POP.days} days with{" "}
+          Every buyer&apos;s Instagram, checked every {checkEveryDays() === 1 ? "day" : `${checkEveryDays()} days`}. Popping off means a Reel from the last {POP.days} days with{" "}
           {short(POP.minViews)}+ views and {POP.ratio}x their usual, or followers up {POP.followerGrowth * 100}% since the first check.
           Ask before you share anyone&apos;s results.
         </p>
@@ -90,7 +90,7 @@ export default async function InstagramTrackerPage({ searchParams }: { searchPar
           <button type="submit" className="label rounded-full border-2 border-birch px-5 py-2 text-xs text-birch hover:bg-forest">
             Check now
           </button>
-          <span className="ml-3 text-xs text-chalk/50">Skips handles checked in the last 20 hours. 2 credits per handle.</span>
+          <span className="ml-3 text-xs text-chalk/50">Only checks handles that are due. 1 credit per handle.</span>
         </form>
 
         <div className="mt-8 overflow-x-auto">
