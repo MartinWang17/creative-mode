@@ -412,7 +412,6 @@ export const breakdownsHtml = `<div class="wrap topbar">
       <details><summary><span>Can I do this faceless?</span><i>+</i></summary><p>Yes. Plenty of the patterns are on-screen text, voiceover or B-roll, and the library is tagged by format so you can filter for the ones you can actually film.</p></details>
       <details><summary><span>Will this help me make money or get brand deals?</span><i>+</i></summary><p>Not directly, and I won&rsquo;t pretend it does. This is about getting seen: more views, more shares, more followers. Money and brand deals come after attention, and this is how you get the attention.</p></details>
       <details><summary><span>What if I don&rsquo;t like it?</span><i>+</i></summary><p>You&rsquo;re covered by the I-Gotchu Guarantee. Read 4 breakdowns and try it. If for any reason you don&rsquo;t like it, ask for a refund within 30 days and we&rsquo;ll handle it, monthly or annual. You can also cancel anytime from your account page. No emails, no calls.</p></details>
-      <!--open--><details><summary><span>Does the founding price really stay the same?</span><i>+</i></summary><p>Yes. Join before doors close and you pay $19.99 every 4 weeks or $197 a year for as long as you stay a member, even when the next launch is priced higher.</p></details><!--/open-->
       <!--closed--><details><summary><span>When do doors open again?</span><i>+</i></summary><p>There's no date yet. Join the waitlist and you'll hear first.</p></details><!--/closed-->
     </div>
     %%CTA%%
