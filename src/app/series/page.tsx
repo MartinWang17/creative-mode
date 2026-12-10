@@ -62,7 +62,7 @@ export default async function SeriesPage({ searchParams }: { searchParams: Promi
       {doorsOpen(now) && (
         <div className="wrap">
           <a className="sr-doors" href="/creator-breakdown">
-            <b>Doors are open until Sunday, Dec 13.</b> <span>See Creator Breakdowns →</span>
+            <b>Doors are open until Sunday, Dec 13 at 11:59pm ET.</b> <span>Join Creator Breakdowns →</span>
           </a>
         </div>
       )}
