@@ -7,7 +7,7 @@ export type PlanId = "annual" | "monthly";
 export const offer = {
   product: "Creator Breakdown",
   promise:
-    "These creators spent years refining their strategies. I spent days breaking them down so you can spend 30 minutes reading, learning and applying them.",
+    "These creators spent years refining their strategies. I spent days breaking them down so you can spend 20 to 30 minutes reading, learning and applying them.",
   breakdownsPerMonth: 4,
   currency: "usd",
   // Cart dates, Eastern time. Doors open Tue Dec 8 and close Sun Dec 13 (per Martin on Nov 4, pushed two weeks).

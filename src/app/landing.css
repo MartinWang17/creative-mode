@@ -599,3 +599,4 @@ html:has(.cm){scroll-behavior:smooth}
 }
 .cm .swipe-hint{display:none;margin:10px 0 0;font-size:13px;color:var(--birch);opacity:.85}
 @media(max-width:760px){.cm .swipe-hint{display:block}}
+.cm .ba.one{grid-template-columns:1fr;max-width:560px;margin-inline:auto}

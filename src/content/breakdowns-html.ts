@@ -88,14 +88,13 @@ export const breakdownsHtml = `<div class="wrap topbar">
   <div class="wrap">
     <p class="label eyebrow">Proof</p>
     <h2 class="big">Patterns from other niches, applied to my own account.</h2>
-    <p class="lead">I broke down creators in completely different niches from mine, pulled out the patterns behind their best Reels, and put my own story into them. The before was taken on <b style="color:var(--chalk);font-weight:500">September 20</b>. The after on <b style="color:var(--chalk);font-weight:500">November 19</b>.</p>
-    <div class="ba">
-      <figure class="shot before"><img src="/landing/before.jpg" alt="Martin Wang's Instagram profile at 50K followers" width="760" height="446"><figcaption class="tag label">Before · Sept 20 · 50K</figcaption></figure>
-      <figure class="shot after"><img src="/landing/proof-profile.png" alt="Martin Wang's Instagram profile at 392K followers" width="1038" height="452"><figcaption class="tag label">After · Nov 19 · 392K</figcaption></figure>
+    <p class="lead">I broke down creators in completely different niches from mine, pulled out the patterns behind their best Reels, and put my own story into them. This is my Instagram dashboard for <b style="color:var(--chalk);font-weight:500">the 30 days from October 31 to November 29</b>.</p>
+    <div class="ba one">
+      <figure class="shot after"><img src="/landing/proof-30-days.jpg" alt="Martin Wang's Instagram dashboard, Oct 31 to Nov 29: 16,562,711 views, 482,504 followers, +302,710 net followers" width="1306" height="1180"><figcaption class="tag label">30 days · Oct 31 to Nov 29 · +302,710 followers</figcaption></figure>
     </div>
     <div class="stats">
-      <div class="stat"><b>+342K</b><small>followers gained in 2 months</small></div>
-      <div class="stat"><b>7.8x</b><small>the account size</small></div>
+      <div class="stat"><b>+302K</b><small>followers in 30 days</small></div>
+      <div class="stat"><b>16.5M</b><small>views in those same 30 days</small></div>
       <div class="stat"><b>0</b><small>courses. Just patterns from other niches</small></div>
     </div>
     <div class="student">
@@ -160,7 +159,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
         </div>
         <div class="vs-card vs-yes">
           <p class="label">What Creator Breakdowns does</p>
-          <ol><li>I go through <b>100 Reels</b> from one creator</li><li>I find the pattern that goes viral <b>again and again</b></li><li>I explain <b>why</b> it works, in plain English</li><li>I show you <b>exactly how</b> to use it in your niche</li></ol>
+          <ol><li>I go through <b>up to 100 Reels</b> from one creator</li><li>I find the pattern that goes viral <b>again and again</b></li><li>I explain <b>why</b> it works, in plain English</li><li>I show you <b>exactly how</b> to use it in your niche</li></ol>
         </div>
       </div>
       <p class="big-line flop-end">Once can be luck. Over and over is a pattern. <em>That&rsquo;s the thing to copy.</em></p>
@@ -224,7 +223,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
         <div class="receipts">
           <div><b>$5K+</b><small>on two courses. Nothing to show for it</small></div>
           <div><b>44</b><small>followers after 35 posts</small></div>
-          <div><b>392K</b><small>once I started breaking creators down</small></div>
+          <div><b>+302K</b><small>followers in 30 days once I started breaking creators down</small></div>
         </div>
       </div>
     </div>
@@ -404,11 +403,11 @@ export const breakdownsHtml = `<div class="wrap topbar">
   <div class="wrap">
     <h2 class="big" style="margin-top:0">Questions</h2>
     <div class="faq">
-      <details open><summary><span>What is Creator Breakdowns?</span><i>+</i></summary><p>Simplest way I can say it: courses teach you the <em>theory</em> of why videos go viral. Creator Breakdowns tells you exactly what&rsquo;s working <b>right now</b>, why it works, and how to make it yours.</p><p>Breaking down ONE viral video doesn&rsquo;t work. It might be luck, and you copy the wrong thing. So every week I break down 100 Reels from one creator and find the pattern that keeps showing up, so there&rsquo;s no way it&rsquo;s a coincidence. That&rsquo;s the pattern to copy.</p><p>I gave the method out for free, but most people have a life lol and can&rsquo;t spend 12 hours per creator. So I do it for you. Every week you get an in-depth breakdown that tells you EXACTLY what to post, why it&rsquo;s working right now, and how to make it work in your niche.</p></details>
+      <details open><summary><span>What is Creator Breakdowns?</span><i>+</i></summary><p>Simplest way I can say it: courses teach you the <em>theory</em> of why videos go viral. Creator Breakdowns tells you exactly what&rsquo;s working <b>right now</b>, why it works, and how to make it yours.</p><p>Breaking down ONE viral video doesn&rsquo;t work. It might be luck, and you copy the wrong thing. So every week I break down up to 100 Reels from one creator and find the pattern that keeps showing up, so there&rsquo;s no way it&rsquo;s a coincidence. That&rsquo;s the pattern to copy.</p><p>I gave the method out for free, but most people have a life lol and can&rsquo;t spend 12 hours per creator. So I do it for you. Every week you get an in-depth breakdown that tells you EXACTLY what to post, why it&rsquo;s working right now, and how to make it work in your niche.</p></details>
       <details><summary><span>Does it work in my niche?</span><i>+</i></summary><p>Yes. The patterns aren&rsquo;t about the topic, they&rsquo;re about structure: the hook, the format, the order, and why people stop and share. That&rsquo;s why I pick creators from different niches on purpose. My biggest growth came from patterns I found in niches nothing like mine. And it&rsquo;s not just Instagram: the same patterns carry to TikTok and Shorts.</p></details>
       <details><summary><span>I&rsquo;m under 1K. Is this for me?</span><i>+</i></summary><p>Yes, most people who&rsquo;ve read the free breakdown are. Small accounts can go viral because Reels are shown to non-followers first. Lukas went from about 2,000 views a video to over 800K, then did it again with 1.1M. Start with Your First Viral Reel in 7 Days: it walks you from one breakdown to your first Reel.</p></details>
       <details><summary><span>I&rsquo;ve tried copying viral videos before and they flopped.</span><i>+</i></summary><p>Same, honestly. That&rsquo;s usually because you copied ONE video, and one video can be luck. Copying the surface (the words, the music) almost never works either. Every breakdown finds the pattern that shows up over and over, and shows you why it works, so you can make your own version. Not every video will hit, even mine don&rsquo;t. The point is to stack the odds so more of them do.</p></details>
-      <details><summary><span>I don&rsquo;t have much time. How long does it take?</span><i>+</i></summary><p>About 30 minutes to read a breakdown, then one night to write and film your version. Short on time? Every breakdown starts with a &ldquo;Do this first&rdquo; summary so you can go straight to the step by step.</p></details>
+      <details><summary><span>I don&rsquo;t have much time. How long does it take?</span><i>+</i></summary><p>About 10 minutes for the &ldquo;Do this first&rdquo; summary at the top, which takes you straight to the step by step. 20 to 30 minutes if you read the whole breakdown. Then one night to write and film your version.</p></details>
       <details><summary><span>Can I do this faceless?</span><i>+</i></summary><p>Yes. Plenty of the patterns are on-screen text, voiceover or B-roll, and the library is tagged by format so you can filter for the ones you can actually film.</p></details>
       <details><summary><span>Will this help me make money or get brand deals?</span><i>+</i></summary><p>Not directly, and I won&rsquo;t pretend it does. This is about getting seen: more views, more shares, more followers. Money and brand deals come after attention, and this is how you get the attention.</p></details>
       <details><summary><span>Monthly or annual? Can I switch later?</span><i>+</i></summary><p>Start with whatever fits right now. Monthly gets you the main thing: a new breakdown every week, the full library and the AI Script Button. Annual adds the bonuses on top and works out cheaper per week.</p><p>You can upgrade from monthly to annual anytime from your account page, and you get credit for the part you already paid for. Upgrade before doors close Sunday and you still lock in $197 a year. After that, annual is $267.</p></details>
