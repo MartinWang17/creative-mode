@@ -66,11 +66,13 @@ export const breakdownsHtmlV2 = `<div class="wrap topbar">
     </div>
   </div>
 </section>
-<section class="band promise-plain">
-  <div class="wrap">
-    <p class="big-line">It took these creators <em>years</em> to build their strategy.</p>
-    <p class="big-line">It took me <em>days</em> to break it down.</p>
-    <p class="big-line">It will take you <em>half an hour</em> to learn it.</p>
+<section class="scene" id="scene-promise" data-label="The promise">
+  <div class="stick">
+    <div class="wrap">
+      <p class="step label"></p>
+      <div class="lines" aria-live="polite"></div>
+    </div>
+    <p class="hint label">Scroll</p>
   </div>
 </section>
 
@@ -127,12 +129,28 @@ export const breakdownsHtmlV2 = `<div class="wrap topbar">
       <p>Nuh uh. I spent 12 hours breaking down every Reel from Lana, who grew to <b>253K followers in just 68 posts</b>. One video can just be lucky. But this showed up across all of them, and her holiday videos did way worse.</p>
     </div>
     <p class="oneline">This is one pattern. <em>You get one like this every week.</em></p>
-    <p class="lead small"><a class="readfree" href="/free-resource">Want to see a full breakdown first? Read one free →</a></p>
     <p class="lead small">I don&rsquo;t guess. I do the studying and show you what&rsquo;s working, from a new creator every week, with the steps to make it yours.</p>
     %%CTA%%
   </div>
 </section>
 
+<section class="band peekq">
+  <div class="wrap">
+    <div class="faq one">
+      <details><summary><span>Can I see a real one before I pay?</span><i>+</i></summary>
+      <p>Yes. These 4 pages are from a real breakdown. Swipe through them.</p>
+      <div class="pages">
+      <figure class="page"><img src="/landing/peek-01.jpg" alt="1 · What matters most (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">1 · What matters most</figcaption></figure>
+      <figure class="page"><img src="/landing/peek-02.jpg" alt="2 · The turn: one video split the account (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">2 · The turn: one video split the account</figcaption></figure>
+      <figure class="page"><img src="/landing/peek-03.jpg" alt="3 · The hook (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">3 · The hook</figcaption></figure>
+      <figure class="page"><img src="/landing/peek-04.jpg" alt="4 · Subtle pattern 1: a virtue plus mischief (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">4 · Subtle pattern 1: a virtue plus mischief</figcaption></figure>
+    </div>
+    <p class="swipe-hint">Swipe to see more →</p>
+      <p><a class="readfree" href="/free-resource">Or read a full breakdown free →</a></p>
+      </details>
+    </div>
+  </div>
+</section>
 <section class="band flopped">
   <div class="wrap">
     <p class="label eyebrow">But I already tried that</p>
@@ -309,7 +327,7 @@ export const breakdownsHtmlV2 = `<div class="wrap topbar">
       </div>
     </div><!--/open-->
     <!--open--><ul class="facts">
-      <li><b>Monthly</b> is charged every 4 weeks, so 13 payments a year. Cancel anytime from your account page and you keep access until the period you paid for ends.</li>
+      <li><b>Monthly</b> is charged every 4 weeks. Cancel anytime from your account page and you keep access until the period you paid for ends.</li>
       <li><b>Annual</b> renews at the same $197 a year for as long as you stay a member.</li>
       <li><b>Upgrading</b> from monthly to annual later takes one click on your account page, and the unused part of your current period is credited. Annual is $197 until Sunday and $267 after.</li>
       <li><b>Refunds:</b> email martin@joincreativemode.com within 30 days of your first payment and you get the full amount back.</li>
