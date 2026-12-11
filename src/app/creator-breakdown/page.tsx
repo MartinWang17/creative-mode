@@ -4,7 +4,7 @@ import { planButtonHtml } from "@/components/PlanButton";
 import { breakdownsHtml } from "@/content/breakdowns-html";
 import { breakdownsHtmlV2 } from "@/content/breakdowns-html-v2";
 import { cartClosed, offer } from "@/lib/offer";
-import { getSettings, launchMemberCount, reelReviewsLeft, REEL_REVIEWS, videoEmbedUrl } from "@/lib/settings";
+import { getSettings, reelReviewsLeft, REEL_REVIEWS, videoEmbedUrl } from "@/lib/settings";
 import { getViewer } from "@/lib/members";
 
 // Rendered per request so the plan buttons switch on by themselves when the cart opens.
@@ -57,7 +57,6 @@ export default async function CreatorBreakdownPage({
       ? `<p class="review gone">All ${REEL_REVIEWS} Reel reviews have been claimed.</p>`
       : "";
   // ?v=2 shows the shorter draft (Martin, Dec 11) so he can compare before it replaces the page.
-  const joined = v === "2" ? await launchMemberCount() : 0;
   const html = ((v === "2" ? breakdownsHtmlV2 : breakdownsHtml) + STICKY_JOIN)
     // A Join button after most sections (Martin, Dec 8), so a buyer never has to scroll to find one.
     .replaceAll("%%CTA%%", MID_CTA)
@@ -70,8 +69,6 @@ export default async function CreatorBreakdownPage({
       review ? `<div class="row hot"><span><b>First 100 annual members</b><small>A Reel of yours, reviewed by me before January 1, 2027</small></span>${SHOW_REVIEW_BAR ? `<span>${left} left</span>` : ""}</div>` : "",
     )
     .replace("%%REVIEW_CARD%%", reviewCard)
-    // Real count only, and only once it is big enough to be proof.
-    .replace("%%MEMBERS%%", joined >= 50 ? `<p class="joined"><b>${joined} creators</b> have joined since doors opened on Dec 8.</p>` : "")
     .replace("%%PROOF%%", proofHtml(settings.proofQuotes, isAdmin))
     .replace("%%VIDEO%%", videoHtml(settings.salesVideoUrl, isAdmin));
   return (

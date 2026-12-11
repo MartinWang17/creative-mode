@@ -97,7 +97,6 @@ export const breakdownsHtmlV2 = `<div class="wrap topbar">
       <div class="stat"><b>16.5M</b><small>views in those same 30 days</small></div>
       <div class="stat"><b>0</b><small>courses. Just patterns from other niches</small></div>
     </div>
-    %%MEMBERS%%
     <div class="student">
       <p class="label eyebrow">Not just me</p>
       <h3>Lukas usually got around 2K views. Then he used the method.</h3>
