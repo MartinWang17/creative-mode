@@ -56,8 +56,11 @@ export default async function CreatorBreakdownPage({
     : gone
       ? `<p class="review gone">All ${REEL_REVIEWS} Reel reviews have been claimed.</p>`
       : "";
-  // ?v=2 shows the shorter draft (Martin, Dec 11) so he can compare before it replaces the page.
-  const html = ((v === "2" ? breakdownsHtmlV2 : breakdownsHtml) + STICKY_JOIN)
+  // The shorter page (v2) is the main page since Dec 11 (Martin). ?v=1 shows the old one.
+  // ?v=3 also shows Kenzo's and Andrew's results, hidden until both have said yes to being shown.
+  const old = v === "1";
+  const v2 = v === "3" ? breakdownsHtmlV2 : breakdownsHtmlV2.replace(/<!--more-->[\s\S]*?<!--\/more-->/g, "");
+  const html = ((old ? breakdownsHtml : v2) + STICKY_JOIN)
     // A Join button after most sections (Martin, Dec 8), so a buyer never has to scroll to find one.
     .replaceAll("%%CTA%%", MID_CTA)
     .replace(closed ? /<!--open-->[\s\S]*?<!--\/open-->/g : /<!--closed-->[\s\S]*?<!--\/closed-->/g, "")
@@ -72,7 +75,7 @@ export default async function CreatorBreakdownPage({
     .replace("%%PROOF%%", proofHtml(settings.proofQuotes, isAdmin))
     .replace("%%VIDEO%%", videoHtml(settings.salesVideoUrl, isAdmin));
   return (
-    <div className={v === "2" ? "cm v2" : "cm"}>
+    <div className={old ? "cm" : "cm v2"}>
       <div dangerouslySetInnerHTML={{ __html: html }} />
       <LandingFx deadline={closed ? undefined : offer.cartCloses} />
     </div>

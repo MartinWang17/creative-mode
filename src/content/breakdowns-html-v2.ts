@@ -103,7 +103,7 @@ export const breakdownsHtmlV2 = `<div class="wrap topbar">
       <p class="lead">His first Reel built on a pattern from a breakdown hit 886K views. A few days later, the same pattern did it again: 1.1M. <b>Not luck. Twice in a row.</b></p>
       <img src="/landing/lukas-results.jpg" alt="Lukas's usual Reels at around 2K views, then two Reels at 886K and 1.1M views" width="1500" height="1005" loading="lazy">
     </div>
-    <div class="student more">
+    <!--more--><div class="student more">
       <h3>Kenzo usually got 3K to 10K views. His Trial Reel hit 129K.</h3>
       <p class="lead">He took a pattern from a breakdown and put his own topic on it. 129,528 views and 317 new followers from one Reel. His words: <b>&ldquo;Easily one of the best conversion rates on my profile.&rdquo;</b></p>
       <div class="pair"><figure><img src="/landing/proof-kenzo-usual.jpg" alt="Kenzo's usual Reels: between 3,498 and 9,678 views each" width="1000" height="608" loading="lazy"><figcaption class="label">His usual Reels</figcaption></figure><figure class="tall"><img src="/landing/proof-kenzo-reel.jpg" alt="Kenzo's Reel insights: 129,528 views, 317 follows" width="620" height="993" loading="lazy"><figcaption class="label">With the pattern · 129K</figcaption></figure></div>
@@ -112,7 +112,7 @@ export const breakdownsHtmlV2 = `<div class="wrap topbar">
       <h3>Andrew used the same pattern twice. 44.6K, then 340K.</h3>
       <p class="lead">Same structure, his own niche. <b>The second one did 340K views.</b></p>
       <div class="pair two"><figure class="tall"><img src="/landing/proof-andrew-1.jpg" alt="Andrew's Reel The Devoted Overthinker: 44.6K views" width="560" height="870" loading="lazy"><figcaption class="label">Reel 1 · 44.6K</figcaption></figure><figure class="tall"><img src="/landing/proof-andrew-2.jpg" alt="Andrew's Reel The Overthinking Loyalist: 340K views" width="558" height="868" loading="lazy"><figcaption class="label">Reel 2 · 340K</figcaption></figure></div>
-    </div>
+    </div><!--/more-->
     %%CTA%%
   </div>
 </section>
