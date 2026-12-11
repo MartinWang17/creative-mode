@@ -77,13 +77,14 @@ export async function reelReviewsLeft(): Promise<number> {
   return Math.max(0, REEL_REVIEWS - (count ?? 0));
 }
 
-// Real number of members who joined since the cart opened (shown on the v2 sales page). 0 if unknown.
+// Real number of paying members (no free/comp memberships) who joined since the cart opened (shown on the v2 sales page). 0 if unknown.
 export async function launchMemberCount(): Promise<number> {
   if (!hasSupabase()) return 0;
   const { count, error } = await createAdminClient()
     .from("members")
     .select("*", { count: "exact", head: true })
     .in("status", ["active", "trialing"])
+    .in("plan", ["monthly", "annual"])
     .gte("created_at", new Date(offer.checkoutOpens).toISOString());
   return error ? 0 : (count ?? 0);
 }
