@@ -14,12 +14,12 @@ const UPGRADE_NOTES: Record<string, string> = {
 export default async function AccountPage({
   searchParams,
 }: {
-  searchParams: Promise<{ upgrade?: string }>;
+  searchParams: Promise<{ upgrade?: string; cancelled?: string }>;
 }) {
   const viewer = await requireViewer("/account");
   const m = viewer.member;
-  const { upgrade } = await searchParams;
-  const note = upgrade ? UPGRADE_NOTES[upgrade] : null;
+  const { upgrade, cancelled } = await searchParams;
+  const note = upgrade ? UPGRADE_NOTES[upgrade] : cancelled ? "Your membership is cancelled. You keep access until the end of the period you paid for." : null;
   const annual = offer.plans.find((p) => p.id === "annual")!;
   // Monthly members can move to annual; while the cart is open that means the founding price.
   const canUpgrade =
@@ -77,6 +77,11 @@ export default async function AccountPage({
               className="label rounded-full border-2 border-birch bg-birch px-6 py-4 text-sm text-bedrock hover:bg-chalk"
             >
               Become a member
+            </Link>
+          )}
+          {m?.stripe_subscription_id && m.status != null && ["active", "trialing", "past_due"].includes(m.status) && (
+            <Link href="/account/cancel" className="label px-4 py-4 text-sm text-chalk/60 hover:text-chalk">
+              Cancel membership
             </Link>
           )}
           <form action="/auth/signout" method="post">
