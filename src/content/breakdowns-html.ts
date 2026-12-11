@@ -28,7 +28,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
       <aside class="cred" aria-label="Who's behind this">
         <div class="who"><span class="label eyebrow">Built by Martin Wang</span><a href="https://www.instagram.com/martinwang.mp4/" target="_blank" rel="noreferrer">@martinwang.mp4</a></div>
         <div class="st">
-          <div><b>224K</b><small>followers in 30 days, after a 6-month plateau</small></div>
+          <div><b>302K</b><small>followers in 30 days (Oct 31 to Nov 29)</small></div>
           <div><b>8 / 11</b><small>Reels went viral on a brand-new account</small></div>
           <div><b>200M</b><small>views on my own videos, 700M across my own videos and the clients I&rsquo;ve helped</small></div>
         </div>
@@ -60,7 +60,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
       </div>
       <div class="tell">
       <p>What does? Spotting the patterns that are working <b>right now</b> and breaking them down.</p>
-      <p class="win">Once I started doing that, I gained <em>224k followers in 30 days.</em></p>
+      <p class="win">Once I started doing that, I gained <em>302K followers in 30 days.</em></p>
       <p class="pull">Creator Breakdowns finds those patterns, shows you why they work, and gives you the step by step to use them in your niche.</p>
       </div>
     </div>
@@ -175,8 +175,8 @@ export const breakdownsHtml = `<div class="wrap topbar">
     <div class="notis">
       <div class="ni"><p class="n">This is NOT teaching you about branding.</p><p class="y">This IS teaching you how to take any viral format or concept that's working for someone else and make it go viral for you. That's how you get lots of attention for your brand.</p></div>
       <div class="ni"><p class="n">This is NOT a course teaching you how to write hooks and storytelling.</p><p class="y">This IS giving you the step by step process behind how to make each viral concept your own, and the underlying psychology of why it went viral.</p></div>
-      <div class="ni"><p class="n">This is NOT promising you money.</p><p class="y">This IS showing you exactly how I've been able to go viral 8 out of 11 times on a new account and grow 224k followers in 30 days.</p></div>
-      <div class="ni"><p class="n">This is NOT an “easy way out”.</p><p class="y">This DOES take some work, but it really works. I was stuck at a plateau for 6 months. Then I started doing this, and for the same 1 hour a day of effort I grew 224k followers in 30 days.</p></div>
+      <div class="ni"><p class="n">This is NOT promising you money.</p><p class="y">This IS showing you exactly how I've been able to go viral 8 out of 11 times on a new account and grow 302K followers in 30 days.</p></div>
+      <div class="ni"><p class="n">This is NOT an “easy way out”.</p><p class="y">This DOES take some work, but it really works. I was stuck at a plateau for 6 months. Then I started doing this, and for the same 1 hour a day of effort I grew 302K followers in 30 days.</p></div>
       <div class="ni"><p class="n">This is NOT about editing or gear.</p><p class="y">This IS strategy: what to post and why it works. Your phone is enough.</p></div>
       <div class="ni"><p class="n">This is NOT about brand deals or monetization.</p><p class="y">This IS about the part that comes before all of that: knowing what to post so people actually watch, share and follow.</p></div>
       <div class="ni"><p class="n">This is NOT 1:1 coaching.</p><p class="y">This IS a weekly breakdown you read on your own time, with the step by step to use it that night.</p></div>
