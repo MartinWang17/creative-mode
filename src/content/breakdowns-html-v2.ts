@@ -143,23 +143,6 @@ export const breakdownsHtmlV2 = `<div class="wrap topbar">
   </div>
 </section>
 
-<section class="band peekq">
-  <div class="wrap">
-    <div class="faq one">
-      <details><summary><span>Can I see a real one before I pay?</span><i>+</i></summary>
-      <p>Yes. These 4 pages are from a real breakdown. Swipe through them.</p>
-      <div class="pages">
-      <figure class="page"><img src="/landing/peek-01.jpg" alt="1 · What matters most (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">1 · What matters most</figcaption></figure>
-      <figure class="page"><img src="/landing/peek-02.jpg" alt="2 · The turn: one video split the account (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">2 · The turn: one video split the account</figcaption></figure>
-      <figure class="page"><img src="/landing/peek-03.jpg" alt="3 · The hook (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">3 · The hook</figcaption></figure>
-      <figure class="page"><img src="/landing/peek-04.jpg" alt="4 · Subtle pattern 1: a virtue plus mischief (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">4 · Subtle pattern 1: a virtue plus mischief</figcaption></figure>
-    </div>
-    <p class="swipe-hint">Swipe to see more →</p>
-      <p><a class="readfree" href="/free-resource">Or read a full breakdown free →</a></p>
-      </details>
-    </div>
-  </div>
-</section>
 <section class="band flopped">
   <div class="wrap">
     <p class="label eyebrow">But I already tried that</p>
@@ -416,6 +399,7 @@ export const breakdownsHtmlV2 = `<div class="wrap topbar">
       <details><summary><span>I don&rsquo;t have much time. How long does it take?</span><i>+</i></summary><p>About 10 minutes for the &ldquo;Do this first&rdquo; summary at the top, which takes you straight to the step by step. 20 to 30 minutes if you read the whole breakdown. Then one night to write and film your version.</p></details>
       <details><summary><span>Can I do this faceless?</span><i>+</i></summary><p>Yes. Plenty of the patterns are on-screen text, voiceover or B-roll, and the library is tagged by format so you can filter for the ones you can actually film.</p></details>
       <details><summary><span>Will this help me make money or get brand deals?</span><i>+</i></summary><p>Not directly, and I won&rsquo;t pretend it does. This is about getting seen: more views, more shares, more followers. Money and brand deals come after attention, and this is how you get the attention.</p></details>
+      <details><summary><span>Can I see a real one before I pay?</span><i>+</i></summary><p>You already did. The free sample higher up this page, the &ldquo;ONE pattern from ONE breakdown&rdquo; part, comes straight out of a real breakdown: the hook, the 4 steps and how I know it works.</p><p>A full breakdown goes deeper on one creator, with the numbers, every pattern I found and the step by step. And you&rsquo;re covered by the 30-day guarantee: read your first breakdowns, and if it&rsquo;s not for you, you get a full refund.</p></details>
       <details><summary><span>Monthly or annual? Can I switch later?</span><i>+</i></summary><p>Start with whatever fits right now. Monthly gets you the main thing: a new breakdown every week, the full library and the AI Script Button. Annual adds the bonuses on top and works out cheaper per week.</p><p>You can upgrade from monthly to annual anytime from your account page, and you get credit for the part you already paid for. Upgrade before doors close Sunday and you still lock in $197 a year. After that, annual is $267.</p></details>
       <details><summary><span>What if I don&rsquo;t like it?</span><i>+</i></summary><p>You&rsquo;re covered by the I-Gotchu Guarantee. Read 4 breakdowns and try it. If for any reason you don&rsquo;t like it, ask for a refund within 30 days and we&rsquo;ll handle it, monthly or annual. You can also cancel anytime from your account page. No emails, no calls.</p></details>
       <!--closed--><details><summary><span>When do doors open again?</span><i>+</i></summary><p>There's no date yet. Join the waitlist and you'll hear first.</p></details><!--/closed-->
