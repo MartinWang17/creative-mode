@@ -127,27 +127,12 @@ export const breakdownsHtmlV2 = `<div class="wrap topbar">
       <p>Nuh uh. I spent 12 hours breaking down every Reel from Lana, who grew to <b>253K followers in just 68 posts</b>. One video can just be lucky. But this showed up across all of them, and her holiday videos did way worse.</p>
     </div>
     <p class="oneline">This is one pattern. <em>You get one like this every week.</em></p>
+    <p class="lead small"><a class="readfree" href="/free-resource">Want to see a full breakdown first? Read one free →</a></p>
     <p class="lead small">I don&rsquo;t guess. I do the studying and show you what&rsquo;s working, from a new creator every week, with the steps to make it yours.</p>
     %%CTA%%
   </div>
 </section>
 
-<section class="band peek">
-  <div class="wrap">
-    <p class="label eyebrow">Peek inside</p>
-    <h2 class="big">This is what a breakdown looks like.</h2>
-    <p class="lead">Every breakdown looks like this. The numbers, the charts, and the patterns nobody else noticed. These 4 pages are from a real one.</p>
-    <div class="pages">
-      <figure class="page"><img src="/landing/peek-01.jpg" alt="1 · What matters most (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">1 · What matters most</figcaption></figure>
-      <figure class="page"><img src="/landing/peek-02.jpg" alt="2 · The turn: one video split the account (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">2 · The turn: one video split the account</figcaption></figure>
-      <figure class="page"><img src="/landing/peek-03.jpg" alt="3 · The hook (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">3 · The hook</figcaption></figure>
-      <figure class="page"><img src="/landing/peek-04.jpg" alt="4 · Subtle pattern 1: a virtue plus mischief (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">4 · Subtle pattern 1: a virtue plus mischief</figcaption></figure>
-    </div>
-    <p class="swipe-hint">Swipe to see more →</p>
-    <p class="note"><a class="readfree" href="/free-resource">Can&rsquo;t read these on your phone? Read a full breakdown free →</a></p>
-    <p class="note">New breakdowns land in your member library on this site every week. Every breakdown also covers the creator&rsquo;s best format in one line, how to apply it to your niche, the AI Script Button, and every Reel in a sortable table.</p>
-  </div>
-</section>
 <section class="band flopped">
   <div class="wrap">
     <p class="label eyebrow">But I already tried that</p>
