@@ -317,7 +317,7 @@ export default function LandingFx({ deadline }: { deadline?: string }) {
         [["It's not going to be ", 0], ["$5,000.", 1]],
         [["It's not even going to be ", 0], ["$500.", 1]],
         [["Screw it. It's not even going to be ", 0], ["$200.", 1]],
-        [["It's going to be ", 0], ["JUST $20", 1], [" a month.", 0]],
+        [["It's going to be ", 0], ["JUST $20", 1], [" every 4 weeks.", 0]],
       ]),
     ].filter(Boolean) as Array<() => void>;
     if (scenes.length) {

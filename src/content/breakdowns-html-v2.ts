@@ -66,13 +66,11 @@ export const breakdownsHtmlV2 = `<div class="wrap topbar">
     </div>
   </div>
 </section>
-<section class="scene" id="scene-promise" data-label="The promise">
-  <div class="stick">
-    <div class="wrap">
-      <p class="step label"></p>
-      <div class="lines" aria-live="polite"></div>
-    </div>
-    <p class="hint label">Scroll</p>
+<section class="band promise-plain">
+  <div class="wrap">
+    <p class="big-line">It took these creators <em>years</em> to build their strategy.</p>
+    <p class="big-line">It took me <em>days</em> to break it down.</p>
+    <p class="big-line">It will take you <em>half an hour</em> to learn it.</p>
   </div>
 </section>
 
@@ -142,8 +140,8 @@ export const breakdownsHtmlV2 = `<div class="wrap topbar">
       <figure class="page"><img src="/landing/peek-04.jpg" alt="4 · Subtle pattern 1: a virtue plus mischief (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">4 · Subtle pattern 1: a virtue plus mischief</figcaption></figure>
     </div>
     <p class="swipe-hint">Swipe to see more →</p>
-    <p class="note">Every breakdown also covers the creator&rsquo;s best format in one line, how to apply it to your niche, the AI Script Button, and every Reel in a sortable table.</p>
-    %%CTA%%
+    <p class="note"><a class="readfree" href="/free-resource">Can&rsquo;t read these on your phone? Read a full breakdown free →</a></p>
+    <p class="note">New breakdowns land in your member library on this site every week. Every breakdown also covers the creator&rsquo;s best format in one line, how to apply it to your niche, the AI Script Button, and every Reel in a sortable table.</p>
   </div>
 </section>
 <section class="band flopped">
@@ -166,7 +164,6 @@ export const breakdownsHtmlV2 = `<div class="wrap topbar">
       <p class="big-line flop-end">Once can be luck. Over and over is a pattern. <em>That&rsquo;s the thing to copy.</em></p>
       <p class="one-video flop-note">Doing this yourself takes 12+ hours a week. I do it for you, every week.</p>
     </div>
-    %%CTA%%
   </div>
 </section>
 <section class="band">
@@ -179,7 +176,6 @@ export const breakdownsHtmlV2 = `<div class="wrap topbar">
       <div class="ni"><p class="n">This is NOT an “easy way out”.</p><p class="y">This DOES take some work. You still have to write, film and post. But you stop guessing what to post.</p></div>
       <div class="ni"><p class="n">This is NOT 1:1 coaching, editing or gear.</p><p class="y">This IS strategy: a weekly breakdown you read on your own time, with the step by step to use it that night. Your phone is enough.</p></div>
     </div>
-    %%CTA%%
   </div>
 </section>
 
@@ -222,7 +218,6 @@ export const breakdownsHtmlV2 = `<div class="wrap topbar">
         </div>
       </div>
     </div>
-    %%CTA%%
   </div>
 </section>
 
@@ -283,14 +278,14 @@ export const breakdownsHtmlV2 = `<div class="wrap topbar">
       </div><!--/closed-->
     </div>
     <!--closed--><a class="pill label solid" href="#waitlist" data-scroll style="margin-top:30px"><span class="sq"></span><span>Join the waitlist</span><span aria-hidden="true">→</span></a><!--/closed-->
-    <!--open--><div class="doors wide" role="note"><span class="label">Doors close</span><b>Sun Dec 13 · 11:59pm ET</b><span class="sub">After that, nobody can join until the next launch. And I don't know when that is yet lol.</span></div>
+    <!--open-->
     <div class="plans" id="plans">
       <div class="plan best">
         <span class="best-tag label">Best deal</span>
         <p class="label">Annual</p>
         <p class="price">$197<small> every 52 weeks</small></p>
         <p class="permo">That&rsquo;s $3.79 a week · save 24%</p>
-        <p class="lock">$197 locked forever. $267 after Sunday.</p>
+        <p class="lock">$197 for as long as you stay. $267 at the next launch.</p>
         <p class="plan-for">For when you&rsquo;re committed to 1 full year of learning and growth.</p>
         <ul class="incl">
           <li>Everything in monthly</li>
@@ -324,6 +319,12 @@ export const breakdownsHtmlV2 = `<div class="wrap topbar">
         <div class="mini-guar"><span class="seal-s">30</span><p><b>I-Gotchu Guarantee.</b> Don&rsquo;t like it? Full refund within 30 days. No conditions.</p></div>
       </div>
     </div><!--/open-->
+    <!--open--><ul class="facts">
+      <li><b>Monthly</b> is charged every 4 weeks, so 13 payments a year. Cancel anytime from your account page and you keep access until the period you paid for ends.</li>
+      <li><b>Annual</b> renews at the same $197 a year for as long as you stay a member.</li>
+      <li><b>Upgrading</b> from monthly to annual later takes one click on your account page, and the unused part of your current period is credited. Annual is $197 until Sunday and $267 after.</li>
+      <li><b>Refunds:</b> email martin@joincreativemode.com within 30 days of your first payment and you get the full amount back.</li>
+    </ul><!--/open-->
     <div class="guar">
       <div class="seal">30<small>days</small></div>
       <div>
@@ -409,7 +410,7 @@ export const breakdownsHtmlV2 = `<div class="wrap topbar">
 
 <section class="cta-final">
   <div class="wrap">
-    <!--open--><div class="doors wide" role="note"><span class="label">Doors close</span><b>Sun Dec 13 · 11:59pm ET</b><span class="sub">After that, nobody can join until the next launch. And I don't know when that is yet lol.</span></div>
+    <!--open-->
     <h2 class="big" style="margin-top:34px">One breakdown a week. $5 each.</h2>
     <p class="lead">A fresh strategy from a different niche every week. Lock in the founding price before doors close.</p>
     <a class="pill label solid" href="#pricing" data-scroll style="margin-top:30px"><span class="sq"></span><span>Join now</span><span aria-hidden="true">→</span></a><!--/open-->

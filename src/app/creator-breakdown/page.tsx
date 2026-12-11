@@ -75,7 +75,7 @@ export default async function CreatorBreakdownPage({
     .replace("%%PROOF%%", proofHtml(settings.proofQuotes, isAdmin))
     .replace("%%VIDEO%%", videoHtml(settings.salesVideoUrl, isAdmin));
   return (
-    <div className="cm">
+    <div className={v === "2" ? "cm v2" : "cm"}>
       <div dangerouslySetInnerHTML={{ __html: html }} />
       <LandingFx deadline={closed ? undefined : offer.cartCloses} />
     </div>
