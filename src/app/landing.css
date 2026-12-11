@@ -607,3 +607,9 @@ html:has(.cm){scroll-behavior:smooth}
 .cm .facts b{color:var(--chalk);font-weight:500}
 .cm .readfree{color:var(--birch);text-underline-offset:4px}
 @media(max-width:760px){.cm.v2 .mjoin{padding:7px 14px calc(7px + env(safe-area-inset-bottom,0px))}.cm.v2 .mjoin span b{font-size:18px}.cm.v2 .mjoin span small{font-size:12px}.cm.v2 .mjoin .pill{padding:10px 16px}}
+.cm .lana .myreel{display:flex;gap:28px;align-items:center;margin-top:32px;flex-wrap:wrap}
+.cm .lana .myreel .reel{width:min(300px,68vw);flex:none}
+.cm .lana .myreel .gain{flex:1 1 240px;max-width:380px}
+.cm .lana .myreel .gain img{display:block;width:100%;height:auto;border:2px solid var(--birch)}
+.cm .lana .myreel .gain p{margin:14px 0 0;color:var(--chalk);font-size:18px;line-height:1.5}
+.cm .lana .myreel .gain b{color:var(--birch);font-weight:600}

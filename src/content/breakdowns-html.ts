@@ -112,6 +112,10 @@ export const breakdownsHtml = `<div class="wrap topbar">
     <p class="label eyebrow">A free sample</p>
     <h2 class="big">Here&rsquo;s ONE pattern from ONE breakdown.</h2>
     <p class="lead"><b class="q">&ldquo;Single dude, never had a girlfriend, working a 9-5.&rdquo;</b> This kind of hook is making average people go insanely viral. My Trial Reel with it hit <b>1.1M views</b> and got me <b>28K followers</b>. Lukas went from around 2K views to <b>886K</b>, then <b>1.1M</b>.</p>
+    <div class="myreel">
+      <figure class="shot after reel"><img src="/landing/sample-reel.jpg" alt="Martin's Reel: POV you're a delusional 20-year-old dropout living in a basement with your girlfriend of 4.5 years, so this is how you spend your Friday night. 1.1M views" width="720" height="1198" loading="lazy"><figcaption class="tag label">My Reel · 1.1M views</figcaption></figure>
+      <div class="gain"><img src="/landing/sample-follows.jpg" alt="Instagram insights for this Reel: 28,584 follows" width="659" height="271" loading="lazy"><p>That&rsquo;s the follows from this <b>one Reel</b>. Four labels, one ordinary Friday night.</p></div>
+    </div>
     <p class="label howto">How to do it in 4 steps</p>
     <div class="steps4">
       <div class="s4"><span class="k">1</span><h3>List your labels</h3><p>Write down about 10 labels people would put on you. Single, sober, child-free, lives in a basement. Ask your friends and family too. Your best friend and your mom will say very different things.</p></div>
