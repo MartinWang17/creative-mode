@@ -57,10 +57,9 @@ export default async function CreatorBreakdownPage({
       ? `<p class="review gone">All ${REEL_REVIEWS} Reel reviews have been claimed.</p>`
       : "";
   // The shorter page (v2) is the main page since Dec 11 (Martin). ?v=1 shows the old one.
-  // ?v=3 also shows Kenzo's and Andrew's results, hidden until both have said yes to being shown.
+  // Kenzo's and Andrew's results show for everyone (Martin, Dec 11: both are OK with it).
   const old = v === "1";
-  const v2 = v === "3" ? breakdownsHtmlV2 : breakdownsHtmlV2.replace(/<!--more-->[\s\S]*?<!--\/more-->/g, "");
-  const html = ((old ? breakdownsHtml : v2) + STICKY_JOIN)
+  const html = ((old ? breakdownsHtml : breakdownsHtmlV2) + STICKY_JOIN)
     // A Join button after most sections (Martin, Dec 8), so a buyer never has to scroll to find one.
     .replaceAll("%%CTA%%", MID_CTA)
     .replace(closed ? /<!--open-->[\s\S]*?<!--\/open-->/g : /<!--closed-->[\s\S]*?<!--\/closed-->/g, "")
