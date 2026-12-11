@@ -621,3 +621,10 @@ html:has(.cm){scroll-behavior:smooth}
 .cm .peekq .faq.one p{color:var(--chalk)}
 .cm .peekq .pages{margin-top:8px;margin-bottom:10px}
 @media(max-width:760px){.cm .peekq .pages{margin-inline:0;padding-inline:0;scroll-padding-left:0}}
+.cm .proof .student.more{margin-top:40px;padding-top:32px}
+.cm .proof .student .pair{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:start;margin-top:24px}
+.cm .proof .student .pair.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px}
+.cm .proof .student .pair figure{margin:0}
+.cm .proof .student .pair img{margin-top:0}
+.cm .proof .student .pair figcaption{margin-top:8px;color:var(--birch);font-size:10px}
+@media(max-width:760px){.cm .proof .student .pair:not(.two){grid-template-columns:1fr}.cm .proof .student .pair:not(.two) .tall{max-width:260px}}
