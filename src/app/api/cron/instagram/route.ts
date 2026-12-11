@@ -20,12 +20,12 @@ export async function GET(request: NextRequest) {
       (p) => `@${p.handle}: ${fmt(p.best_views)} views (${p.ratio ?? "?"}x their usual), ${fmt(p.followers)} followers\n${p.best_url ?? ""}`,
     );
     const text = [
-      `${result.popping.length} member${result.popping.length === 1 ? " is" : "s are"} popping off today:`,
+      `${result.popping.length} member${result.popping.length === 1 ? " has" : "s have"} a big Reel right now. Not a win yet: it only counts if the Reel used a breakdown pattern (Monday's check tells you).`,
       "",
       ...lines.flatMap((l) => [l, ""]),
       "Full list: https://www.joincreativemode.com/admin/instagram",
       "",
-      "Ask before you share anyone's results.",
+      "Only promote Reels that used a breakdown, and ask before you share anyone's results.",
     ].join("\n");
     await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -33,7 +33,7 @@ export async function GET(request: NextRequest) {
       body: JSON.stringify({
         from: "Creative Mode <support@joincreativemode.com>",
         to: offer.contactEmail,
-        subject: `🔥 ${result.popping.length} member${result.popping.length === 1 ? "" : "s"} popping off`,
+        subject: `📈 ${result.popping.length} member${result.popping.length === 1 ? "" : "s"} with a big Reel (check the pattern)`,
         text,
       }),
     }).catch((err) => console.error("tracker email failed", err));
