@@ -17,9 +17,9 @@ export const offer = {
   // Only the waitlist gets the link (Kit email) before 9; the public site keeps saying 9am and switches at 9.
   checkoutOpens: "2026-12-08T08:30:00-05:00",
   cartCloses: "2026-12-13T23:59:00-05:00",
-  // Quiet grace period (Martin, Dec 13): the site and checkout really shut at 3am ET Dec 14 (midnight Pacific)
-  // for the West coast. Public copy and the countdown keep saying 11:59pm ET (cartCloses).
-  cartGraceEnds: "2026-12-14T03:00:00-05:00",
+  // Quiet grace period (Martin, Dec 13): the site and checkout really shut at 7am ET Dec 14, so every
+  // time zone gets an evening or a morning to buy. Public copy and the countdown keep saying 11:59pm ET (cartCloses).
+  cartGraceEnds: "2026-12-14T07:00:00-05:00",
   // Annual-only bonus. Shown on the sales page from day one since the Nov 19 offer lock (was a Dec 11 surprise).
   scriptPack: {
     announcedAt: "2026-12-11T09:00:00-05:00",
