@@ -34,6 +34,9 @@ export default async function FormatsPage({ searchParams }: { searchParams: Prom
         <Link className="home" href="/">
           <span className="c">CREATIVE</span> <span className="m">MODE</span>
         </Link>
+        <Link className="login label" href="/login">
+          Log in
+        </Link>
       </div>
       {doorsOpen() && (
         <div className="wrap">

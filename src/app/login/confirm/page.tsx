@@ -17,7 +17,7 @@ export default async function ConfirmLoginPage({ searchParams }: { searchParams:
       <div className="mx-auto max-w-md pt-16">
         <p className="label text-sm text-birch">Members</p>
         <h1 className="font-display mt-3 text-6xl">One tap to log in</h1>
-        <p className="mt-6 text-chalk/80">Press the button and you&apos;re in.</p>
+        <p className="mt-6 text-chalk/85">Press the button and you&apos;re in.</p>
         <form action="/auth/confirm" method="post" className="mt-8 flex flex-col gap-4">
           <input type="hidden" name="token_hash" value={token_hash} />
           <input type="hidden" name="type" value={type} />
@@ -29,7 +29,7 @@ export default async function ConfirmLoginPage({ searchParams }: { searchParams:
             Log me in
           </button>
         </form>
-        <p className="mt-6 text-sm text-chalk/50">
+        <p className="mt-6 text-sm text-chalk/65">
           This logs you in on the browser you&apos;re using right now. Each link works once.
         </p>
       </div>

@@ -34,14 +34,14 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
         <p className="label text-sm text-birch">Members</p>
         <h1 className="font-display mt-3 text-6xl">Log in</h1>
         {sent ? (
-          <p className="mt-6 text-chalk/80">
+          <p className="mt-6 text-chalk/85">
             Check your email. The link in it logs you in. If you don&apos;t see it in a minute, look
             in spam.
           </p>
         ) : (
           <form action={sendLink} className="mt-8 flex flex-col gap-4">
             <input type="hidden" name="next" value={next} />
-            <label className="label text-xs text-chalk/60" htmlFor="email">
+            <label className="label text-xs text-chalk/72" htmlFor="email">
               Email you bought with
             </label>
             <input
@@ -53,7 +53,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
               className="border-2 border-oak bg-bedrock px-4 py-3 text-chalk outline-none focus:border-birch"
               placeholder="you@example.com"
             />
-            <p className="text-sm text-chalk/60">
+            <p className="text-sm text-chalk/72">
               Paid with Apple Pay, Google Pay or Link? Use the email on your Stripe receipt. It&apos;s often your
               Apple ID or Google email, not the one you usually use.
             </p>
@@ -68,11 +68,11 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
                 {error === "link"
                   ? "That link has expired or was already used. Request a new one below."
                   : "Couldn't send the link. Check the email and try again."}
-                {why && <span className="mt-1 block text-sm text-chalk/50">Reason: {why}</span>}
+                {why && <span className="mt-1 block text-sm text-chalk/65">Reason: {why}</span>}
               </p>
             )}
             {!hasSupabase() && (
-              <p className="text-sm text-chalk/50">Login isn&apos;t set up yet.</p>
+              <p className="text-sm text-chalk/65">Login isn&apos;t set up yet.</p>
             )}
           </form>
         )}

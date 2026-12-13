@@ -33,7 +33,7 @@ export default async function AccountPage({
     <Shell viewer={viewer}>
       <div className="mx-auto max-w-xl pt-10">
         <p className="label text-sm text-birch">Account</p>
-        <h1 className="font-display mt-3 text-6xl">{viewer.email}</h1>
+        <h1 className="font-display mt-3 break-all text-4xl leading-none sm:text-6xl">{viewer.email}</h1>
 
         <dl className="mt-10 divide-y-2 divide-oak border-y-2 border-oak">
           <Row label="Plan">
@@ -80,12 +80,12 @@ export default async function AccountPage({
             </Link>
           )}
           {m?.stripe_subscription_id && m.status != null && ["active", "trialing", "past_due"].includes(m.status) && (
-            <Link href="/account/cancel" className="label px-4 py-4 text-sm text-chalk/60 hover:text-chalk">
+            <Link href="/account/cancel" className="label px-4 py-4 text-sm text-chalk/72 hover:text-chalk">
               Cancel membership
             </Link>
           )}
           <form action="/auth/signout" method="post">
-            <button type="submit" className="label px-4 py-4 text-sm text-chalk/60 hover:text-chalk">
+            <button type="submit" className="label px-4 py-4 text-sm text-chalk/72 hover:text-chalk">
               Log out
             </button>
           </form>
@@ -101,7 +101,7 @@ export default async function AccountPage({
             buried there.
           </p>
         </div>
-        <p className="mt-10 text-sm text-chalk/50">{offer.guarantee}</p>
+        <p className="mt-10 text-sm text-chalk/65">{offer.guarantee}</p>
       </div>
     </Shell>
   );
@@ -110,7 +110,7 @@ export default async function AccountPage({
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-1 py-4 sm:flex-row sm:gap-8">
-      <dt className="label w-32 shrink-0 text-xs text-chalk/60">{label}</dt>
+      <dt className="label w-32 shrink-0 text-xs text-chalk/72">{label}</dt>
       <dd className="text-chalk/85">{children}</dd>
     </div>
   );

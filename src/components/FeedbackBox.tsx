@@ -30,7 +30,7 @@ export default function FeedbackBox({ slug }: { slug: string }) {
     return (
       <section className="mt-8 border-2 border-oak p-6 sm:p-8">
         <p className="font-display text-3xl leading-none text-birch">Thank you!</p>
-        <p className="mt-3 text-chalk/75">I read every answer. It helps me make the next breakdown better.</p>
+        <p className="mt-3 text-chalk/85">I read every answer. It helps me make the next breakdown better.</p>
       </section>
     );
   }
@@ -60,7 +60,7 @@ export default function FeedbackBox({ slug }: { slug: string }) {
           </button>
         ))}
       </div>
-      <label className="label mt-6 block text-xs text-chalk/60" htmlFor="fb-answer">
+      <label className="label mt-6 block text-xs text-chalk/72" htmlFor="fb-answer">
         What would make this better, or what should I break down next?
       </label>
       <textarea

@@ -29,14 +29,14 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
   return (
     <Shell viewer={viewer}>
       <div className="pt-4">
-        <Link href="/resources" className="label text-sm text-chalk/60 hover:text-chalk">
+        <Link href="/resources" className="label text-sm text-chalk/72 hover:text-chalk">
           ← Resources
         </Link>
       </div>
       <div className="mt-8 max-w-3xl">
         <p className="label text-sm text-birch">{r.annual_only ? "Annual members" : "All members"}</p>
         <h1 className="font-display mt-3 text-5xl leading-none sm:text-6xl">{r.title}</h1>
-        {r.blurb && <p className="mt-4 text-chalk/75">{r.blurb}</p>}
+        {r.blurb && <p className="mt-4 text-chalk/85">{r.blurb}</p>}
       </div>
 
       {videos.map((v, n) => (

@@ -29,7 +29,7 @@ export default async function VotePage({ searchParams }: { searchParams: Promise
       <div className="mx-auto max-w-2xl pt-10">
         <p className="label text-sm text-birch">Members · {monthLabel(month)}</p>
         <h1 className="font-display mt-3 text-6xl leading-none sm:text-7xl">Vote for your creator</h1>
-        <p className="mt-5 text-lg text-chalk/80">
+        <p className="mt-5 text-lg text-chalk/85">
           Who do you want me to break down next? Type their handle. You get one vote a month, and you can change it any
           time before the month ends. Votes are private: only I see them.
         </p>
@@ -57,18 +57,18 @@ export default async function VotePage({ searchParams }: { searchParams: Promise
             {vote && (
               <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-2 border-birch p-5">
                 <div>
-                  <p className="label text-xs text-chalk/60">Your vote this month</p>
+                  <p className="label text-xs text-chalk/72">Your vote this month</p>
                   <p className="font-display mt-1 text-4xl leading-none text-birch">@{vote.handle}</p>
                 </div>
                 <form action={removeVote}>
-                  <button type="submit" className="label px-2 py-2 text-xs text-chalk/60 hover:text-chalk">
+                  <button type="submit" className="label px-2 py-2 text-xs text-chalk/72 hover:text-chalk">
                     Remove my vote
                   </button>
                 </form>
               </div>
             )}
             <form action={castVote} className="mt-8 grid gap-5">
-              <label className="label text-xs text-chalk/60">
+              <label className="label text-xs text-chalk/72">
                 {vote ? "Change your vote" : "Creator's handle"}
                 <input name="handle" required maxLength={120} placeholder="@martinwang.mp4" autoComplete="off" className={input} />
               </label>

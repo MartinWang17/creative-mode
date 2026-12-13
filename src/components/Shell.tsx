@@ -20,7 +20,7 @@ export default function Shell({
     <div className="flex min-h-dvh flex-col">
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-6">
         <Wordmark />
-        <nav className="label flex flex-wrap items-center justify-end gap-x-4 gap-y-2 whitespace-nowrap text-[11px] text-chalk/70 sm:gap-x-6 sm:text-sm">
+        <nav className="label flex flex-wrap items-center justify-end gap-x-4 gap-y-2 whitespace-nowrap text-xs text-chalk/85 sm:gap-x-6 sm:text-sm">
           <Link href="/library" className="hover:text-chalk">
             Library
           </Link>
@@ -53,7 +53,7 @@ export default function Shell({
       <main className={wide ? "w-full flex-1 pb-20" : "mx-auto w-full max-w-6xl flex-1 px-6 pb-20"}>{children}</main>
       <footer className="border-t-2 border-oak">
         {viewer && (
-          <p className="mx-auto max-w-6xl px-6 pt-8 text-sm text-chalk/70">
+          <p className="mx-auto max-w-6xl px-6 pt-8 text-sm text-chalk/80">
             Need help or have feedback? Email{" "}
             <a href={`mailto:${offer.supportEmail}`} className="text-chalk underline decoration-birch underline-offset-4">
               {offer.supportEmail}
@@ -61,7 +61,7 @@ export default function Shell({
             (faster than an Instagram DM).
           </p>
         )}
-        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 px-6 py-8 text-sm text-chalk/50">
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 px-6 py-8 text-sm text-chalk/65">
           <span>
             © {new Date().getFullYear()} Creative Mode. Creators featured are not affiliated with or
             endorsed by Creative Mode.

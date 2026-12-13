@@ -2,6 +2,7 @@
 // Styles: src/app/landing.css. Motion: src/components/LandingFx.tsx.
 export const homeHtml = `<section class="hero">
   <div class="drift" id="drift" aria-hidden="true"></div>
+  <div class="wrap hometop"><a class="login label" href="/login">Log in</a></div>
   <div class="wrap">
     <div class="wm" id="wm" aria-label="Creative Mode">
       <span class="base"><b class="l1">CREATIVE</b><b class="l2">MODE</b></span>

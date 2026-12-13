@@ -60,7 +60,7 @@ export default function LandingFx({ deadline }: { deadline?: string }) {
     const drift = document.getElementById("drift");
     if (drift && !drift.childElementCount) {
       const cols = ["var(--forest)", "var(--oak)", "var(--birch)", "var(--forest)", "var(--oak)"];
-      for (let i = 0; i < 16; i++) {
+      for (let i = 0; i < 8; i++) {
         const b = document.createElement("i");
         const s = 18 + Math.round(rnd() * 54);
         b.style.cssText = `--s:${s}px;--c:${cols[i % cols.length]};left:${Math.round(rnd() * 100)}%;top:${Math.round(rnd() * 100)}%;--x:${Math.round((rnd() - 0.5) * 160)}px;--y:${Math.round((rnd() - 0.5) * 160)}px;--r:${Math.round((rnd() - 0.5) * 40)}deg;--d:${14 + Math.round(rnd() * 16)}s;--o:-${Math.round(rnd() * 20)}s`;

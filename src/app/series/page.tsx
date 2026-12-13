@@ -53,6 +53,9 @@ export default async function SeriesPage({ searchParams }: { searchParams: Promi
         <Link className="home" href="/">
           <span className="c">CREATIVE</span> <span className="m">MODE</span>
         </Link>
+        <Link className="login label" href="/login">
+          Log in
+        </Link>
       </div>
       {preview && (
         <div className="wrap">

@@ -82,7 +82,7 @@ export default async function LibraryPage({
   };
   const chip = (active: boolean) =>
     `label border-2 px-3 py-1.5 text-xs ${
-      active ? "border-birch bg-forest text-birch" : "border-oak text-chalk/70 hover:text-chalk"
+      active ? "border-birch bg-forest text-birch" : "border-oak text-chalk/80 hover:text-chalk"
     }`;
 
   // Monthly members get an upgrade nudge at the bottom: a year of their monthly price vs. annual today.
@@ -98,7 +98,7 @@ export default async function LibraryPage({
 
   // Members without an Instagram handle yet get a small ask (buyer tracker). If the column isn't there yet, no ask.
   let askInstagram = false;
-  if (viewer?.member && viewer.hasAccess && !viewer.isAdmin) {
+  if (hasSupabase() && viewer?.member && viewer.hasAccess && !viewer.isAdmin) {
     const { data: igRow, error: igError } = await createAdminClient()
       .from("members")
       .select("instagram")
@@ -141,7 +141,7 @@ export default async function LibraryPage({
           </div>
         )}
         {!viewer?.hasAccess && (
-          <p className="mt-4 max-w-xl text-chalk/75">
+          <p className="mt-4 max-w-xl text-chalk/85">
             Free breakdowns are open to everyone.{" "}
             <Link href={joinHref()} className="text-birch underline">
               Become a member
@@ -150,7 +150,7 @@ export default async function LibraryPage({
           </p>
         )}
         {viewer && !viewer.hasAccess && (
-          <div className="mt-4 max-w-xl border-2 border-oak px-4 py-3 text-sm text-chalk/75">
+          <div className="mt-4 max-w-xl border-2 border-oak px-4 py-3 text-sm text-chalk/85">
             <p>
               <b className="text-chalk">Already paid?</b> You&apos;re logged in as {viewer.email}, and there&apos;s no
               membership on that email. If you paid with Apple Pay, Google Pay or Link, your membership is on the email from
@@ -162,7 +162,7 @@ export default async function LibraryPage({
                   Log out
                 </button>
               </form>
-              <span className="text-chalk/50">
+              <span className="text-chalk/65">
                 Still stuck? Email {offer.contactEmail} with your receipt.
               </span>
             </div>
@@ -171,7 +171,7 @@ export default async function LibraryPage({
       </div>
       {formats.length > 1 && (
         <div className="mt-8 flex flex-wrap items-center gap-2">
-          <span className="label mr-1 text-xs text-chalk/50">Format</span>
+          <span className="label mr-1 text-xs text-chalk/65">Format</span>
           <Link href={href(undefined, pickedSize)} className={chip(!picked)}>
             All
           </Link>
@@ -184,7 +184,7 @@ export default async function LibraryPage({
       )}
       {sizes.length > 1 && (
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <span className="label mr-1 text-xs text-chalk/50">Where they started</span>
+          <span className="label mr-1 text-xs text-chalk/65">Where they started</span>
           <Link href={href(picked, undefined)} className={chip(!pickedSize)}>
             All
           </Link>
@@ -197,7 +197,7 @@ export default async function LibraryPage({
       )}
       {levels.length > 0 && (
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <span className="label mr-1 text-xs text-chalk/50">Difficulty</span>
+          <span className="label mr-1 text-xs text-chalk/65">Difficulty</span>
           <Link href={href(picked, pickedSize, "")} className={chip(!pickedLevel)}>
             All
           </Link>
@@ -230,7 +230,7 @@ export default async function LibraryPage({
           >
             See the upgrade →
           </Link>
-          <p className="mt-3 text-sm text-chalk/60">You&apos;ll see the exact amount before anything is charged.</p>
+          <p className="mt-3 text-sm text-chalk/72">You&apos;ll see the exact amount before anything is charged.</p>
         </div>
       )}
     </Shell>
