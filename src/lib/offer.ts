@@ -92,6 +92,8 @@ export const offer = {
   ] as { n: number; releases: string; drops: string; title: string; video?: string; resource: { href: string; label: string } | null }[],
   // Shown on the Terms, Privacy and Refund pages and in the footer.
   contactEmail: "martin@joincreativemode.com",
+  // Where members send help, support and feedback (Martin, Dec 13: not his Instagram DMs).
+  supportEmail: "support@joincreativemode.com",
   guarantee:
     "The I-Gotchu Guarantee: read 4 breakdowns and try it. If for any reason you don't like it, ask for a refund within 30 days and we'll handle it for you.",
 };

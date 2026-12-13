@@ -90,6 +90,17 @@ export default async function AccountPage({
             </button>
           </form>
         </div>
+        <div className="mt-10 border-2 border-oak p-6">
+          <p className="label text-sm text-birch">Need help?</p>
+          <p className="mt-3 text-chalk/85">
+            For help, support or feedback, email{" "}
+            <a href={`mailto:${offer.supportEmail}`} className="text-chalk underline decoration-birch underline-offset-4">
+              {offer.supportEmail}
+            </a>
+            . That&apos;s the fastest way to get an answer. Please don&apos;t DM me on Instagram for support, messages get
+            buried there.
+          </p>
+        </div>
         <p className="mt-10 text-sm text-chalk/50">{offer.guarantee}</p>
       </div>
     </Shell>

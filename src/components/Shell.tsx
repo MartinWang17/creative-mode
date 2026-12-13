@@ -52,6 +52,15 @@ export default function Shell({
       </header>
       <main className={wide ? "w-full flex-1 pb-20" : "mx-auto w-full max-w-6xl flex-1 px-6 pb-20"}>{children}</main>
       <footer className="border-t-2 border-oak">
+        {viewer && (
+          <p className="mx-auto max-w-6xl px-6 pt-8 text-sm text-chalk/70">
+            Need help or have feedback? Email{" "}
+            <a href={`mailto:${offer.supportEmail}`} className="text-chalk underline decoration-birch underline-offset-4">
+              {offer.supportEmail}
+            </a>{" "}
+            (faster than an Instagram DM).
+          </p>
+        )}
         <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 px-6 py-8 text-sm text-chalk/50">
           <span>
             © {new Date().getFullYear()} Creative Mode. Creators featured are not affiliated with or
