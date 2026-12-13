@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import LandingFx from "@/components/LandingFx";
 import TypeHero from "@/components/TypeHero";
 import InlineSurvey from "@/components/InlineSurvey";
-import { doorsOpen, offer } from "@/lib/offer";
+import { cartClosed, doorsOpen, offer } from "@/lib/offer";
 
 // Pre-launch page: the home button points here until the cart opens. Martin's copy, a countdown
 // to the doors opening, and an email box so nobody has to remember to come back.
@@ -28,8 +28,11 @@ export default async function WaitlistPage({
 }: {
   searchParams: Promise<{ waitlist?: string; survey?: string }>;
 }) {
+  // After doors close this page would still say "doors open Tue Dec 8" with a countdown at zero, so it hands over
+  // to the sales page, which has its own closed-doors version with the waitlist form.
   if (doorsOpen()) redirect("/creator-breakdown");
   const { waitlist, survey } = await searchParams;
+  if (cartClosed() && !waitlist && !survey) redirect("/creator-breakdown");
   const joined = waitlist === "joined" || Boolean(survey);
   const note = waitlist && NOTES[waitlist] ? NOTES[waitlist] : null;
   return (
