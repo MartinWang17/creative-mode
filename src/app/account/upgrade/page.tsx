@@ -55,6 +55,15 @@ export default async function ConfirmUpgradePage({
           {renews && <Row label="Renews">{renews}, then once a year until you cancel</Row>}
         </dl>
 
+        <form action="/api/portal" method="post" className="mt-4 text-sm text-chalk/75">
+          <input type="hidden" name="back" value="upgrade" />
+          Want to use a different card?{" "}
+          <button type="submit" className="underline decoration-birch underline-offset-4 hover:text-chalk">
+            Update it in Manage billing first
+          </button>
+          .
+        </form>
+
         <p className="mt-6 text-chalk/75">
           Your monthly plan stops and your yearly plan starts today. You get the annual bonuses right away. {offer.guarantee}
         </p>

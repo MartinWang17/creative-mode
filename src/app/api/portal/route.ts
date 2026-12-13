@@ -41,9 +41,11 @@ export async function POST(request: NextRequest) {
     // If Stripe refuses the custom setup, fall back to the default portal rather than block billing.
     console.error("portal configuration failed", err);
   }
+  // From the upgrade confirm page ("use a different card"): come back to that page, which then shows the new card.
+  const back = form?.get("back") === "upgrade" ? "/account/upgrade" : "/account";
   const session = await stripe.billingPortal.sessions.create({
     customer,
-    return_url: `${base}/account`,
+    return_url: `${base}${back}`,
     ...(configuration ? { configuration } : {}),
   });
   return NextResponse.redirect(session.url, 303);
