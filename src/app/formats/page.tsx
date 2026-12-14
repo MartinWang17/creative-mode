@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { cartClosed, doorsOpen } from "@/lib/offer";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import LandingFx from "@/components/LandingFx";
@@ -35,20 +34,6 @@ export default async function FormatsPage({ searchParams }: { searchParams: Prom
           <span className="c">CREATIVE</span> <span className="m">MODE</span>
         </Link>
       </div>
-      {doorsOpen() && (
-        <div className="wrap">
-          <a className="sr-doors" href="/creator-breakdown">
-            <b>Doors are open until Sunday, Dec 13 at 11:59pm ET.</b> <span>Get a new creator breakdown every week →</span>
-          </a>
-        </div>
-      )}
-      {cartClosed() && (
-        <div className="wrap">
-          <a className="sr-doors" href="/creator-breakdowns-waitlist">
-            <b>Doors are closed for now.</b> <span>Join the waitlist for the next launch →</span>
-          </a>
-        </div>
-      )}
       <section className={unlocked ? "wl-hero fm-hero-short" : "wl-hero"}>
         <div className="wrap">
           <p className="label eyebrow">Free resource · {formats.length} viral formats</p>
