@@ -136,7 +136,7 @@ export function foundingPricing(now = new Date()) {
 // price for 24 hours. So their founding upgrade price lasts 27 hours from when they joined, even after
 // doors close. Everyone else gets the public annual price once doors are closed.
 const LATE_JOIN_FROM = "2026-12-13T23:00:00-05:00";
-const LATE_UPGRADE_HOURS = 27;
+const LATE_UPGRADE_HOURS = 48;
 export function foundingUpgrade(joined?: Date | string | number | null, now = new Date()) {
   if (foundingPricing(now)) return true;
   if (joined == null) return false;
