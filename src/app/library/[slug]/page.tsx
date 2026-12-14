@@ -91,6 +91,7 @@ export default async function BreakdownPage({
       <BreakdownFrame
         src={`/api/breakdowns/${slug}${shared ? `?k=${encodeURIComponent(k!)}` : ""}`}
         title={b.title}
+        storeKey={`breakdown:${slug}`}
         endTarget={pitch ? "join-box" : b.is_free && !shared ? "after-breakdown" : undefined}
       />
       {pitch && (

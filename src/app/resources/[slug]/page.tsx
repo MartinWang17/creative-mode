@@ -78,7 +78,7 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
       </div>
       {page && (
         <div className="-mx-6 mt-10 sm:mx-0">
-          <BreakdownFrame src={`/api/resources/${r.slug}?view=1`} title={r.title} />
+          <BreakdownFrame src={`/api/resources/${r.slug}?view=1`} title={r.title} storeKey={`resource:${r.slug}`} />
         </div>
       )}
     </Shell>
