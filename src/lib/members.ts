@@ -10,6 +10,7 @@ export type Member = {
   status: string | null;
   founding: boolean | null;
   current_period_end: string | null;
+  created_at?: string | null;
 };
 
 // Stripe statuses that still get access. past_due keeps access while Stripe retries the card.
@@ -24,7 +25,7 @@ export async function getViewer() {
 
   const { data: member } = await createAdminClient()
     .from("members")
-    .select("email, stripe_customer_id, stripe_subscription_id, plan, status, founding, current_period_end")
+    .select("email, stripe_customer_id, stripe_subscription_id, plan, status, founding, current_period_end, created_at")
     .eq("email", email)
     .maybeSingle<Member>();
 

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import Shell from "@/components/Shell";
 import { requireViewer } from "@/lib/members";
-import { foundingPricing, offer } from "@/lib/offer";
+import { offer } from "@/lib/offer";
 import { money, previewAnnualUpgrade } from "@/lib/upgrade-preview";
 
 export const dynamic = "force-dynamic";
@@ -27,7 +27,7 @@ export default async function ConfirmUpgradePage({
   if (!preview) redirect("/account?upgrade=error");
 
   const annual = offer.plans.find((p) => p.id === "annual")!;
-  const annualPrice = foundingPricing() ? annual.founding.label : annual.public.label;
+  const annualPrice = preview.founding ? annual.founding.label : annual.public.label;
   const renews = preview.renews?.toLocaleDateString("en-US", { dateStyle: "long" });
 
   return (
@@ -41,7 +41,7 @@ export default async function ConfirmUpgradePage({
 
         <dl className="mt-8 divide-y-2 divide-oak border-y-2 border-oak">
           <Row label="Annual plan">
-            {annualPrice}/year{foundingPricing() ? " (founding price, locked for life)" : ""}
+            {annualPrice}/year{preview.founding ? " (founding price, locked for life)" : ""}
           </Row>
           <Row label="Credit">
             {preview.credit > 0

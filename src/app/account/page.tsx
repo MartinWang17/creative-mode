@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Shell from "@/components/Shell";
 import { requireViewer } from "@/lib/members";
-import { foundingPricing, joinHref, offer } from "@/lib/offer";
+import { foundingUpgrade, joinHref, offer } from "@/lib/offer";
 
 export const dynamic = "force-dynamic";
 
@@ -24,7 +24,8 @@ export default async function AccountPage({
   // Monthly members can move to annual; while the cart is open that means the founding price.
   const canUpgrade =
     m?.plan === "monthly" && m.status != null && ["active", "trialing", "past_due"].includes(m.status);
-  const annualPrice = foundingPricing() ? annual.founding.label : annual.public.label;
+  const foundingNow = foundingUpgrade(m?.created_at);
+  const annualPrice = foundingNow ? annual.founding.label : annual.public.label;
   const renews = m?.current_period_end
     ? new Date(m.current_period_end).toLocaleDateString("en-US", { dateStyle: "long" })
     : null;
@@ -49,7 +50,7 @@ export default async function AccountPage({
           <div className="mt-8 border-2 border-birch p-6">
             <p className="label text-sm text-birch">Upgrade to annual</p>
             <p className="mt-3 text-chalk/85">
-              Switch to {annualPrice}/year{foundingPricing() ? ", the founding price, locked for life" : ""}, and get
+              Switch to {annualPrice}/year{foundingNow ? ", the founding price, locked for life" : ""}, and get
               the annual bonuses (the Hook Vault, the Trial Reels Playbook and the Script Pack). You&apos;ll see the exact amount and confirm before anything is charged.
             </p>
             <Link

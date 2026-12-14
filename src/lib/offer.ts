@@ -129,3 +129,19 @@ export function cartClosed(now = new Date()) {
 export function foundingPricing(now = new Date()) {
   return now <= new Date(offer.cartGraceEnds);
 }
+
+// Annual UPGRADE price for an existing monthly member. Same as foundingPricing(), plus one exception
+// (Martin, Dec 13): monthly buyers who joined in the last hours (from 11pm ET Dec 13, after the final
+// upgrade email went out) get a one-time email 3 hours after joining that offers annual at the founding
+// price for 24 hours. So their founding upgrade price lasts 27 hours from when they joined, even after
+// doors close. Everyone else gets the public annual price once doors are closed.
+const LATE_JOIN_FROM = "2026-12-13T23:00:00-05:00";
+const LATE_UPGRADE_HOURS = 27;
+export function foundingUpgrade(joined?: Date | string | number | null, now = new Date()) {
+  if (foundingPricing(now)) return true;
+  if (joined == null) return false;
+  const t = new Date(joined).getTime();
+  if (Number.isNaN(t)) return false;
+  if (t < new Date(LATE_JOIN_FROM).getTime() || t > new Date(offer.cartGraceEnds).getTime()) return false;
+  return now.getTime() <= t + LATE_UPGRADE_HOURS * 3600 * 1000;
+}

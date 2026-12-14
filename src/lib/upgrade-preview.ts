@@ -1,4 +1,4 @@
-import { foundingPricing, offer } from "@/lib/offer";
+import { foundingUpgrade, offer } from "@/lib/offer";
 import { getPriceId, getStripe } from "@/lib/stripe";
 
 // Exactly what Stripe would charge if this monthly member moved to annual today.
@@ -10,7 +10,8 @@ export async function previewAnnualUpgrade(subscriptionId: string) {
   });
   const item = sub.items.data[0];
   if (!item || !["active", "trialing", "past_due"].includes(sub.status)) return null;
-  const price = await getPriceId("annual", foundingPricing());
+  const founding = foundingUpgrade(sub.created * 1000);
+  const price = await getPriceId("annual", founding);
   const customerObj = typeof sub.customer === "string" ? null : sub.customer;
   const customer = typeof sub.customer === "string" ? sub.customer : sub.customer.id;
   // The card they paid with, so the page can say "your Visa ending 4242" instead of a vague "card on file".
@@ -34,6 +35,7 @@ export async function previewAnnualUpgrade(subscriptionId: string) {
   const periodEnd = Math.max(0, ...lines.filter((l) => l.amount > 0).map((l) => l.period?.end ?? 0));
   return {
     amountDue: preview.amount_due,
+    founding,
     card,
     credit,
     charges,

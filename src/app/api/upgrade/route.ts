@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { siteUrl } from "@/lib/env";
 import { getViewer } from "@/lib/members";
-import { foundingPricing } from "@/lib/offer";
+import { foundingUpgrade } from "@/lib/offer";
 import { getPriceId, getStripe, syncSubscription } from "@/lib/stripe";
 import { previewAnnualUpgrade } from "@/lib/upgrade-preview";
 
@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
   if (!item || !["active", "trialing", "past_due"].includes(sub.status)) return back("none");
 
   try {
-    const price = await getPriceId("annual", foundingPricing());
+    const price = await getPriceId("annual", foundingUpgrade(sub.created * 1000));
     await stripe.subscriptions.update(sub.id, {
       items: [{ id: item.id, price }],
       billing_cycle_anchor: { type: "now" },

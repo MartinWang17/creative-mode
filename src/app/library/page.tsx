@@ -4,7 +4,7 @@ import { hasSupabase } from "@/lib/env";
 import { getViewer } from "@/lib/members";
 import { createAdminClient } from "@/lib/supabase/server";
 import { DIFFICULTIES, SIZES } from "@/lib/tags";
-import { foundingPricing, joinHref, offer } from "@/lib/offer";
+import { foundingUpgrade, joinHref, offer } from "@/lib/offer";
 import LibraryGrid from "@/components/LibraryGrid";
 import { addMyInstagram } from "@/app/instagram-actions";
 
@@ -93,7 +93,7 @@ export default async function LibraryPage({
   const annualPlan = offer.plans.find((p) => p.id === "annual")!;
   const upgradeSavings = isMonthly
     ? 12 * (m.founding ? monthlyPlan.founding.cents : monthlyPlan.public.cents) -
-      (foundingPricing() ? annualPlan.founding.cents : annualPlan.public.cents)
+      (foundingUpgrade(m.created_at) ? annualPlan.founding.cents : annualPlan.public.cents)
     : 0;
 
   // Members without an Instagram handle yet get a small ask (buyer tracker). If the column isn't there yet, no ask.

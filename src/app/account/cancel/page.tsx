@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import Shell from "@/components/Shell";
 import { requireViewer } from "@/lib/members";
-import { foundingPricing, offer } from "@/lib/offer";
+import { foundingUpgrade, offer } from "@/lib/offer";
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +19,7 @@ export default async function CancelPage() {
   const later = plan.public.label;
   const per = isAnnual ? " a year" : m.founding ? "" : plan.per;
   const canUpgrade = !isAnnual;
-  const annualNow = foundingPricing() ? annual.founding.label : annual.public.label;
+  const annualNow = foundingUpgrade(m.created_at) ? annual.founding.label : annual.public.label;
 
   return (
     <Shell viewer={viewer}>
