@@ -1,9 +1,9 @@
 import Link from "next/link";
 import Shell from "@/components/Shell";
 import { requireViewer } from "@/lib/members";
-import { joinHref } from "@/lib/offer";
+import { joinHref, offer } from "@/lib/offer";
 import { currentMonth, monthLabel, myVote } from "@/lib/votes";
-import { castVote, removeVote } from "./actions";
+import { castVote, removeVote, sendRequest } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -12,6 +12,8 @@ const NOTES: Record<string, string> = {
   removed: "Vote removed. You can vote again any time this month.",
   handle: "That doesn't look like a handle. Type it like @creatorname.",
   error: "Something went wrong. Try again in a minute.",
+  sent: "Got it, thank you. I read every one of these.",
+  empty: "Type what you want to see more of first.",
 };
 
 const input =
@@ -35,7 +37,7 @@ export default async function VotePage({ searchParams }: { searchParams: Promise
         </p>
 
         {note && NOTES[note] && (
-          <p className={`mt-6 border-2 px-4 py-3 ${note === "saved" ? "border-birch text-birch" : "border-oak text-chalk/85"}`}>
+          <p className={`mt-6 border-2 px-4 py-3 ${note === "saved" || note === "sent" ? "border-birch text-birch" : "border-oak text-chalk/85"}`}>
             {NOTES[note]}
           </p>
         )}
@@ -83,6 +85,38 @@ export default async function VotePage({ searchParams }: { searchParams: Promise
               </p>
             </form>
           </>
+        )}
+
+        {viewer.hasAccess && (
+          <div id="more" className="mt-16 scroll-mt-24 border-t-2 border-oak pt-10">
+            <h2 className="font-display text-4xl leading-none sm:text-5xl">What do you want more of?</h2>
+            <p className="mt-4 text-lg text-chalk/80">
+              Tell me exactly what would help you most. A niche, a type of creator, a format, something that confused
+              you, something missing. This goes straight to me and nobody else sees it.
+            </p>
+            <form action={sendRequest} className="mt-6 grid gap-5">
+              <label className="label text-xs text-chalk/60">
+                Your answer
+                <textarea
+                  name="answer"
+                  required
+                  rows={5}
+                  maxLength={4000}
+                  placeholder="I'd love to see more..."
+                  className={input}
+                />
+              </label>
+              <button
+                type="submit"
+                className="label rounded-full border-2 border-birch px-6 py-4 text-sm text-birch hover:bg-forest"
+              >
+                Send it to Martin →
+              </button>
+              <p className="text-sm text-chalk/55">
+                Need help with your account or billing? Email {offer.supportEmail} instead.
+              </p>
+            </form>
+          </div>
         )}
       </div>
     </Shell>

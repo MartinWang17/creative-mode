@@ -9,11 +9,14 @@ export type Settings = {
   proofQuotes: string[]; // Praise next to the guarantee, one quote per line in Admin
   salesVideoUrl: string; // YouTube or Vimeo link for the video at the top of the sales page
   seriesEpisodes: SeriesEpisode[]; // /series: per episode, an optional title override and the video link
+  whatsNew: WhatsNew; // Note to members at the top of the Library. Empty text hides it.
 };
+
+export type WhatsNew = { text: string; date: string };
 
 export type SeriesEpisode = { title: string; video: string };
 
-const DEFAULTS: Settings = { reelReviewBonus: true, proofQuotes: [], salesVideoUrl: "", seriesEpisodes: [] };
+const DEFAULTS: Settings = { reelReviewBonus: true, proofQuotes: [], salesVideoUrl: "", seriesEpisodes: [], whatsNew: { text: "", date: "" } };
 
 export async function getSettings(): Promise<Settings> {
   if (!hasSupabase()) return DEFAULTS;
@@ -30,10 +33,19 @@ export async function getSettings(): Promise<Settings> {
           video: typeof e?.video === "string" ? e.video : "",
         }))
       : [],
+    whatsNew: readWhatsNew(map.get("whats_new")),
   };
 }
 
-export async function setSetting(key: "reel_review_bonus" | "proof_quotes" | "sales_video_url" | "series_episodes", value: unknown) {
+function readWhatsNew(v: unknown): WhatsNew {
+  const o = (v && typeof v === "object" ? v : {}) as Partial<WhatsNew>;
+  return { text: typeof o.text === "string" ? o.text : "", date: typeof o.date === "string" ? o.date : "" };
+}
+
+export async function setSetting(
+  key: "reel_review_bonus" | "proof_quotes" | "sales_video_url" | "series_episodes" | "whats_new",
+  value: unknown,
+) {
   const { error } = await createAdminClient()
     .from("site_settings")
     .upsert({ key, value, updated_at: new Date().toISOString() }, { onConflict: "key" });

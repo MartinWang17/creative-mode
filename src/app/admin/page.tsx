@@ -16,6 +16,7 @@ import { SIZES } from "@/lib/tags";
 import { offer } from "@/lib/offer";
 import { easternToIso, isLive, isScheduled } from "@/lib/schedule";
 import { getSettings, setSetting, videoEmbedUrl } from "@/lib/settings";
+import { REQUESTS_SLUG } from "@/lib/feedback";
 import { deleteResource, toggleResource } from "./resources/actions";
 import { markReelReview } from "./reel-reviews/actions";
 import { allReviews, firstHundredEmails } from "@/lib/reel-reviews";
@@ -47,9 +48,9 @@ const FORMAT_SUGGESTIONS = [
 ];
 
 // Martin's page: upload a breakdown, publish or unpublish it, see member counts.
-export default async function AdminPage({ searchParams }: { searchParams: Promise<{ kit?: string; upload?: string; msg?: string; comp?: string; cmsg?: string; settings?: string; schedule?: string }> }) {
+export default async function AdminPage({ searchParams }: { searchParams: Promise<{ kit?: string; upload?: string; msg?: string; comp?: string; cmsg?: string; settings?: string; schedule?: string; news?: string }> }) {
   const viewer = await requireAdmin();
-  const { kit, upload: uploadStatus, msg, comp: compStatus, cmsg, settings: settingsStatus, schedule: scheduleStatus } = await searchParams;
+  const { kit, upload: uploadStatus, msg, comp: compStatus, cmsg, settings: settingsStatus, schedule: scheduleStatus, news: newsStatus } = await searchParams;
   const base = siteUrl(await headers());
   const { data: comps } = await createAdminClient()
     .from("members")
@@ -71,7 +72,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     .eq("plan", "annual")
     .gte("created_at", new Date(offer.checkoutOpens).toISOString());
   const db = createAdminClient();
-  const [{ data: taggedBreakdowns }, { data: sizeRows }, { count: active }, { count: total }, { count: waitlist }, { data: resources }, { data: survey }, { data: feedback }] = await Promise.all([
+  const [{ data: taggedBreakdowns }, { data: sizeRows }, { count: active }, { count: total }, { count: waitlist }, { data: resources }, { data: survey }, { data: feedbackAll }] = await Promise.all([
     db
       .from("breakdowns")
       .select("slug, title, creator_handle, published, is_free, published_at, format, difficulty")
@@ -81,13 +82,16 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     db.from("members").select("*", { count: "exact", head: true }),
     db.from("waitlist").select("*", { count: "exact", head: true }),
     db.from("resources").select(RESOURCE_COLS).order("sort", { ascending: true }).order("created_at", { ascending: true }),
-    db.from("survey_responses").select("id, email, followers, answer, created_at").order("created_at", { ascending: false }).limit(200),
+    db.from("survey_responses").select("id, email, followers, answer, created_at").order("created_at", { ascending: false }).limit(400),
     db.from("breakdown_feedback").select("id, slug, rating, answer, email, created_at").order("created_at", { ascending: false }).limit(200),
   ]);
   const [{ rows: reviews, missing: reviewsMissing }, firstHundred] = await Promise.all([allReviews(), firstHundredEmails()]);
   const reviewsWaiting = reviews.filter((r) => r.status !== "done");
   const reviewsDone = reviews.filter((r) => r.status === "done");
-  const feedbackMissing = !feedback;
+  const feedbackMissing = !feedbackAll;
+  // Member requests from the Vote page share the feedback table under their own slug.
+  const requests = (feedbackAll ?? []).filter((f) => f.slug === REQUESTS_SLUG);
+  const feedback = feedbackAll ? feedbackAll.filter((f) => f.slug !== REQUESTS_SLUG) : null;
   const ratingEmoji: Record<string, string> = { meh: "😕", good: "🙂", love: "🤩" };
   const [kitLaunch, kitFree, kitFormats, kitSeries, kitActive, kitAnnual, kitMonthly, kitCancelling, kitCancelled] =
     await tagCounts([
@@ -264,6 +268,15 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       .slice(0, 8);
     const error = await setSetting("proof_quotes", quotes);
     redirect("/admin?" + (error ? "settings=missing" : "settings=ok") + "#launch");
+  }
+
+  // The "What's new" note members see at the top of the Library. Saving an empty box hides it.
+  async function saveWhatsNew(formData: FormData) {
+    "use server";
+    await requireAdmin();
+    const text = String(formData.get("text") ?? "").trim().slice(0, 1200);
+    const error = await setSetting("whats_new", { text, date: text ? new Date().toISOString() : "" });
+    redirect("/admin?" + (error ? "news=missing" : "news=ok") + "#whats-new");
   }
 
   async function sandboxToFree(formData: FormData) {
@@ -587,6 +600,28 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         </ul>
       </Section>
 
+      <Section id="whats-new" title="What's new (note to members)" open={!!newsStatus}>
+        <p className="mt-2 text-sm text-chalk/70">
+          Shows in a box at the top of the Library for members, with today&apos;s date. Use it for things like &quot;New
+          breakdown is up&quot; or &quot;Next one drops Sunday&quot;. Links you paste become clickable. Save it empty to hide the box.
+        </p>
+        {newsStatus === "ok" && <p className="mt-3 text-birch">Saved.</p>}
+        {newsStatus === "missing" && (
+          <p className="mt-3 text-red-300">Couldn&apos;t save. The site_settings table is missing in Supabase.</p>
+        )}
+        <form action={saveWhatsNew} className="mt-3">
+          <textarea
+            name="text"
+            rows={4}
+            maxLength={1200}
+            defaultValue={settings.whatsNew.text}
+            placeholder="New breakdown is up: ..."
+            className="w-full border-2 border-oak bg-bedrock p-3 text-sm text-chalk"
+          />
+          <button className="label mt-2 border-2 border-birch px-4 py-2 text-sm text-birch hover:bg-forest">Save note</button>
+        </form>
+      </Section>
+
       <Section id="launch" title="Launch switches (sales page)" open={!!settingsStatus}>
         {settingsStatus === "missing" && (
           <p className="mt-3 border-2 border-oak p-3 text-sm text-chalk/80">
@@ -771,6 +806,21 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             })}
           </ul>
         )}
+      </Section>
+
+      <Section id="requests" title="What members want more of" count={requests.length}>
+        <p className="mt-2 text-sm text-chalk/60">From the box on the Vote page. Only you see this. Newest first.</p>
+        <ul className="mt-4 divide-y-2 divide-oak border-y-2 border-oak">
+          {requests.map((f) => (
+            <li key={f.id} className="py-4">
+              <p className="whitespace-pre-wrap text-chalk/85">{f.answer ?? ""}</p>
+              <p className="label mt-2 text-xs text-chalk/50">
+                {f.email ?? "no email"} · {new Date(f.created_at).toLocaleDateString("en-US", { dateStyle: "medium" })}
+              </p>
+            </li>
+          ))}
+          {requests.length === 0 && <li className="py-4 text-chalk/60">Nothing yet.</li>}
+        </ul>
       </Section>
 
       <Section title="Breakdown feedback (private)" count={(feedback ?? []).length}>

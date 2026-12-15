@@ -7,6 +7,7 @@ import { DIFFICULTIES, SIZES } from "@/lib/tags";
 import { foundingUpgrade, joinHref, offer } from "@/lib/offer";
 import LibraryGrid from "@/components/LibraryGrid";
 import { isLive } from "@/lib/schedule";
+import { getSettings } from "@/lib/settings";
 import { addMyInstagram } from "@/app/instagram-actions";
 
 export const dynamic = "force-dynamic";
@@ -109,11 +110,41 @@ export default async function LibraryPage({
     askInstagram = !igError && !igRow?.instagram;
   }
 
+  // Martin's note to members (Admin > What's new). Members only.
+  const whatsNew = viewer?.hasAccess ? (await getSettings()).whatsNew : { text: "", date: "" };
+
   return (
     <Shell viewer={viewer}>
       <div className="pt-10">
         <p className="label text-sm text-birch">Library</p>
         <h1 className="font-display mt-3 text-6xl sm:text-7xl">Creator breakdowns</h1>
+        {whatsNew.text && (
+          <div className="mt-6 max-w-2xl border-2 border-birch bg-forest px-5 py-4">
+            <p className="label text-xs text-birch">
+              What&apos;s new
+              {whatsNew.date &&
+                ` · ${new Date(whatsNew.date).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" })}`}
+            </p>
+            <p className="mt-2 whitespace-pre-wrap break-words text-chalk/90">
+              {whatsNew.text.split(/(https?:\/\/[^\s]+)/g).map((part, i) =>
+                /^https?:\/\//.test(part) ? (
+                  <a key={i} href={part} className="text-birch underline">
+                    {part}
+                  </a>
+                ) : (
+                  part
+                ),
+              )}
+            </p>
+            <p className="mt-3 text-sm text-chalk/70">
+              Want something specific?{" "}
+              <Link href="/vote#more" className="text-birch underline">
+                Tell me what you want more of
+              </Link>
+              .
+            </p>
+          </div>
+        )}
         {ig === "saved" && (
           <p className="mt-4 max-w-xl border-2 border-oak px-4 py-3 text-sm text-chalk/85">
             <b className="text-birch">Got it.</b> I&apos;ll keep an eye out for your Reels.
