@@ -205,6 +205,25 @@ export async function syncBuyerInKit(email: string, s: BuyerState, live: boolean
   return { added, removed };
 }
 
+// Takes every buyer tag off an address (used when a member moves their membership to another email, so the
+// old address stops getting member emails).
+export async function clearBuyerInKit(email: string, live: boolean) {
+  if (!hasKit()) return;
+  const prefix = live ? "buyer" : "test-buyer";
+  const ids = await tagIds(buyerTagNames(prefix), false);
+  const found: { subscriber?: { id: number } } = await kit("/subscribers", {
+    method: "POST",
+    body: JSON.stringify({ email_address: email }),
+  });
+  const subscriberId = found.subscriber?.id;
+  if (!subscriberId) return;
+  const current: { tags?: Tag[] } = await kit(`/subscribers/${subscriberId}/tags?per_page=1000`);
+  const have = new Set((current.tags ?? []).map((t) => t.id));
+  for (const id of ids.values()) {
+    if (have.has(id)) await kit(`/tags/${id}/subscribers/${subscriberId}`, { method: "DELETE" });
+  }
+}
+
 // Admin "Fix buyer tags in Kit": compares every live buyer in Stripe with their Kit tags and fixes
 // only the differences (a handful of calls, even with thousands of buyers). Safe to press any time.
 // People who carry buyer tags but have no live Stripe subscription are left alone and only counted.

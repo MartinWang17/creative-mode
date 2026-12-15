@@ -14,12 +14,12 @@ const UPGRADE_NOTES: Record<string, string> = {
 export default async function AccountPage({
   searchParams,
 }: {
-  searchParams: Promise<{ upgrade?: string; cancelled?: string }>;
+  searchParams: Promise<{ upgrade?: string; cancelled?: string; email?: string }>;
 }) {
   const viewer = await requireViewer("/account");
   const m = viewer.member;
-  const { upgrade, cancelled } = await searchParams;
-  const note = upgrade ? UPGRADE_NOTES[upgrade] : cancelled ? "Your membership is cancelled. You keep access until the end of the period you paid for." : null;
+  const { upgrade, cancelled, email: emailNote } = await searchParams;
+  const note = emailNote === "changed" ? "Done. This is your login email from now on. Receipts and member emails go here too." : upgrade ? UPGRADE_NOTES[upgrade] : cancelled ? "Your membership is cancelled. You keep access until the end of the period you paid for." : null;
   const annual = offer.plans.find((p) => p.id === "annual")!;
   // Monthly members can move to annual; while the cart is open that means the founding price.
   const canUpgrade =
@@ -83,6 +83,11 @@ export default async function AccountPage({
           {m?.stripe_subscription_id && m.status != null && ["active", "trialing", "past_due"].includes(m.status) && (
             <Link href="/account/cancel" className="label px-4 py-4 text-sm text-chalk/72 hover:text-chalk">
               Cancel membership
+            </Link>
+          )}
+          {m && !viewer.isAdmin && (
+            <Link href="/account/email" className="label px-4 py-4 text-sm text-chalk/72 hover:text-chalk">
+              Change email
             </Link>
           )}
           <form action="/auth/signout" method="post">
