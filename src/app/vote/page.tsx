@@ -80,7 +80,7 @@ export default async function VotePage({ searchParams }: { searchParams: Promise
               >
                 {vote ? "Change my vote →" : "Cast my vote →"}
               </button>
-              <p className="text-sm text-chalk/55">
+              <p className="text-sm text-chalk/65">
                 Instagram handle works best. A profile link works too. Voting resets on the 1st of each month.
               </p>
             </form>
@@ -90,12 +90,12 @@ export default async function VotePage({ searchParams }: { searchParams: Promise
         {viewer.hasAccess && (
           <div id="more" className="mt-16 scroll-mt-24 border-t-2 border-oak pt-10">
             <h2 className="font-display text-4xl leading-none sm:text-5xl">What do you want more of?</h2>
-            <p className="mt-4 text-lg text-chalk/80">
+            <p className="mt-4 text-lg text-chalk/85">
               Tell me exactly what would help you most. A niche, a type of creator, a format, something that confused
               you, something missing. This goes straight to me and nobody else sees it.
             </p>
             <form action={sendRequest} className="mt-6 grid gap-5">
-              <label className="label text-xs text-chalk/60">
+              <label className="label text-xs text-chalk/72">
                 Your answer
                 <textarea
                   name="answer"
@@ -112,7 +112,7 @@ export default async function VotePage({ searchParams }: { searchParams: Promise
               >
                 Send it to Martin →
               </button>
-              <p className="text-sm text-chalk/55">
+              <p className="text-sm text-chalk/65">
                 Need help with your account or billing? Email {offer.supportEmail} instead.
               </p>
             </form>
