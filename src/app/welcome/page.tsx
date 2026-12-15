@@ -83,7 +83,7 @@ export default async function WelcomePage({ searchParams }: { searchParams: Sear
             {email_error && <p className="mt-2 text-sm text-birch">{EMAIL_ERRORS[email_error] ?? EMAIL_ERRORS.failed}</p>}
             <details className="mt-3" open={!!email_error}>
               <summary className="label cursor-pointer text-xs text-birch">Not the email you use? Change it</summary>
-              <p className="mt-3 text-sm text-chalk/70">
+              <p className="mt-3 text-sm text-chalk/80">
                 Apple Pay, Google Pay and Link sometimes fill in a different email (like your Apple ID). Pick the one you
                 want to log in with.
               </p>
@@ -138,7 +138,7 @@ export default async function WelcomePage({ searchParams }: { searchParams: Sear
             )}
           </div>
         )}
-        <p className="mt-6 text-chalk/75">
+        <p className="mt-6 text-chalk/85">
           <b className="text-birch">Joined annual?</b> Send me the Reel you want reviewed from{" "}
           <Link href="/reel-review" className="text-birch underline">
             Get your Reel reviewed

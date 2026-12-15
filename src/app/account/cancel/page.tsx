@@ -24,7 +24,7 @@ export default async function CancelPage() {
   return (
     <Shell viewer={viewer}>
       <div className="mx-auto max-w-xl pt-10">
-        <Link href="/account" className="label text-xs text-chalk/60 hover:text-chalk">← Account</Link>
+        <Link href="/account" className="label text-xs text-chalk/72 hover:text-chalk">← Account</Link>
         <div className="mt-6 border-2 border-birch p-6 sm:p-8">
           <p className="label text-sm text-birch">Before you go</p>
           <h1 className="font-display mt-3 text-5xl leading-none sm:text-6xl">
@@ -63,13 +63,13 @@ export default async function CancelPage() {
             )}
             <form action="/api/portal" method="post" className="text-center">
               <input type="hidden" name="flow" value="cancel" />
-              <button type="submit" className="label px-4 py-3 text-xs text-chalk/50 underline hover:text-chalk">
+              <button type="submit" className="label px-4 py-3 text-xs text-chalk/65 underline hover:text-chalk">
                 Cancel anyway
               </button>
             </form>
           </div>
         </div>
-        <p className="mt-6 text-sm text-chalk/50">{offer.guarantee}</p>
+        <p className="mt-6 text-sm text-chalk/65">{offer.guarantee}</p>
       </div>
     </Shell>
   );

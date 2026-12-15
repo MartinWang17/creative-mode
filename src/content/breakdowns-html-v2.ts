@@ -2,7 +2,7 @@
 // Styles: src/app/landing.css. Motion: src/components/LandingFx.tsx.
 export const breakdownsHtmlV2 = `<div class="wrap topbar">
   <a class="home" href="/"><span class="c">CREATIVE</span> <span class="m">MODE</span></a>
-  <a class="pricing label" href="#pricing" data-scroll>Pricing</a>
+  <span class="tb-right"><a class="pricing label" href="#pricing" data-scroll>Pricing</a><a class="login label" href="/login">Log in</a></span>
 </div>
 
 <section class="cbhero">

@@ -55,7 +55,7 @@ export default async function ConfirmUpgradePage({
           {renews && <Row label="Renews">{renews}, then once a year until you cancel</Row>}
         </dl>
 
-        <form action="/api/portal" method="post" className="mt-4 text-sm text-chalk/75">
+        <form action="/api/portal" method="post" className="mt-4 text-sm text-chalk/85">
           <input type="hidden" name="back" value="upgrade" />
           Want to use a different card?{" "}
           <button type="submit" className="underline decoration-birch underline-offset-4 hover:text-chalk">
@@ -64,7 +64,7 @@ export default async function ConfirmUpgradePage({
           .
         </form>
 
-        <p className="mt-6 text-chalk/75">
+        <p className="mt-6 text-chalk/85">
           Your monthly plan stops and your yearly plan starts today. You get the annual bonuses right away. {offer.guarantee}
         </p>
 
@@ -77,7 +77,7 @@ export default async function ConfirmUpgradePage({
           >
             Confirm and pay {money(preview.amountDue, preview.currency)}
           </button>
-          <Link href="/account" className="label px-4 py-4 text-sm text-chalk/70 hover:text-chalk">
+          <Link href="/account" className="label px-4 py-4 text-sm text-chalk/80 hover:text-chalk">
             Cancel
           </Link>
         </form>
@@ -89,7 +89,7 @@ export default async function ConfirmUpgradePage({
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-1 py-4 sm:flex-row sm:gap-8">
-      <dt className="label w-32 shrink-0 text-xs text-chalk/60">{label}</dt>
+      <dt className="label w-32 shrink-0 text-xs text-chalk/72">{label}</dt>
       <dd className="text-chalk/85">{children}</dd>
     </div>
   );

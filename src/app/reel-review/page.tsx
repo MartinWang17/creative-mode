@@ -27,7 +27,7 @@ export default async function ReelReviewPage({ searchParams }: { searchParams: P
       <div className="mx-auto max-w-2xl pt-10">
         <p className="label text-sm text-birch">Annual members</p>
         <h1 className="font-display mt-3 text-6xl leading-none sm:text-7xl">Get your Reel reviewed</h1>
-        <p className="mt-5 text-lg text-chalk/80">
+        <p className="mt-5 text-lg text-chalk/85">
           Send me one Reel and the one thing you want to know about it. I&apos;ll watch it and tell you what I&apos;d
           change, delivered before January 1, 2027.
         </p>
@@ -52,7 +52,7 @@ export default async function ReelReviewPage({ searchParams }: { searchParams: P
 
         {canSend && (
           <form action={submitReelReview} className="mt-8 grid gap-5">
-            <label className="label text-xs text-chalk/60">
+            <label className="label text-xs text-chalk/72">
               Link to your Reel
               <input
                 name="reel_url"
@@ -62,7 +62,7 @@ export default async function ReelReviewPage({ searchParams }: { searchParams: P
                 className="mt-2 block w-full border-2 border-oak bg-bedrock px-3 py-3 font-sans text-base normal-case tracking-normal text-chalk outline-none focus:border-birch"
               />
             </label>
-            <label className="label text-xs text-chalk/60">
+            <label className="label text-xs text-chalk/72">
               Your one question (optional)
               <input
                 name="question"
@@ -91,7 +91,7 @@ export default async function ReelReviewPage({ searchParams }: { searchParams: P
                   </a>
                   {r.question && <p className="mt-1 text-sm text-chalk/65">{r.question}</p>}
                 </div>
-                <span className={`label text-xs ${r.status === "done" ? "text-birch" : "text-chalk/60"}`}>
+                <span className={`label text-xs ${r.status === "done" ? "text-birch" : "text-chalk/72"}`}>
                   {r.status === "done" ? "Reviewed ✓" : "Waiting"}
                 </span>
               </li>

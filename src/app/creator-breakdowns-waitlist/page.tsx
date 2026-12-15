@@ -41,6 +41,9 @@ export default async function WaitlistPage({
         <Link className="home" href="/">
           <span className="c">CREATIVE</span> <span className="m">MODE</span>
         </Link>
+        <Link className="login label" href="/login">
+          Log in
+        </Link>
       </div>
       <section className="wl-hero">
         <div className="wrap">

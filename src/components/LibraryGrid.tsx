@@ -33,7 +33,7 @@ export default function LibraryGrid({
           <div className="mt-4 flex flex-wrap gap-2">
             {b.format && <span className="label bg-forest px-2 py-1 text-xs text-birch">{b.format}</span>}
             {b.difficulty && (
-              <span className="label border border-oak px-2 py-1 text-xs text-chalk/70">{b.difficulty}</span>
+              <span className="label border border-oak px-2 py-1 text-xs text-chalk/80">{b.difficulty}</span>
             )}
             {b.size && <span className="label border border-birch px-2 py-1 text-xs text-birch">{b.size}</span>}
           </div>
@@ -44,7 +44,7 @@ export default function LibraryGrid({
               {featured && <span className="mr-3 bg-birch px-2 py-1 text-bedrock">Newest</span>}
               {b.creator_handle ? `@${b.creator_handle}` : "Breakdown"}
             </p>
-            <p className="label text-xs text-chalk/50">{locked ? "Members" : b.is_free ? "Free" : ""}</p>
+            <p className="label text-xs text-chalk/65">{locked ? "Members" : b.is_free ? "Free" : ""}</p>
           </div>
         );
         if (featured) {
@@ -58,7 +58,7 @@ export default function LibraryGrid({
                   {tags}
                 </div>
                 <div>
-                  {b.summary && <p className="text-lg text-chalk/80">{b.summary}</p>}
+                  {b.summary && <p className="text-lg text-chalk/85">{b.summary}</p>}
                   <Link
                     href={href}
                     className="label mt-6 inline-block border-2 border-birch bg-birch px-6 py-3 text-sm text-bedrock hover:bg-chalk"
@@ -76,14 +76,14 @@ export default function LibraryGrid({
             <h2 className="font-display mt-3 text-4xl leading-none sm:text-5xl">{b.title}</h2>
             {b.growth && <p className="mt-3 text-base text-birch">{b.growth}</p>}
             {tags}
-            {b.summary && <p className="mt-3 text-chalk/75">{b.summary}</p>}
+            {b.summary && <p className="mt-3 text-chalk/85">{b.summary}</p>}
             <Link href={href} className="label mt-6 inline-block text-sm text-chalk underline-offset-4 hover:underline">
               {locked ? "Unlock →" : "Read →"}
             </Link>
           </li>
         );
       })}
-      {rows.length === 0 && <li className="text-chalk/60">{empty}</li>}
+      {rows.length === 0 && <li className="text-chalk/72">{empty}</li>}
     </ul>
   );
 }

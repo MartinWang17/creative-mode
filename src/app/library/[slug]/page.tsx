@@ -72,7 +72,7 @@ export default async function BreakdownPage({
         </Link>
       )}
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 pb-3">
-        <Link href="/library" className="label text-sm text-chalk/60 hover:text-chalk">
+        <Link href="/library" className="label text-sm text-chalk/72 hover:text-chalk">
           ← Library
         </Link>
         {b.creator_handle && (
@@ -144,7 +144,7 @@ function EndBlock() {
       >
         {cta.label} →
       </Link>}
-      {cta && doorsOpen(now) && <p className="mt-3 text-sm text-chalk/70">30-day I-Gotchu Guarantee. Don&rsquo;t like it? Full refund.</p>}
+      {cta && doorsOpen(now) && <p className="mt-3 text-sm text-chalk/80">30-day I-Gotchu Guarantee. Don&rsquo;t like it? Full refund.</p>}
     </section>
   );
 }

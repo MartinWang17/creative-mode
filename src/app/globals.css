@@ -42,7 +42,7 @@ body {
 .label {
   font-family: var(--font-pixel);
   text-transform: uppercase;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
 }
 
 /* Click feedback on every button and button-style link, site-wide.
