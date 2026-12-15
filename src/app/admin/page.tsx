@@ -14,6 +14,7 @@ import { RESOURCE_COLS, releaseLabel, type Resource } from "@/lib/resources";
 import { createAdminClient } from "@/lib/supabase/server";
 import { SIZES } from "@/lib/tags";
 import { offer } from "@/lib/offer";
+import { easternToIso, isLive, isScheduled } from "@/lib/schedule";
 import { getSettings, setSetting, videoEmbedUrl } from "@/lib/settings";
 import { deleteResource, toggleResource } from "./resources/actions";
 import { markReelReview } from "./reel-reviews/actions";
@@ -46,9 +47,9 @@ const FORMAT_SUGGESTIONS = [
 ];
 
 // Martin's page: upload a breakdown, publish or unpublish it, see member counts.
-export default async function AdminPage({ searchParams }: { searchParams: Promise<{ kit?: string; upload?: string; msg?: string; comp?: string; cmsg?: string; settings?: string }> }) {
+export default async function AdminPage({ searchParams }: { searchParams: Promise<{ kit?: string; upload?: string; msg?: string; comp?: string; cmsg?: string; settings?: string; schedule?: string }> }) {
   const viewer = await requireAdmin();
-  const { kit, upload: uploadStatus, msg, comp: compStatus, cmsg, settings: settingsStatus } = await searchParams;
+  const { kit, upload: uploadStatus, msg, comp: compStatus, cmsg, settings: settingsStatus, schedule: scheduleStatus } = await searchParams;
   const base = siteUrl(await headers());
   const { data: comps } = await createAdminClient()
     .from("members")
@@ -302,6 +303,21 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     revalidatePath("/library");
   }
 
+  // Schedule a breakdown: it is marked published with a go-live time in the future, and the library and the
+  // breakdown page only show it once that time has passed. No timer or cron involved.
+  async function schedule(formData: FormData) {
+    "use server";
+    await requireAdmin();
+    const slug = String(formData.get("slug"));
+    const iso = easternToIso(String(formData.get("when") ?? ""));
+    if (!slug || !iso) redirect("/admin?schedule=bad");
+    if (new Date(iso) <= new Date()) redirect("/admin?schedule=past");
+    await createAdminClient().from("breakdowns").update({ published: true, published_at: iso }).eq("slug", slug);
+    revalidatePath("/admin");
+    revalidatePath("/library");
+    redirect("/admin?schedule=ok");
+  }
+
   // One-off: push everyone on the waitlist table into Kit (tag launch-list + waitlist). Safe to repeat.
   async function sendWaitlistToKit() {
     "use server";
@@ -334,7 +350,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <Stat value={active ?? 0} label="active members" />
         <Stat value={total ?? 0} label="people who ever bought" />
-        <Stat value={(breakdowns ?? []).filter((b) => b.published).length} label="breakdowns live" />
+        <Stat value={(breakdowns ?? []).filter((b) => isLive(b)).length} label="breakdowns live" />
         <Stat value={kitActive ?? 0} label="active buyers in Kit (tag buyer-active: email these for member news)" />
         <Stat value={kitAnnual ?? 0} label="annual buyers (Kit tag buyer-annual)" />
         <Stat value={kitMonthly ?? 0} label="monthly buyers (Kit tag buyer-monthly)" />
@@ -443,7 +459,20 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         </form>
       </Section>
 
-      <Section title="Breakdowns" count={(breakdowns ?? []).length}>
+      <Section id="breakdowns" title="Breakdowns" count={(breakdowns ?? []).length} open={!!scheduleStatus}>
+        {scheduleStatus && (
+          <p className="mt-4 text-sm text-birch">
+            {scheduleStatus === "ok"
+              ? "Scheduled. It goes live by itself at that time, you don't need to be here."
+              : scheduleStatus === "past"
+                ? "That time has already passed. Pick a later time, or press Publish now."
+                : "Pick a date and time first."}
+          </p>
+        )}
+        <p className="mt-4 text-sm text-chalk/60">
+          To schedule: upload the breakdown as a draft, pick a date and time (Eastern), press Schedule. It appears in
+          the library at that moment. Publish now puts it up right away.
+        </p>
         <ul className="mt-4 divide-y-2 divide-oak border-y-2 border-oak">
           {((breakdowns ?? []) as Row[]).map((b) => (
             <li key={b.slug} className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
@@ -454,7 +483,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                 <p className="label mt-1 text-xs text-chalk/50">
                   /library/{b.slug}
                   {b.creator_handle ? ` · @${b.creator_handle}` : ""}
-                  {b.published ? " · live" : " · draft"}
+                  {isScheduled(b) ? " · scheduled" : b.published ? " · live" : " · draft"}
                   {b.is_free ? " · free" : ""}
                   {b.format ? ` · ${b.format}` : " · no format"}
                   {b.difficulty ? ` · ${b.difficulty}` : ""}
@@ -464,6 +493,30 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                   <p className="label mb-1 text-xs text-chalk/50">Creator gift link (free view, works even as a draft)</p>
                   <CopyField value={`${base}/library/${b.slug}?k=${shareKey(b.slug)}`} />
                 </div>
+                {isScheduled(b) && (
+                  <p className="mt-2 border-2 border-birch px-3 py-2 text-sm text-birch">
+                    Goes live by itself on {releaseLabel(b.published_at)} ET. Members can&apos;t see it until then.
+                  </p>
+                )}
+                {(!b.published || isScheduled(b)) && (
+                  <form action={schedule} className="mt-2 flex flex-wrap items-center gap-2">
+                    <input type="hidden" name="slug" value={b.slug} />
+                    <label className="label text-xs text-chalk/50" htmlFor={`when-${b.slug}`}>
+                      Go live at (Eastern time)
+                    </label>
+                    <input
+                      id={`when-${b.slug}`}
+                      type="datetime-local"
+                      name="when"
+                      required
+                      defaultValue={isScheduled(b) ? toLocalInput(b.published_at) : ""}
+                      className="border-2 border-oak bg-bedrock px-2 py-1 text-sm text-chalk outline-none focus:border-birch"
+                    />
+                    <button type="submit" className="label border-2 border-birch px-3 py-1 text-xs text-birch hover:bg-forest">
+                      {isScheduled(b) ? "Change time" : "Schedule"}
+                    </button>
+                  </form>
+                )}
                 <form action={setTags} className="mt-2 flex flex-wrap items-center gap-2">
                   <input type="hidden" name="slug" value={b.slug} />
                   <input
@@ -510,7 +563,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
               </div>
               <div className="flex gap-2">
                 <Toggle action={toggle} slug={b.slug} field="published" value={!b.published}>
-                  {b.published ? "Unpublish" : "Publish"}
+                  {isScheduled(b) ? "Cancel schedule" : b.published ? "Unpublish" : "Publish now"}
                 </Toggle>
                 <Toggle action={toggle} slug={b.slug} field="is_free" value={!b.is_free}>
                   {b.is_free ? "Make members-only" : "Make free"}

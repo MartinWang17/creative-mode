@@ -6,6 +6,7 @@ import { createAdminClient } from "@/lib/supabase/server";
 import { DIFFICULTIES, SIZES } from "@/lib/tags";
 import { foundingUpgrade, joinHref, offer } from "@/lib/offer";
 import LibraryGrid from "@/components/LibraryGrid";
+import { isLive } from "@/lib/schedule";
 import { addMyInstagram } from "@/app/instagram-actions";
 
 export const dynamic = "force-dynamic";
@@ -60,7 +61,8 @@ export default async function LibraryPage({
       rows = (data ?? []) as Row[];
     }
   }
-  rows = rows.filter((r) => !offer.retiredBreakdowns.includes(r.slug));
+  // Scheduled breakdowns stay hidden until their time.
+  rows = rows.filter((r) => !offer.retiredBreakdowns.includes(r.slug) && isLive({ published: true, published_at: r.published_at }));
   const formats = [...new Set(rows.map((r) => r.format).filter((f): f is string => !!f))].sort();
   const sizes = SIZES.filter((z) => rows.some((r) => r.size === z));
   const levels = DIFFICULTIES.filter((d) => rows.some((r) => r.difficulty === d));

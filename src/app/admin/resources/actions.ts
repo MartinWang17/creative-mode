@@ -1,5 +1,6 @@
 "use server";
 
+import { easternToIso } from "@/lib/schedule";
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/members";
 import { BUCKET } from "@/lib/resources";
@@ -38,8 +39,7 @@ export async function saveResource(input: ResourceInput) {
   const title = input.title.trim();
   if (!title) throw new Error("Title is required");
   const slug = slugify(input.slug?.trim() || title);
-  // Eastern time in late November is EST (UTC-5).
-  const available_at = input.available_at ? new Date(`${input.available_at}:00-05:00`).toISOString() : null;
+  const available_at = easternToIso(input.available_at);
   const row: Record<string, unknown> = {
     title,
     slug,

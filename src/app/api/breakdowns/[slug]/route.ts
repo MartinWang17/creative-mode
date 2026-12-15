@@ -4,6 +4,7 @@ import { getViewer } from "@/lib/members";
 import { createAdminClient } from "@/lib/supabase/server";
 import { validShareKey } from "@/lib/share";
 import { offer } from "@/lib/offer";
+import { isLive } from "@/lib/schedule";
 import { FRAME_SANDBOX, withFrameStore } from "@/lib/frame-store";
 
 // Serves a breakdown's HTML for the iframe on /library/[slug].
@@ -15,18 +16,19 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
 
   const { data: breakdown } = await createAdminClient()
     .from("breakdowns")
-    .select("html, title, published, is_free")
+    .select("html, title, published, is_free, published_at")
     .eq("slug", slug)
     .maybeSingle();
   if (!breakdown) return new NextResponse("Not found", { status: 404 });
 
   const viewer = await getViewer();
   const shared = validShareKey(slug, request.nextUrl.searchParams.get("k"));
+  const live = isLive(breakdown);
   const allowed =
     shared ||
-    viewer?.isAdmin || (breakdown.published && (breakdown.is_free || viewer?.hasAccess));
+    viewer?.isAdmin || (live && (breakdown.is_free || viewer?.hasAccess));
   if (!allowed) return new NextResponse("Members only", { status: 403 });
-  const publicCopy = breakdown.published && breakdown.is_free && !request.nextUrl.search;
+  const publicCopy = live && breakdown.is_free && !request.nextUrl.search;
 
   return new NextResponse(withFrameStore(withEndSignal(wrap(breakdown.html, breakdown.title))), {
     headers: {

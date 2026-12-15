@@ -9,6 +9,7 @@ import { getViewer } from "@/lib/members";
 import { createAdminClient } from "@/lib/supabase/server";
 import { cartClosed, doorsOpen, joinHref, offer } from "@/lib/offer";
 import { validShareKey } from "@/lib/share";
+import { isLive } from "@/lib/schedule";
 
 export const dynamic = "force-dynamic";
 
@@ -33,7 +34,7 @@ export default async function BreakdownPage({
   if (!hasSupabase()) notFound();
   const { data: b } = await createAdminClient()
     .from("breakdowns")
-    .select("slug, title, creator_handle, published, is_free")
+    .select("slug, title, creator_handle, published, is_free, published_at")
     .eq("slug", slug)
     .maybeSingle();
   if (!b) notFound();
@@ -43,7 +44,7 @@ export default async function BreakdownPage({
   const growth = (extra as { growth?: string | null } | null)?.growth ?? null;
 
   const viewer = await getViewer();
-  if (!shared && !b.published && !viewer?.isAdmin) notFound();
+  if (!shared && !isLive(b) && !viewer?.isAdmin) notFound();
   if (!shared && !b.is_free && !viewer?.isAdmin) {
     if (!viewer) redirect(`/login?next=${encodeURIComponent(`/library/${slug}`)}`);
     if (!viewer.hasAccess) redirect(joinHref());
