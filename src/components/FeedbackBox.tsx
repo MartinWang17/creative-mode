@@ -4,9 +4,9 @@ import { useState } from "react";
 import { RATINGS } from "@/lib/feedback";
 
 
-// Optional feedback under a free breakdown. Visitors only ever see their own input and a thank-you;
-// answers go to Supabase and show up in Admin only.
-export default function FeedbackBox({ slug }: { slug: string }) {
+// Optional feedback under every breakdown (members) and under free breakdowns (anyone). People only ever see
+// their own input and a thank-you; answers go to Supabase and show up in Admin only.
+export default function FeedbackBox({ slug, member = false }: { slug: string; member?: boolean }) {
   const [rating, setRating] = useState<string | null>(null);
   const [answer, setAnswer] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -37,7 +37,7 @@ export default function FeedbackBox({ slug }: { slug: string }) {
 
   return (
     <section className="mt-8 border-2 border-oak p-6 sm:p-8" aria-labelledby="fb-h">
-      <p className="label text-xs text-birch">Quick feedback · optional</p>
+      <p className="label text-xs text-birch">{member ? "Rate this breakdown · private, only I see it" : "Quick feedback · optional"}</p>
       <h2 id="fb-h" className="font-display mt-3 text-3xl leading-none sm:text-4xl">
         How useful was this?
       </h2>
@@ -61,7 +61,7 @@ export default function FeedbackBox({ slug }: { slug: string }) {
         ))}
       </div>
       <label className="label mt-6 block text-xs text-chalk/72" htmlFor="fb-answer">
-        What would make this better, or what should I break down next?
+        {member ? "What helped, what was confusing, what would make it better?" : "What would make this better, or what should I break down next?"}
       </label>
       <textarea
         id="fb-answer"
