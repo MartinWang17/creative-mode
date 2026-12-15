@@ -4,6 +4,7 @@ import Shell from "@/components/Shell";
 import { hasSupabase } from "@/lib/env";
 import { getViewer } from "@/lib/members";
 import { getSettings } from "@/lib/settings";
+import { inFirstHundred } from "@/lib/reel-reviews";
 import { canOpen, listResources, releaseLabel, signedUrl, type Resource } from "@/lib/resources";
 
 export const dynamic = "force-dynamic";
@@ -15,8 +16,14 @@ export default async function ResourcesPage() {
   const rows: Resource[] = hasSupabase() ? await listResources(viewer) : [];
   const covers = await Promise.all(rows.map((r) => signedUrl(r.cover_path, 60 * 60)));
   const now = new Date();
-  const reviews = hasSupabase() && viewer?.hasAccess && (await getSettings()).reelReviewBonus;
   const annual = viewer?.isAdmin || viewer?.member?.plan === "annual";
+  // Only the first 100 annual members are offered the Reel review. Everyone else sees nothing about it.
+  const reviews =
+    hasSupabase() &&
+    !!viewer?.hasAccess &&
+    annual &&
+    (await getSettings()).reelReviewBonus &&
+    (viewer.isAdmin || (await inFirstHundred(viewer.email)));
 
   return (
     <Shell viewer={viewer}>
@@ -41,14 +48,14 @@ export default async function ResourcesPage() {
 
       {reviews && (
         <Link
-          href={annual ? "/reel-review" : "/account"}
+          href="/reel-review"
           className="mt-10 flex flex-wrap items-center justify-between gap-4 border-2 border-birch bg-forest p-6 hover:bg-forest/80"
         >
           <span>
-            <span className="label block text-xs text-birch">Annual members</span>
+            <span className="label block text-xs text-birch">First 100 annual members</span>
             <span className="font-display mt-2 block text-3xl leading-none">Get your Reel reviewed by Martin</span>
           </span>
-          <span className="label text-sm text-chalk">{annual ? "Send your Reel →" : "Upgrade to annual →"}</span>
+          <span className="label text-sm text-chalk">Send your Reel →</span>
         </Link>
       )}
 

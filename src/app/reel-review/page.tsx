@@ -1,8 +1,7 @@
-import Link from "next/link";
+import { redirect } from "next/navigation";
 import Shell from "@/components/Shell";
 import { requireViewer } from "@/lib/members";
-import { joinHref } from "@/lib/offer";
-import { myReviews } from "@/lib/reel-reviews";
+import { inFirstHundred, myReviews } from "@/lib/reel-reviews";
 import { submitReelReview } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -14,18 +13,21 @@ const NOTES: Record<string, string> = {
   error: "Something went wrong. Try again in a minute, or email me your Reel link.",
 };
 
-// Annual members send one Reel for Martin to review. Monthly members see how to get it.
+// The first 100 annual members send one Reel for Martin to review. Nobody else is offered it.
 export default async function ReelReviewPage({ searchParams }: { searchParams: Promise<{ note?: string }> }) {
   const viewer = await requireViewer("/reel-review");
   const { note } = await searchParams;
   const annual = viewer.isAdmin || (viewer.hasAccess && viewer.member?.plan === "annual");
+  const eligible = viewer.isAdmin || (annual && (await inFirstHundred(viewer.email)));
   const { rows } = annual ? await myReviews(viewer.email) : { rows: [] };
-  const canSend = annual && (rows.length === 0 || viewer.isAdmin);
+  // Not one of the first 100 and nothing sent before: there is nothing here for them.
+  if (!eligible && rows.length === 0) redirect("/resources");
+  const canSend = eligible && (rows.length === 0 || viewer.isAdmin);
 
   return (
     <Shell viewer={viewer}>
       <div className="mx-auto max-w-2xl pt-10">
-        <p className="label text-sm text-birch">Annual members</p>
+        <p className="label text-sm text-birch">First 100 annual members</p>
         <h1 className="font-display mt-3 text-6xl leading-none sm:text-7xl">Get your Reel reviewed</h1>
         <p className="mt-5 text-lg text-chalk/85">
           Send me one Reel and the one thing you want to know about it. I&apos;ll watch it and tell you what I&apos;d
@@ -36,18 +38,6 @@ export default async function ReelReviewPage({ searchParams }: { searchParams: P
           <p className={`mt-6 border-2 px-4 py-3 ${note === "sent" ? "border-birch text-birch" : "border-oak text-chalk/85"}`}>
             {NOTES[note]}
           </p>
-        )}
-
-        {!annual && (
-          <div className="mt-8 border-2 border-birch bg-forest p-6">
-            <p className="text-chalk/90">Reel reviews come with the annual plan.</p>
-            <Link
-              href={viewer.hasAccess ? "/account" : joinHref()}
-              className="label mt-5 inline-block rounded-full border-2 border-birch bg-birch px-6 py-4 text-sm text-bedrock hover:bg-chalk"
-            >
-              {viewer.hasAccess ? "Upgrade to annual →" : "Join →"}
-            </Link>
-          </div>
         )}
 
         {canSend && (
