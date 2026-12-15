@@ -26,6 +26,19 @@ type Row = {
 };
 
 // Every published breakdown. Free ones open for anyone; the rest need a membership.
+// A pasted link shows as a short name ("joincreativemode.com/vote", "youtube.com link"), not the whole address.
+function linkLabel(url: string) {
+  try {
+    const u = new URL(url.replace(/[.,!?)]+$/, ""));
+    const host = u.hostname.replace(/^www\./, "");
+    const path = u.pathname.replace(/\/$/, "");
+    const short = host + path;
+    return short.length <= 30 ? short : `${host} link`;
+  } catch {
+    return "link";
+  }
+}
+
 export default async function LibraryPage({
   searchParams,
 }: {
@@ -119,30 +132,26 @@ export default async function LibraryPage({
         <p className="label text-sm text-birch">Library</p>
         <h1 className="font-display mt-3 text-6xl sm:text-7xl">Creator breakdowns</h1>
         {whatsNew.text && (
-          <div className="mt-6 max-w-2xl border-2 border-birch bg-forest px-5 py-4">
-            <p className="label text-xs text-birch">
+          <div className="mt-6 max-w-xl border-l-4 border-birch pl-4">
+            <p className="label text-[11px] text-birch">
               What&apos;s new
               {whatsNew.date &&
                 ` · ${new Date(whatsNew.date).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" })}`}
             </p>
-            <p className="mt-2 whitespace-pre-wrap break-words text-chalk/90">
+            <p className="mt-2 whitespace-pre-wrap text-chalk/90">
               {whatsNew.text.split(/(https?:\/\/[^\s]+)/g).map((part, i) =>
                 /^https?:\/\//.test(part) ? (
-                  <a key={i} href={part} className="text-birch underline">
-                    {part}
+                  <a key={i} href={part} className="whitespace-nowrap text-birch underline underline-offset-4">
+                    {linkLabel(part)}
                   </a>
                 ) : (
                   part
                 ),
               )}
             </p>
-            <p className="mt-3 text-sm text-chalk/70">
-              Want something specific?{" "}
-              <Link href="/vote#more" className="text-birch underline">
-                Tell me what you want more of
-              </Link>
-              .
-            </p>
+            <Link href="/vote#more" className="mt-2 inline-block text-sm text-chalk/65 underline underline-offset-4 hover:text-chalk">
+              Tell me what you want more of
+            </Link>
           </div>
         )}
         {ig === "saved" && (

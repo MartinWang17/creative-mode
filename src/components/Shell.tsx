@@ -29,7 +29,7 @@ export default function Shell({
           </Link>
           {viewer?.hasAccess && (
             <Link href="/vote" className="hover:text-chalk">
-              Vote
+              Vote + feedback
             </Link>
           )}
           {pending ? null : viewer ? (
