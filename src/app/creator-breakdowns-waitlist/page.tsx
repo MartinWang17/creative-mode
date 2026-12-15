@@ -151,7 +151,7 @@ export default async function WaitlistPage({
           {joined ? null : note ? (
             <p className="wl-note">{note}</p>
           ) : closed ? (
-            <p className="wl-note muted">One email when doors reopen. No spam, unsubscribe anytime.</p>
+            <p className="wl-note muted">I&apos;ll email you the moment doors reopen. Unsubscribe anytime.</p>
           ) : (
             <p className="wl-note muted">
               Waitlist gets in at 8:30am ET, 30 minutes before everyone else.
