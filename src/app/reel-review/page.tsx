@@ -63,13 +63,15 @@ export default async function ReelReviewPage({ searchParams }: { searchParams: P
               />
             </label>
             <label className="label text-xs text-chalk/72">
-              Your one question (optional)
-              <input
+              Your question and any context (optional)
+              <textarea
                 name="question"
-                maxLength={280}
-                placeholder="Why did this one stall at 2K views?"
+                rows={6}
+                maxLength={2000}
+                placeholder="Why did this one stall at 2K views? Add anything that helps me give better feedback: your niche, what you were going for, what you already tried."
                 className="mt-2 block w-full border-2 border-oak bg-bedrock px-3 py-3 font-sans text-base normal-case tracking-normal text-chalk outline-none focus:border-birch"
               />
+              <span className="mt-1 block font-sans text-sm normal-case tracking-normal text-chalk/55">Up to 2,000 characters.</span>
             </label>
             <button
               type="submit"
@@ -89,7 +91,7 @@ export default async function ReelReviewPage({ searchParams }: { searchParams: P
                   <a href={r.reel_url} target="_blank" rel="noreferrer" className="break-all text-chalk underline-offset-4 hover:underline">
                     {r.reel_url}
                   </a>
-                  {r.question && <p className="mt-1 text-sm text-chalk/65">{r.question}</p>}
+                  {r.question && <p className="mt-1 whitespace-pre-wrap text-sm text-chalk/65">{r.question}</p>}
                 </div>
                 <span className={`label text-xs ${r.status === "done" ? "text-birch" : "text-chalk/72"}`}>
                   {r.status === "done" ? "Reviewed ✓" : "Waiting"}

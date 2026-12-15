@@ -15,7 +15,7 @@ export async function submitReelReview(formData: FormData) {
 
   const url = cleanReelUrl(String(formData.get("reel_url") ?? ""));
   if (!url) redirect("/reel-review?note=link");
-  const question = String(formData.get("question") ?? "").trim().slice(0, 280) || null;
+  const question = String(formData.get("question") ?? "").trim().slice(0, 2000) || null;
 
   const { rows, missing } = await myReviews(viewer.email);
   if (missing) redirect("/reel-review?note=error");
