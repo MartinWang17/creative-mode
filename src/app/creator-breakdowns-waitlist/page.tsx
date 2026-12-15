@@ -6,15 +6,19 @@ import TypeHero from "@/components/TypeHero";
 import InlineSurvey from "@/components/InlineSurvey";
 import { cartClosed, doorsOpen, offer } from "@/lib/offer";
 
-// Pre-launch page: the home button points here until the cart opens. Martin's copy, a countdown
-// to the doors opening, and an email box so nobody has to remember to come back.
+// The home button points here whenever doors are closed.
+// Before a launch: Martin's copy, a countdown to the doors opening, and an email box.
+// Between launches (after doors close): a short "doors are closed" version with the same email box and no
+// price or countdown, so the only thing to do is join the waitlist.
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Creator Breakdowns waitlist | Creative Mode",
   description:
-    "The exact strategy Martin Wang used to grow 302K followers in 30 days. Doors open Dec 8.",
+    "Creator Breakdowns by Martin Wang. Doors are closed. Join the waitlist to hear first when they reopen.",
 };
+
+const CLOSED_JOINED = "You're on the list. You'll hear first when doors open again.";
 
 const NOTES: Record<string, string> = {
   joined:
@@ -28,13 +32,11 @@ export default async function WaitlistPage({
 }: {
   searchParams: Promise<{ waitlist?: string; survey?: string }>;
 }) {
-  // After doors close this page would still say "doors open Tue Dec 8" with a countdown at zero, so it hands over
-  // to the sales page, which has its own closed-doors version with the waitlist form.
   if (doorsOpen()) redirect("/creator-breakdown");
   const { waitlist, survey } = await searchParams;
-  if (cartClosed() && !waitlist && !survey) redirect("/creator-breakdown");
+  const closed = cartClosed();
   const joined = waitlist === "joined" || Boolean(survey);
-  const note = waitlist && NOTES[waitlist] ? NOTES[waitlist] : null;
+  const note = waitlist && NOTES[waitlist] ? (closed && waitlist === "joined" ? CLOSED_JOINED : NOTES[waitlist]) : null;
   return (
     <div className="cm">
       <div className="wrap topbar">
@@ -47,7 +49,27 @@ export default async function WaitlistPage({
       </div>
       <section className="wl-hero">
         <div className="wrap">
-          {!joined && (
+          {!joined && closed && (
+            <>
+              <p className="label eyebrow">Creator Breakdowns · doors are closed</p>
+              <TypeHero
+                segments={[
+                  { text: "Every week, a breakdown that tells you " },
+                  { text: "EXACTLY what to post", em: true },
+                  { text: "." },
+                ]}
+              />
+              <p className="lead">
+                Why it&apos;s working right now, and how to make it work in your niche. From the creator who grew
+                302K followers in 30 days.
+              </p>
+              <p className="when" style={{ marginTop: 36 }}>
+                <strong>Doors are closed until the next launch.</strong>
+              </p>
+              <p className="when">Join the waitlist and you&apos;ll be the first to know when they reopen.</p>
+            </>
+          )}
+          {!joined && !closed && (
             <>
               <p className="label eyebrow">
                 Creator Breakdowns · doors open Tue Dec 8
@@ -128,6 +150,8 @@ export default async function WaitlistPage({
           )}
           {joined ? null : note ? (
             <p className="wl-note">{note}</p>
+          ) : closed ? (
+            <p className="wl-note muted">One email when doors reopen. No spam, unsubscribe anytime.</p>
           ) : (
             <p className="wl-note muted">
               Waitlist gets in at 8:30am ET, 30 minutes before everyone else.
@@ -138,6 +162,7 @@ export default async function WaitlistPage({
             <InlineSurvey
               back="/creator-breakdowns-waitlist"
               done={survey === "done"}
+              closed={closed}
             />
           )}
           {survey === "error" && (
@@ -161,7 +186,7 @@ export default async function WaitlistPage({
           </span>
         </div>
       </footer>
-      <LandingFx deadline={offer.cartOpens} />
+      <LandingFx deadline={closed ? undefined : offer.cartOpens} />
     </div>
   );
 }

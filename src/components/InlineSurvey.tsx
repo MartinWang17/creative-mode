@@ -5,7 +5,7 @@ import { cookies } from "next/headers";
 // short-lived httpOnly cookie set at sign-up (never put in the URL).
 export const SIGNUP_EMAIL_COOKIE = "cm_email";
 
-export default async function InlineSurvey({ back, done }: { back: string; done: boolean }) {
+export default async function InlineSurvey({ back, done, closed = false }: { back: string; done: boolean; closed?: boolean }) {
   if (done) {
     return (
       <div className="inline-survey" id="survey">
@@ -17,7 +17,7 @@ export default async function InlineSurvey({ back, done }: { back: string; done:
   const email = (await cookies()).get(SIGNUP_EMAIL_COOKIE)?.value ?? "";
   return (
     <div className="inline-survey" id="survey">
-      <p className="label eyebrow">Creator Breakdowns · doors open Tue Dec 8</p>
+      <p className="label eyebrow">{closed ? "Creator Breakdowns · you'll hear first when doors reopen" : "Creator Breakdowns · doors open Tue Dec 8"}</p>
       <h1>ONE LAST THING</h1>
       <p className="when">You&apos;re on the list! But...</p>
       <p className="iq">
