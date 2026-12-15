@@ -825,13 +825,26 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
 
       <Section title="Breakdown feedback (private)" count={(feedback ?? []).length}>
         <p className="mt-2 text-sm text-chalk/60">
-          From the box under free breakdowns. Only you see this.{" "}
+          From the box under every breakdown (members) and under free breakdowns. Only you see this.{" "}
           {(["love", "good", "meh"] as const).map((k) => `${ratingEmoji[k]} ${(feedback ?? []).filter((f) => f.rating === k).length}`).join("  ·  ")}{" "}
           ·{" "}
           <a href="/admin/feedback" className="text-birch underline">
             Download CSV
           </a>
         </p>
+        {(feedback ?? []).length > 0 && (
+          <div className="mt-4 flex flex-wrap gap-2">
+            {[...new Set((feedback ?? []).map((f) => f.slug))].map((sl) => {
+              const rows = (feedback ?? []).filter((f) => f.slug === sl);
+              return (
+                <span key={sl} className="border-2 border-oak px-3 py-1.5 text-sm text-chalk/85">
+                  <b className="text-chalk">{sl}</b>{" "}
+                  {(["love", "good", "meh"] as const).map((k) => `${ratingEmoji[k]} ${rows.filter((f) => f.rating === k).length}`).join(" ")}
+                </span>
+              );
+            })}
+          </div>
+        )}
         <ul className="mt-4 divide-y-2 divide-oak border-y-2 border-oak">
           {(feedback ?? []).map((f) => (
             <li key={f.id} className="py-4">

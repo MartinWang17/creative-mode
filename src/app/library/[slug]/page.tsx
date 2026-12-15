@@ -100,9 +100,9 @@ export default async function BreakdownPage({
           <EndBlock />
         </div>
       )}
-      {b.is_free && !shared && (
+      {((b.is_free && !shared) || viewer?.hasAccess) && (
         <div id="after-breakdown" className="mx-auto max-w-6xl scroll-mt-24 px-6">
-          <FeedbackBox slug={slug} />
+          <FeedbackBox slug={slug} member={!!viewer?.hasAccess} />
         </div>
       )}
     </Shell>
