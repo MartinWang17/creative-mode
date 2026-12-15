@@ -1,3 +1,4 @@
+import { DIFFICULTIES } from "@/lib/tags";
 import { revalidatePath } from "next/cache";
 import Link from "next/link";
 import { headers } from "next/headers";
@@ -7,14 +8,18 @@ import ResourceForm from "@/components/ResourceForm";
 import CopyField from "@/components/CopyField";
 import { siteUrl } from "@/lib/env";
 import { shareKey } from "@/lib/share";
-import { hasKit, subscribeToKit, tagCount } from "@/lib/kit";
+import { hasKit, subscribeToKit, tagCounts } from "@/lib/kit";
 import { requireAdmin } from "@/lib/members";
 import { RESOURCE_COLS, releaseLabel, type Resource } from "@/lib/resources";
 import { createAdminClient } from "@/lib/supabase/server";
 import { SIZES } from "@/lib/tags";
 import { offer } from "@/lib/offer";
+import { easternToIso, isLive, isScheduled } from "@/lib/schedule";
 import { getSettings, setSetting, videoEmbedUrl } from "@/lib/settings";
+import { REQUESTS_SLUG } from "@/lib/feedback";
 import { deleteResource, toggleResource } from "./resources/actions";
+import { markReelReview } from "./reel-reviews/actions";
+import { allReviews, firstHundredEmails } from "@/lib/reel-reviews";
 
 export const dynamic = "force-dynamic";
 
@@ -41,12 +46,11 @@ const FORMAT_SUGGESTIONS = [
   "Voiceover",
   "Screen tutorial",
 ];
-const DIFFICULTIES = ["Beginner", "Intermediate", "Advanced"];
 
 // Martin's page: upload a breakdown, publish or unpublish it, see member counts.
-export default async function AdminPage({ searchParams }: { searchParams: Promise<{ kit?: string; upload?: string; msg?: string; comp?: string; cmsg?: string; settings?: string }> }) {
+export default async function AdminPage({ searchParams }: { searchParams: Promise<{ kit?: string; upload?: string; msg?: string; comp?: string; cmsg?: string; settings?: string; schedule?: string; news?: string }> }) {
   const viewer = await requireAdmin();
-  const { kit, upload: uploadStatus, msg, comp: compStatus, cmsg, settings: settingsStatus } = await searchParams;
+  const { kit, upload: uploadStatus, msg, comp: compStatus, cmsg, settings: settingsStatus, schedule: scheduleStatus, news: newsStatus } = await searchParams;
   const base = siteUrl(await headers());
   const { data: comps } = await createAdminClient()
     .from("members")
@@ -68,7 +72,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     .eq("plan", "annual")
     .gte("created_at", new Date(offer.checkoutOpens).toISOString());
   const db = createAdminClient();
-  const [{ data: taggedBreakdowns }, { data: sizeRows }, { count: active }, { count: total }, { count: waitlist }, { data: resources }, { data: survey }, { data: feedback }] = await Promise.all([
+  const [{ data: taggedBreakdowns }, { data: sizeRows }, { count: active }, { count: total }, { count: waitlist }, { data: resources }, { data: survey }, { data: feedbackAll }] = await Promise.all([
     db
       .from("breakdowns")
       .select("slug, title, creator_handle, published, is_free, published_at, format, difficulty")
@@ -78,17 +82,29 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     db.from("members").select("*", { count: "exact", head: true }),
     db.from("waitlist").select("*", { count: "exact", head: true }),
     db.from("resources").select(RESOURCE_COLS).order("sort", { ascending: true }).order("created_at", { ascending: true }),
-    db.from("survey_responses").select("id, email, followers, answer, created_at").order("created_at", { ascending: false }).limit(200),
+    db.from("survey_responses").select("id, email, followers, answer, created_at").order("created_at", { ascending: false }).limit(400),
     db.from("breakdown_feedback").select("id, slug, rating, answer, email, created_at").order("created_at", { ascending: false }).limit(200),
   ]);
-  const feedbackMissing = !feedback;
+  const [{ rows: reviews, missing: reviewsMissing }, firstHundred] = await Promise.all([allReviews(), firstHundredEmails()]);
+  const reviewsWaiting = reviews.filter((r) => r.status !== "done");
+  const reviewsDone = reviews.filter((r) => r.status === "done");
+  const feedbackMissing = !feedbackAll;
+  // Member requests from the Vote page share the feedback table under their own slug.
+  const requests = (feedbackAll ?? []).filter((f) => f.slug === REQUESTS_SLUG);
+  const feedback = feedbackAll ? feedbackAll.filter((f) => f.slug !== REQUESTS_SLUG) : null;
   const ratingEmoji: Record<string, string> = { meh: "😕", good: "🙂", love: "🤩" };
-  const [kitLaunch, kitFree, kitFormats, kitSeries] = await Promise.all([
-    tagCount(process.env.KIT_TAG || "launch-list"),
-    tagCount("free-resource"),
-    tagCount("formats"),
-    tagCount("series"),
-  ]);
+  const [kitLaunch, kitFree, kitFormats, kitSeries, kitActive, kitAnnual, kitMonthly, kitCancelling, kitCancelled] =
+    await tagCounts([
+      process.env.KIT_TAG || "launch-list",
+      "free-resource",
+      "formats",
+      "series",
+      "buyer-active",
+      "buyer-annual",
+      "buyer-monthly",
+      "buyer-cancelling",
+      "buyer-cancelled",
+    ]);
   const surveyMissing = !survey;
   // If the format/difficulty columns aren't added yet, still list breakdowns (without tags).
   const tagsMissing = !taggedBreakdowns;
@@ -254,6 +270,15 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     redirect("/admin?" + (error ? "settings=missing" : "settings=ok") + "#launch");
   }
 
+  // The "What's new" note members see at the top of the Library. Saving an empty box hides it.
+  async function saveWhatsNew(formData: FormData) {
+    "use server";
+    await requireAdmin();
+    const text = String(formData.get("text") ?? "").trim().slice(0, 1200);
+    const error = await setSetting("whats_new", { text, date: text ? new Date().toISOString() : "" });
+    redirect("/admin?" + (error ? "news=missing" : "news=ok") + "#whats-new");
+  }
+
   async function sandboxToFree(formData: FormData) {
     "use server";
     await requireAdmin();
@@ -291,6 +316,21 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     revalidatePath("/library");
   }
 
+  // Schedule a breakdown: it is marked published with a go-live time in the future, and the library and the
+  // breakdown page only show it once that time has passed. No timer or cron involved.
+  async function schedule(formData: FormData) {
+    "use server";
+    await requireAdmin();
+    const slug = String(formData.get("slug"));
+    const iso = easternToIso(String(formData.get("when") ?? ""));
+    if (!slug || !iso) redirect("/admin?schedule=bad");
+    if (new Date(iso) <= new Date()) redirect("/admin?schedule=past");
+    await createAdminClient().from("breakdowns").update({ published: true, published_at: iso }).eq("slug", slug);
+    revalidatePath("/admin");
+    revalidatePath("/library");
+    redirect("/admin?schedule=ok");
+  }
+
   // One-off: push everyone on the waitlist table into Kit (tag launch-list + waitlist). Safe to repeat.
   async function sendWaitlistToKit() {
     "use server";
@@ -315,12 +355,20 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <div className="pt-10">
         <p className="label text-sm text-birch">Admin</p>
         <h1 className="font-display mt-3 text-6xl sm:text-7xl">Dashboard</h1>
+        <a href="/admin/instagram" className="label mt-4 inline-block rounded-full border-2 border-birch px-4 py-2 text-xs text-birch hover:bg-forest">
+          🔥 Buyer tracker: who&apos;s popping off →
+        </a>
       </div>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <Stat value={active ?? 0} label="active members" />
         <Stat value={total ?? 0} label="people who ever bought" />
-        <Stat value={(breakdowns ?? []).filter((b) => b.published).length} label="breakdowns live" />
+        <Stat value={(breakdowns ?? []).filter((b) => isLive(b)).length} label="breakdowns live" />
+        <Stat value={kitActive ?? 0} label="active buyers in Kit (tag buyer-active: email these for member news)" />
+        <Stat value={kitAnnual ?? 0} label="annual buyers (Kit tag buyer-annual)" />
+        <Stat value={kitMonthly ?? 0} label="monthly buyers (Kit tag buyer-monthly)" />
+        <Stat value={kitCancelling ?? 0} label="turned off renewal, still have access (Kit tag buyer-cancelling)" />
+        <Stat value={kitCancelled ?? 0} label="membership ended (Kit tag buyer-cancelled)" />
         <Stat value={kitLaunch ?? "?"} label="on the launch list in Kit (every free sign-up)" />
         <Stat value={kitFree ?? "?"} label="free breakdown sign-ups (Kit tag free-resource)" />
         <Stat value={kitFormats ?? "?"} label="formats sign-ups (Kit tag formats)" />
@@ -366,9 +414,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           <option key={f} value={f} />
         ))}
       </datalist>
+      <p className="label mt-12 text-xs text-chalk/50">Click a section to open it</p>
 
-      <section className="mt-14">
-        <h2 className="label text-sm">Upload a breakdown</h2>
+      <Section title="Upload a breakdown" open={!!uploadStatus}>
         {uploadStatus && (
           <p
             className={`mt-4 max-w-2xl border-2 p-4 text-sm ${uploadStatus === "ok" ? "border-birch text-birch" : "border-oak text-chalk"}`}
@@ -422,10 +470,22 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             Upload as draft
           </button>
         </form>
-      </section>
+      </Section>
 
-      <section className="mt-14">
-        <h2 className="label text-sm">Breakdowns</h2>
+      <Section id="breakdowns" title="Breakdowns" count={(breakdowns ?? []).length} open={!!scheduleStatus}>
+        {scheduleStatus && (
+          <p className="mt-4 text-sm text-birch">
+            {scheduleStatus === "ok"
+              ? "Scheduled. It goes live by itself at that time, you don't need to be here."
+              : scheduleStatus === "past"
+                ? "That time has already passed. Pick a later time, or press Publish now."
+                : "Pick a date and time first."}
+          </p>
+        )}
+        <p className="mt-4 text-sm text-chalk/60">
+          To schedule: upload the breakdown as a draft, pick a date and time (Eastern), press Schedule. It appears in
+          the library at that moment. Publish now puts it up right away.
+        </p>
         <ul className="mt-4 divide-y-2 divide-oak border-y-2 border-oak">
           {((breakdowns ?? []) as Row[]).map((b) => (
             <li key={b.slug} className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
@@ -436,7 +496,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                 <p className="label mt-1 text-xs text-chalk/50">
                   /library/{b.slug}
                   {b.creator_handle ? ` · @${b.creator_handle}` : ""}
-                  {b.published ? " · live" : " · draft"}
+                  {isScheduled(b) ? " · scheduled" : b.published ? " · live" : " · draft"}
                   {b.is_free ? " · free" : ""}
                   {b.format ? ` · ${b.format}` : " · no format"}
                   {b.difficulty ? ` · ${b.difficulty}` : ""}
@@ -446,6 +506,30 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                   <p className="label mb-1 text-xs text-chalk/50">Creator gift link (free view, works even as a draft)</p>
                   <CopyField value={`${base}/library/${b.slug}?k=${shareKey(b.slug)}`} />
                 </div>
+                {isScheduled(b) && (
+                  <p className="mt-2 border-2 border-birch px-3 py-2 text-sm text-birch">
+                    Goes live by itself on {releaseLabel(b.published_at)} ET. Members can&apos;t see it until then.
+                  </p>
+                )}
+                {(!b.published || isScheduled(b)) && (
+                  <form action={schedule} className="mt-2 flex flex-wrap items-center gap-2">
+                    <input type="hidden" name="slug" value={b.slug} />
+                    <label className="label text-xs text-chalk/50" htmlFor={`when-${b.slug}`}>
+                      Go live at (Eastern time)
+                    </label>
+                    <input
+                      id={`when-${b.slug}`}
+                      type="datetime-local"
+                      name="when"
+                      required
+                      defaultValue={isScheduled(b) ? toLocalInput(b.published_at) : ""}
+                      className="border-2 border-oak bg-bedrock px-2 py-1 text-sm text-chalk outline-none focus:border-birch"
+                    />
+                    <button type="submit" className="label border-2 border-birch px-3 py-1 text-xs text-birch hover:bg-forest">
+                      {isScheduled(b) ? "Change time" : "Schedule"}
+                    </button>
+                  </form>
+                )}
                 <form action={setTags} className="mt-2 flex flex-wrap items-center gap-2">
                   <input type="hidden" name="slug" value={b.slug} />
                   <input
@@ -492,7 +576,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
               </div>
               <div className="flex gap-2">
                 <Toggle action={toggle} slug={b.slug} field="published" value={!b.published}>
-                  {b.published ? "Unpublish" : "Publish"}
+                  {isScheduled(b) ? "Cancel schedule" : b.published ? "Unpublish" : "Publish now"}
                 </Toggle>
                 <Toggle action={toggle} slug={b.slug} field="is_free" value={!b.is_free}>
                   {b.is_free ? "Make members-only" : "Make free"}
@@ -514,10 +598,31 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           ))}
           {(breakdowns ?? []).length === 0 && <li className="py-4 text-chalk/60">Nothing uploaded yet.</li>}
         </ul>
-      </section>
+      </Section>
 
-      <section id="launch" className="mt-14 scroll-mt-24">
-        <h2 className="label text-sm">Launch switches (sales page)</h2>
+      <Section id="whats-new" title="What's new (note to members)" open={!!newsStatus}>
+        <p className="mt-2 text-sm text-chalk/70">
+          Shows in a box at the top of the Library for members, with today&apos;s date. Use it for things like &quot;New
+          breakdown is up&quot; or &quot;Next one drops Sunday&quot;. Links you paste become clickable. Save it empty to hide the box.
+        </p>
+        {newsStatus === "ok" && <p className="mt-3 text-birch">Saved.</p>}
+        {newsStatus === "missing" && (
+          <p className="mt-3 text-red-300">Couldn&apos;t save. The site_settings table is missing in Supabase.</p>
+        )}
+        <form action={saveWhatsNew} className="mt-3">
+          <textarea
+            name="text"
+            rows={4}
+            maxLength={1200}
+            defaultValue={settings.whatsNew.text}
+            placeholder="New breakdown is up: ..."
+            className="w-full border-2 border-oak bg-bedrock p-3 text-sm text-chalk"
+          />
+          <button className="label mt-2 border-2 border-birch px-4 py-2 text-sm text-birch hover:bg-forest">Save note</button>
+        </form>
+      </Section>
+
+      <Section id="launch" title="Launch switches (sales page)" open={!!settingsStatus}>
         {settingsStatus === "missing" && (
           <p className="mt-3 border-2 border-oak p-3 text-sm text-chalk/80">
             Couldn&apos;t save: the site_settings table isn&apos;t in Supabase yet. Run the site_settings part of
@@ -602,16 +707,29 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             <button className="label mt-2 border-2 border-birch px-4 py-2 text-sm text-birch hover:bg-forest">Save quotes</button>
           </form>
         </div>
-      </section>
+      </Section>
 
-      <section className="mt-14">
-        <h2 className="label text-sm">Paid members (from Stripe)</h2>
+      <Section title="Paid members (from Stripe)" count={(paid ?? []).length}>
         <p className="mt-2 max-w-2xl text-sm text-chalk/60">
-          Everyone who has gone through checkout. Status comes from Stripe.
+          Everyone who has gone through checkout. Status comes from Stripe. Kit buyer tags update on their own
+          with every purchase, upgrade and cancel. If Kit was ever down, this re-checks everyone and fixes only
+          what&apos;s off (safe to press any time; Kit counts above refresh within a minute).
           {testMode
             ? " The site is on Stripe test keys, so these are sandbox purchases: no real money moved. \"Free until doors close\" turns one into a free membership that ends Dec 13 at 11:59pm ET; buying for real replaces it."
             : ""}
         </p>
+        {hasKit() && (
+          <form action="/api/admin/kit-buyers" method="post" className="mt-3">
+            <button className="label border-2 border-birch px-4 py-2 text-sm text-birch hover:bg-forest">
+              Fix buyer tags in Kit
+            </button>
+          </form>
+        )}
+        <form action="/api/admin/welcome-backfill" method="post" className="mt-3">
+          <button className="label border-2 border-birch px-4 py-2 text-sm text-birch hover:bg-forest">
+            Send missed welcome emails
+          </button>
+        </form>
         <ul className="mt-4 divide-y-2 divide-oak border-y-2 border-oak">
           {(paid ?? []).map((m) => (
             <li key={m.email} className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
@@ -637,10 +755,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           ))}
           {(paid ?? []).length === 0 && <li className="py-3 text-chalk/60">Nobody yet.</li>}
         </ul>
-      </section>
+      </Section>
 
-      <section className="mt-14">
-        <h2 className="label text-sm">Give a free membership</h2>
+      <Section title="Give a free membership" count={(comps ?? []).length} open={!!compStatus}>
         <p className="mt-2 max-w-2xl text-sm text-chalk/70">
           For featured creators or anyone you want to gift. They get full member access with no payment, and it
           ends on its own after the months you pick.
@@ -689,10 +806,24 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             })}
           </ul>
         )}
-      </section>
+      </Section>
 
-      <section className="mt-14">
-        <h2 className="label text-sm">Breakdown feedback (private)</h2>
+      <Section id="requests" title="What members want more of" count={requests.length}>
+        <p className="mt-2 text-sm text-chalk/60">From the box on the Vote page. Only you see this. Newest first.</p>
+        <ul className="mt-4 divide-y-2 divide-oak border-y-2 border-oak">
+          {requests.map((f) => (
+            <li key={f.id} className="py-4">
+              <p className="whitespace-pre-wrap text-chalk/85">{f.answer ?? ""}</p>
+              <p className="label mt-2 text-xs text-chalk/50">
+                {f.email ?? "no email"} · {new Date(f.created_at).toLocaleDateString("en-US", { dateStyle: "medium" })}
+              </p>
+            </li>
+          ))}
+          {requests.length === 0 && <li className="py-4 text-chalk/60">Nothing yet.</li>}
+        </ul>
+      </Section>
+
+      <Section title="Breakdown feedback (private)" count={(feedback ?? []).length}>
         <p className="mt-2 text-sm text-chalk/60">
           From the box under free breakdowns. Only you see this.{" "}
           {(["love", "good", "meh"] as const).map((k) => `${ratingEmoji[k]} ${(feedback ?? []).filter((f) => f.rating === k).length}`).join("  ·  ")}{" "}
@@ -721,10 +852,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           )}
           {!feedbackMissing && (feedback ?? []).length === 0 && <li className="py-4 text-chalk/60">No feedback yet.</li>}
         </ul>
-      </section>
+      </Section>
 
-      <section className="mt-14">
-        <h2 className="label text-sm">Survey answers</h2>
+      <Section title="Survey answers" count={(survey ?? []).length}>
         <p className="mt-2 text-sm text-chalk/60">
           Link for emails: https://www.joincreativemode.com/survey?email=&#123;&#123; subscriber.email_address &#125;&#125;
         </p>
@@ -747,21 +877,72 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           )}
           {!surveyMissing && (survey ?? []).length === 0 && <li className="py-4 text-chalk/60">No answers yet.</li>}
         </ul>
-      </section>
+      </Section>
 
-      <section className="mt-14">
-        <h2 className="label text-sm">Add a resource</h2>
+      <Section id="votes" title="Creator votes">
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <a href="/admin/votes" className="label text-xs text-birch hover:text-chalk">
+            See this month&apos;s votes →
+          </a>
+        </div>
         <p className="mt-2 max-w-2xl text-sm text-chalk/60">
-          Training videos: paste a YouTube (unlisted), Vimeo or Loom link. PDFs and zips: upload the file. Members only
-          ever get short-lived links, so files stay private.
+          Members vote once a month at /vote for the creator they want broken down next. Only you see the counts.
+        </p>
+      </Section>
+
+      <Section id="reel-reviews" title="Reel reviews" count={reviewsWaiting.length} countLabel="waiting">
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <a href="/admin/reel-reviews" className="label text-xs text-birch hover:text-chalk">
+            Download reel reviews (CSV)
+          </a>
+        </div>
+        <p className="mt-2 max-w-2xl text-sm text-chalk/60">
+          {reviewsWaiting.length} waiting · {reviewsDone.length} done. Annual members send these from /reel-review. Oldest
+          first. &ldquo;Not in first 100&rdquo; means they joined after the first 100 annual members, so it&apos;s your call.
+        </p>
+        <ul className="mt-4 divide-y-2 divide-oak border-y-2 border-oak">
+          {reviewsMissing && (
+            <li className="py-4 text-sm text-red-300">
+              The reel_reviews table is missing in Supabase. Run the Reel reviews SQL block in Supabase.
+            </li>
+          )}
+          {[...reviewsWaiting, ...reviewsDone].map((r) => (
+            <li key={r.id} className={`flex flex-wrap items-start justify-between gap-4 py-4 ${r.status === "done" ? "opacity-50" : ""}`}>
+              <div className="min-w-0">
+                <a href={r.reel_url} target="_blank" rel="noreferrer" className="break-all text-chalk underline-offset-4 hover:underline">
+                  {r.reel_url}
+                </a>
+                {r.question && <p className="mt-1 text-chalk/80">&ldquo;{r.question}&rdquo;</p>}
+                <p className="mt-1 text-xs text-chalk/50">
+                  {r.email} · {new Date(r.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+                  {!firstHundred.has(r.email) && <span className="ml-2 text-birch">Not in first 100</span>}
+                </p>
+              </div>
+              <form action={markReelReview}>
+                <input type="hidden" name="id" value={r.id} />
+                <input type="hidden" name="done" value={r.status === "done" ? "false" : "true"} />
+                <button type="submit" className="label rounded-full border-2 border-oak px-4 py-2 text-xs text-chalk hover:border-birch">
+                  {r.status === "done" ? "Done ✓ (undo)" : "Mark done"}
+                </button>
+              </form>
+            </li>
+          ))}
+          {!reviewsMissing && reviews.length === 0 && <li className="py-4 text-chalk/60">No Reels sent yet.</li>}
+        </ul>
+      </Section>
+
+      <Section title="Add a resource">
+        <p className="mt-2 max-w-2xl text-sm text-chalk/60">
+          Training videos: paste a YouTube (unlisted), Vimeo or Loom link. PDFs and zips: upload the file. Playbooks
+          and checklists made as an .html page: upload the .html and it opens right on the site (with the video above it
+          if you add a link too). Members only ever get short-lived links, so files stay private.
         </p>
         <div className="mt-4">
           <ResourceForm />
         </div>
-      </section>
+      </Section>
 
-      <section className="mt-14">
-        <h2 className="label text-sm">Resources</h2>
+      <Section title="Resources" count={(resources ?? []).length}>
         <ul className="mt-4 divide-y-2 divide-oak border-y-2 border-oak">
           {((resources ?? []) as Resource[]).map((r) => (
             <li key={r.id} className="py-4">
@@ -776,7 +957,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                     {r.annual_only ? " · annual only" : " · all members"}
                     {r.available_at ? ` · from ${releaseLabel(r.available_at)} ET` : ""}
                     {r.storage_path ? " · file" : ""}
-                    {r.link ? " · link" : ""}
+                    {r.link ? ` · ${r.link.split(/\n/).filter((l) => l.trim()).length} link(s)` : ""}
                     {r.cover_path ? " · cover" : " · no cover"}
                   </p>
                 </div>
@@ -816,7 +997,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           ))}
           {(resources ?? []).length === 0 && <li className="py-4 text-chalk/60">No resources yet.</li>}
         </ul>
-      </section>
+      </Section>
     </Shell>
   );
 }
@@ -840,6 +1021,41 @@ function toLocalInput(iso: string | null) {
 
 const inputCls =
   "mt-2 block w-full border-2 border-oak bg-bedrock px-3 py-2 font-sans text-base normal-case tracking-normal text-chalk outline-none focus:border-birch";
+
+// Each admin area folds into a dropdown so the page isn't one long list. Native <details>, no JS.
+function Section({
+  id,
+  title,
+  count,
+  countLabel,
+  open,
+  children,
+}: {
+  id?: string;
+  title: string;
+  count?: number;
+  countLabel?: string;
+  open?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <details id={id} open={open} className="group mt-4 scroll-mt-24 border-2 border-oak open:border-birch">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 hover:bg-forest/40 [&::-webkit-details-marker]:hidden">
+        <span className="label text-sm">{title}</span>
+        <span className="flex items-center gap-4">
+          {count !== undefined && (
+            <span className="label text-xs text-chalk/60">
+              {count}
+              {countLabel ? ` ${countLabel}` : ""}
+            </span>
+          )}
+          <span aria-hidden="true" className="text-birch transition-transform group-open:rotate-180">▾</span>
+        </span>
+      </summary>
+      <div className="border-t-2 border-oak px-5 pb-6 pt-2">{children}</div>
+    </details>
+  );
+}
 
 function Stat({ value, label }: { value: number | string; label: string }) {
   return (

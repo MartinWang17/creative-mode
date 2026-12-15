@@ -69,22 +69,28 @@ export default function ResourceForm({ existing, onDone }: { existing?: Existing
         defaultValue={existing?.blurb ?? ""}
         wide
       />
-      <Field
-        name="link"
-        label="Video or outside link (YouTube, Vimeo, Loom, Google Drive…)"
-        placeholder="https://youtu.be/…"
-        defaultValue={existing?.link ?? ""}
-        wide
-      />
-      <label className="label text-xs text-chalk/60">
-        File (PDF, zip, Notion export…)
+      <label className="label text-xs text-chalk/72 sm:col-span-2">
+        Videos or outside links (YouTube, Vimeo, Loom…). One per line, shown in this order.
+        <textarea
+          name="link"
+          rows={3}
+          placeholder={"Start here | https://youtu.be/…\nWatch me write a full script | https://youtu.be/…"}
+          defaultValue={existing?.link ?? ""}
+          className={inputCls}
+        />
+        <span className="mt-2 block font-sans text-xs normal-case tracking-normal text-chalk/65">
+          Optional: put a title and a | before a link to show a heading above that video.
+        </span>
+      </label>
+      <label className="label text-xs text-chalk/72">
+        File (PDF, zip, or an .html page that opens on the site)
         <input type="file" name="file" className={fileCls} />
       </label>
-      <label className="label text-xs text-chalk/60">
+      <label className="label text-xs text-chalk/72">
         Cover image (4:3 looks best)
         <input type="file" name="cover" accept="image/*" className={fileCls} />
       </label>
-      <label className="label text-xs text-chalk/60">
+      <label className="label text-xs text-chalk/72">
         Available from (Eastern time, blank = right away)
         <input
           type="datetime-local"
@@ -93,11 +99,11 @@ export default function ResourceForm({ existing, onDone }: { existing?: Existing
           className={inputCls}
         />
       </label>
-      <label className="label text-xs text-chalk/60">
+      <label className="label text-xs text-chalk/72">
         Order (lower first)
         <input type="number" name="sort" defaultValue={existing?.sort ?? 0} className={inputCls} />
       </label>
-      <label className="label flex items-center gap-3 text-xs text-chalk/80 sm:col-span-2">
+      <label className="label flex items-center gap-3 text-xs text-chalk/85 sm:col-span-2">
         <input type="checkbox" name="annual_only" defaultChecked={existing?.annual_only ?? false} className="h-4 w-4 accent-birch" />
         Annual members only
       </label>
@@ -116,7 +122,7 @@ export default function ResourceForm({ existing, onDone }: { existing?: Existing
 const inputCls =
   "mt-2 block w-full border-2 border-oak bg-bedrock px-3 py-2 font-sans text-base normal-case tracking-normal text-chalk outline-none focus:border-birch";
 const fileCls =
-  "mt-2 block w-full text-sm text-chalk/80 file:mr-4 file:border-2 file:border-oak file:bg-bedrock file:px-4 file:py-2 file:text-chalk";
+  "mt-2 block w-full text-sm text-chalk/85 file:mr-4 file:border-2 file:border-oak file:bg-bedrock file:px-4 file:py-2 file:text-chalk";
 
 function Field(props: {
   name: string;
@@ -127,7 +133,7 @@ function Field(props: {
   wide?: boolean;
 }) {
   return (
-    <label className={`label text-xs text-chalk/60 ${props.wide ? "sm:col-span-2" : ""}`}>
+    <label className={`label text-xs text-chalk/72 ${props.wide ? "sm:col-span-2" : ""}`}>
       {props.label}
       <input
         name={props.name}

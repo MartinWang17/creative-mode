@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import LandingFx from "@/components/LandingFx";
 import TypeHero from "@/components/TypeHero";
 import InlineSurvey from "@/components/InlineSurvey";
-import { doorsOpen, offer } from "@/lib/offer";
+import { cartClosed, doorsOpen, offer } from "@/lib/offer";
 
 // Pre-launch page: the home button points here until the cart opens. Martin's copy, a countdown
 // to the doors opening, and an email box so nobody has to remember to come back.
@@ -13,11 +13,12 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Creator Breakdowns waitlist | Creative Mode",
   description:
-    "The exact strategy Martin Wang used to grow 224K followers in 30 days after plateauing for 6 months. Doors open Dec 8.",
+    "The exact strategy Martin Wang used to grow 302K followers in 30 days. Doors open Dec 8.",
 };
 
 const NOTES: Record<string, string> = {
-  joined: "You're on the list. You'll get the link the moment doors open.",
+  joined:
+    "You're on the list. You'll get the link at 8:30am ET on Dec 8, 30 minutes before everyone else.",
   invalid: "That email doesn't look right. Try again?",
   error: "Something went wrong. Try again in a minute.",
 };
@@ -27,8 +28,11 @@ export default async function WaitlistPage({
 }: {
   searchParams: Promise<{ waitlist?: string; survey?: string }>;
 }) {
+  // After doors close this page would still say "doors open Tue Dec 8" with a countdown at zero, so it hands over
+  // to the sales page, which has its own closed-doors version with the waitlist form.
   if (doorsOpen()) redirect("/creator-breakdown");
   const { waitlist, survey } = await searchParams;
+  if (cartClosed() && !waitlist && !survey) redirect("/creator-breakdown");
   const joined = waitlist === "joined" || Boolean(survey);
   const note = waitlist && NOTES[waitlist] ? NOTES[waitlist] : null;
   return (
@@ -36,6 +40,9 @@ export default async function WaitlistPage({
       <div className="wrap topbar">
         <Link className="home" href="/">
           <span className="c">CREATIVE</span> <span className="m">MODE</span>
+        </Link>
+        <Link className="login label" href="/login">
+          Log in
         </Link>
       </div>
       <section className="wl-hero">
@@ -50,10 +57,8 @@ export default async function WaitlistPage({
                   {
                     text: "I will share the exact strategy I used to grow ",
                   },
-                  { text: "224k followers in 30 days", em: true },
-                  {
-                    text: " after plateauing for 6 months.",
-                  },
+                  { text: "302K followers in 30 days", em: true },
+                  { text: "." },
                 ]}
               />
               <p className="lead">
@@ -89,6 +94,10 @@ export default async function WaitlistPage({
                 </div>
               </div>
               <p className="when">Tuesday, December 8. 9am Eastern.</p>
+              <p className="when">
+                <strong>Waitlist gets in at 8:30am ET</strong>, 30 minutes
+                before everyone else.
+              </p>
             </>
           )}
           {!joined && (
@@ -121,8 +130,8 @@ export default async function WaitlistPage({
             <p className="wl-note">{note}</p>
           ) : (
             <p className="wl-note muted">
-              Drop your email and I&apos;ll send you the link the moment doors
-              open.
+              Waitlist gets in at 8:30am ET, 30 minutes before everyone else.
+              Drop your email and I&apos;ll send you the link.
             </p>
           )}
           {joined && (

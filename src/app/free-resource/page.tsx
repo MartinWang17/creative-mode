@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Free breakdown | Creative Mode",
-  description: "The creator breakdown Martin Wang used to grow 224k followers in 30 days, after plateauing for 6 months. Free.",
+  description: "The creator breakdown Martin Wang used to grow 302K followers in 30 days. Free.",
 };
 
 const NOTES: Record<string, string> = {
@@ -61,8 +61,8 @@ export default async function FreeResourcePage({
                 <TypeHero
                   segments={[
                     { text: "The breakdown I used to grow " },
-                    { text: "224k followers", em: true },
-                    { text: " in 30 days, after plateauing for 6 months." },
+                    { text: "302K followers", em: true },
+                    { text: " in 30 days." },
                   ]}
                 />
                 <p className="lead">

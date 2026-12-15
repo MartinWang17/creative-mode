@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 type Seg = { text: string; em?: boolean };
+const IDLE_JITTER: boolean = false;
 
 // The waitlist headline: types itself in, leaves a blinking block cursor at the end, and once typed
 // each letter jitters a pixel now and then and breaks away from the cursor on hover, like the
@@ -40,6 +41,8 @@ export default function TypeHero({ segments, speed = 28 }: { segments: Seg[]; sp
   useEffect(() => {
     const el = h1.current;
     if (!el || !typed) return;
+    // Calm pass (Dec 14): the idle jitter is off. Members found the constant movement overstimulating.
+    if (!IDLE_JITTER) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const MAX_MOVING = 3;
     const STEPS = ["0,-1px", "1px,-1px", "-1px,0", "0,1px", "-1px,1px", "1px,0"];

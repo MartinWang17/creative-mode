@@ -33,6 +33,9 @@ export default async function FormatsPage({ searchParams }: { searchParams: Prom
         <Link className="home" href="/">
           <span className="c">CREATIVE</span> <span className="m">MODE</span>
         </Link>
+        <Link className="login label" href="/login">
+          Log in
+        </Link>
       </div>
       <section className={unlocked ? "wl-hero fm-hero-short" : "wl-hero"}>
         <div className="wrap">

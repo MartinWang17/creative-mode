@@ -75,8 +75,29 @@ export function embedUrl(link: string | null) {
   return null;
 }
 
+// The link box holds one link per line, so a resource can have several videos.
+// A line can start with a title: "Watch me write a full script | https://youtu.be/…".
+export function parseLinks(link: string | null) {
+  return (link ?? "")
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const i = line.lastIndexOf("|");
+      const url = (i >= 0 ? line.slice(i + 1) : line).trim();
+      const title = i >= 0 ? line.slice(0, i).trim() : "";
+      return { title: title || null, url, embed: embedUrl(url) };
+    })
+    .filter((l) => /^https?:\/\//i.test(l.url));
+}
+
 export function isVideoFile(path: string | null) {
   return !!path && /\.(mp4|webm|mov|m4v)$/i.test(path);
+}
+
+// Pages made as HTML (playbooks, checklists) open on the site instead of downloading.
+export function isHtmlFile(path: string | null) {
+  return !!path && /\.html?$/i.test(path);
 }
 
 export function releaseLabel(iso: string | null) {

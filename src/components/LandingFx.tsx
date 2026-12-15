@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { track } from "@vercel/analytics";
 
 // The motion on the home page and the Creator Breakdowns page, ported from the approved preview:
 // drifting blocks, the local hover break on CREATIVE MODE and BREAKDOWNS, the scroll scenes
@@ -29,7 +30,25 @@ export default function LandingFx({ deadline }: { deadline?: string }) {
     document.querySelectorAll<HTMLAnchorElement>(".cm [data-scroll]").forEach((a) => {
       on(a, "click", (e) => {
         const id = a.getAttribute("href")?.slice(1);
-        const target = id ? document.getElementById(id) : null;
+        // Which Join button people use (Vercel Analytics > Events), to see which sections sell.
+        if (id === "pricing" || id === "waitlist") {
+          const sec = a.closest("section");
+          const where = a.closest(".mjoin")
+            ? "sticky bar"
+            : a.closest("header") || a.classList.contains("pricing")
+            ? "top bar"
+            : sec?.classList.contains("cbhero")
+              ? "hero"
+              : sec?.classList.contains("cta-final")
+                ? "bottom"
+                : (sec?.querySelector("h2")?.textContent ?? "other").slice(0, 40);
+          try {
+            track("Join clicked", { where });
+          } catch {}
+        }
+        let target = id ? document.getElementById(id) : null;
+        // On phones the value list is ~3 screens long, so Join goes straight to the plan buttons.
+        if (id === "pricing" && innerWidth <= 760) target = document.getElementById("plans") ?? target;
         if (!target) return;
         e.preventDefault();
         target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
@@ -41,7 +60,7 @@ export default function LandingFx({ deadline }: { deadline?: string }) {
     const drift = document.getElementById("drift");
     if (drift && !drift.childElementCount) {
       const cols = ["var(--forest)", "var(--oak)", "var(--birch)", "var(--forest)", "var(--oak)"];
-      for (let i = 0; i < 16; i++) {
+      for (let i = 0; i < 8; i++) {
         const b = document.createElement("i");
         const s = 18 + Math.round(rnd() * 54);
         b.style.cssText = `--s:${s}px;--c:${cols[i % cols.length]};left:${Math.round(rnd() * 100)}%;top:${Math.round(rnd() * 100)}%;--x:${Math.round((rnd() - 0.5) * 160)}px;--y:${Math.round((rnd() - 0.5) * 160)}px;--r:${Math.round((rnd() - 0.5) * 40)}deg;--d:${14 + Math.round(rnd() * 16)}s;--o:-${Math.round(rnd() * 20)}s`;
@@ -184,6 +203,26 @@ export default function LandingFx({ deadline }: { deadline?: string }) {
       if (document.fonts) document.fonts.ready.then(layout);
     }
 
+    // Phone Join bar: shows after the hero button scrolls away, hides while plans or the last CTA are on screen
+    const mjoin = document.getElementById("mjoin");
+    const heroCta = document.querySelector(".cm .cbhero .pill");
+    if (mjoin && heroCta && "IntersectionObserver" in window) {
+      const vis = new Set<Element>();
+      let pastHero = false;
+      const sync = () => mjoin.classList.toggle("on", pastHero && vis.size === 0);
+      const io = new IntersectionObserver((es) => {
+        es.forEach((e) => {
+          if (e.target === heroCta) pastHero = !e.isIntersecting && e.boundingClientRect.top < 0;
+          else if (e.isIntersecting) vis.add(e.target);
+          else vis.delete(e.target);
+        });
+        sync();
+      });
+      io.observe(heroCta);
+      document.querySelectorAll(".cm #plans, .cm .cta-final, .cm .mid-cta").forEach((el) => io.observe(el));
+      cleanups.push(() => io.disconnect());
+    }
+
     // Scroll scenes: each line breaks apart to reveal the next
     const ease = (x: number) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
     type Part = [string, 0 | 1];
@@ -275,10 +314,10 @@ export default function LandingFx({ deadline }: { deadline?: string }) {
         [["It will take you ", 0], ["half an hour", 1], [" to learn it.", 0]],
       ]),
       makeScene("scene-price", [
-        [["It's not going to be ", 0], ["$200.", 1]],
-        [["It's not going to be ", 0], ["$100.", 1]],
-        [["It's not even going to be ", 0], ["$50.", 1]],
-        [["It's going to be ", 0], ["JUST $20", 1], [" a month.", 0]],
+        [["It's not going to be ", 0], ["$5,000.", 1]],
+        [["It's not even going to be ", 0], ["$500.", 1]],
+        [["Screw it. It's not even going to be ", 0], ["$200.", 1]],
+        [["It's going to be ", 0], ["JUST $20", 1], [" every 4 weeks.", 0]],
       ]),
     ].filter(Boolean) as Array<() => void>;
     if (scenes.length) {

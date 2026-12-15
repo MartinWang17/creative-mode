@@ -7,7 +7,7 @@ export type PlanId = "annual" | "monthly";
 export const offer = {
   product: "Creator Breakdown",
   promise:
-    "These creators spent years refining their strategies. I spent days breaking them down so you can spend 30 minutes reading, learning and applying them.",
+    "These creators spent years refining their strategies. I spent days breaking them down so you can spend 20 to 30 minutes reading, learning and applying them.",
   breakdownsPerMonth: 4,
   currency: "usd",
   // Cart dates, Eastern time. Doors open Tue Dec 8 and close Sun Dec 13 (per Martin on Nov 4, pushed two weeks).
@@ -17,6 +17,9 @@ export const offer = {
   // Only the waitlist gets the link (Kit email) before 9; the public site keeps saying 9am and switches at 9.
   checkoutOpens: "2026-12-08T08:30:00-05:00",
   cartCloses: "2026-12-13T23:59:00-05:00",
+  // Quiet grace period (Martin, Dec 13): the site and checkout really shut at 7am ET Dec 14, so every
+  // time zone gets an evening or a morning to buy. Public copy and the countdown keep saying 11:59pm ET (cartCloses).
+  cartGraceEnds: "2026-12-14T07:00:00-05:00",
   // Annual-only bonus. Shown on the sales page from day one since the Nov 19 offer lock (was a Dec 11 surprise).
   scriptPack: {
     announcedAt: "2026-12-11T09:00:00-05:00",
@@ -36,6 +39,7 @@ export const offer = {
       id: "annual" as PlanId,
       name: "Annual",
       interval: "year" as const,
+      intervalCount: 1,
       per: "/year",
       founding: { cents: 19700, label: "$197" },
       public: { cents: 26700, label: "$267" },
@@ -46,8 +50,10 @@ export const offer = {
     {
       id: "monthly" as PlanId,
       name: "Monthly",
-      interval: "month" as const,
-      per: "/month",
+      // Billed every 4 weeks (13 times a year), not by calendar month (Martin, Dec 10 2026).
+      interval: "week" as const,
+      intervalCount: 4,
+      per: " every 4 weeks",
       founding: { cents: 1999, label: "$19.99" },
       public: { cents: 2699, label: "$26.99" },
       bonus: null,
@@ -73,6 +79,7 @@ export const offer = {
       releases: "2026-12-04T00:00:00-05:00",
       drops: "Dec 4",
       title: "How to Get More Views Than You Deserve (My 6-Lever Framework)",
+      video: "https://www.youtube.com/watch?v=YL7OYTaKjuk",
       resource: { href: "/grow-1PLC2-free-resource", label: "Get the Idea Filter" },
     },
     {
@@ -85,6 +92,8 @@ export const offer = {
   ] as { n: number; releases: string; drops: string; title: string; video?: string; resource: { href: string; label: string } | null }[],
   // Shown on the Terms, Privacy and Refund pages and in the footer.
   contactEmail: "martin@joincreativemode.com",
+  // Where members send help, support and feedback (Martin, Dec 13: not his Instagram DMs).
+  supportEmail: "support@joincreativemode.com",
   guarantee:
     "The I-Gotchu Guarantee: read 4 breakdowns and try it. If for any reason you don't like it, ask for a refund within 30 days and we'll handle it for you.",
 };
@@ -114,9 +123,25 @@ export function scriptPackAnnounced(now = new Date()) {
 }
 
 export function cartClosed(now = new Date()) {
-  return now > new Date(offer.cartCloses);
+  return now > new Date(offer.cartGraceEnds);
 }
 
 export function foundingPricing(now = new Date()) {
-  return now <= new Date(offer.cartCloses);
+  return now <= new Date(offer.cartGraceEnds);
+}
+
+// Annual UPGRADE price for an existing monthly member. Same as foundingPricing(), plus one exception
+// (Martin, Dec 13): monthly buyers who joined in the last hours (from 11pm ET Dec 13, after the final
+// upgrade email went out) get a one-time email 3 hours after joining that offers annual at the founding
+// price for 24 hours. So their founding upgrade price lasts 27 hours from when they joined, even after
+// doors close. Everyone else gets the public annual price once doors are closed.
+const LATE_JOIN_FROM = "2026-12-13T23:00:00-05:00";
+const LATE_UPGRADE_HOURS = 48;
+export function foundingUpgrade(joined?: Date | string | number | null, now = new Date()) {
+  if (foundingPricing(now)) return true;
+  if (joined == null) return false;
+  const t = new Date(joined).getTime();
+  if (Number.isNaN(t)) return false;
+  if (t < new Date(LATE_JOIN_FROM).getTime() || t > new Date(offer.cartGraceEnds).getTime()) return false;
+  return now.getTime() <= t + LATE_UPGRADE_HOURS * 3600 * 1000;
 }

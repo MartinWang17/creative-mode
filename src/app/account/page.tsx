@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Shell from "@/components/Shell";
 import { requireViewer } from "@/lib/members";
-import { foundingPricing, joinHref, offer } from "@/lib/offer";
+import { foundingUpgrade, joinHref, offer } from "@/lib/offer";
 
 export const dynamic = "force-dynamic";
 
@@ -14,17 +14,18 @@ const UPGRADE_NOTES: Record<string, string> = {
 export default async function AccountPage({
   searchParams,
 }: {
-  searchParams: Promise<{ upgrade?: string }>;
+  searchParams: Promise<{ upgrade?: string; cancelled?: string }>;
 }) {
   const viewer = await requireViewer("/account");
   const m = viewer.member;
-  const { upgrade } = await searchParams;
-  const note = upgrade ? UPGRADE_NOTES[upgrade] : null;
+  const { upgrade, cancelled } = await searchParams;
+  const note = upgrade ? UPGRADE_NOTES[upgrade] : cancelled ? "Your membership is cancelled. You keep access until the end of the period you paid for." : null;
   const annual = offer.plans.find((p) => p.id === "annual")!;
   // Monthly members can move to annual; while the cart is open that means the founding price.
   const canUpgrade =
     m?.plan === "monthly" && m.status != null && ["active", "trialing", "past_due"].includes(m.status);
-  const annualPrice = foundingPricing() ? annual.founding.label : annual.public.label;
+  const foundingNow = foundingUpgrade(m?.created_at);
+  const annualPrice = foundingNow ? annual.founding.label : annual.public.label;
   const renews = m?.current_period_end
     ? new Date(m.current_period_end).toLocaleDateString("en-US", { dateStyle: "long" })
     : null;
@@ -33,7 +34,7 @@ export default async function AccountPage({
     <Shell viewer={viewer}>
       <div className="mx-auto max-w-xl pt-10">
         <p className="label text-sm text-birch">Account</p>
-        <h1 className="font-display mt-3 text-6xl">{viewer.email}</h1>
+        <h1 className="font-display mt-3 break-all text-4xl leading-none sm:text-6xl">{viewer.email}</h1>
 
         <dl className="mt-10 divide-y-2 divide-oak border-y-2 border-oak">
           <Row label="Plan">
@@ -49,17 +50,15 @@ export default async function AccountPage({
           <div className="mt-8 border-2 border-birch p-6">
             <p className="label text-sm text-birch">Upgrade to annual</p>
             <p className="mt-3 text-chalk/85">
-              Switch to {annualPrice}/year{foundingPricing() ? ", the founding price, locked for life" : ""}, and get
-              the annual bonuses (the Hook Vault, the Trial Reels Playbook and the Script Pack). You pay for the year today, minus credit for the rest of this month.
+              Switch to {annualPrice}/year{foundingNow ? ", the founding price, locked for life" : ""}, and get
+              the annual bonuses (the Hook Vault, the Trial Reels Playbook and the Script Pack). You&apos;ll see the exact amount and confirm before anything is charged.
             </p>
-            <form action="/api/upgrade" method="post" className="mt-5">
-              <button
-                type="submit"
-                className="label rounded-full border-2 border-birch bg-birch px-6 py-4 text-sm text-bedrock hover:bg-chalk"
-              >
-                Upgrade to annual · {annualPrice}/yr
-              </button>
-            </form>
+            <Link
+              href="/account/upgrade"
+              className="label mt-5 inline-block rounded-full border-2 border-birch bg-birch px-6 py-4 text-sm text-bedrock hover:bg-chalk"
+            >
+              See the upgrade · {annualPrice}/yr
+            </Link>
           </div>
         )}
 
@@ -81,13 +80,29 @@ export default async function AccountPage({
               Become a member
             </Link>
           )}
+          {m?.stripe_subscription_id && m.status != null && ["active", "trialing", "past_due"].includes(m.status) && (
+            <Link href="/account/cancel" className="label px-4 py-4 text-sm text-chalk/72 hover:text-chalk">
+              Cancel membership
+            </Link>
+          )}
           <form action="/auth/signout" method="post">
-            <button type="submit" className="label px-4 py-4 text-sm text-chalk/60 hover:text-chalk">
+            <button type="submit" className="label px-4 py-4 text-sm text-chalk/72 hover:text-chalk">
               Log out
             </button>
           </form>
         </div>
-        <p className="mt-10 text-sm text-chalk/50">{offer.guarantee}</p>
+        <div className="mt-10 border-2 border-oak p-6">
+          <p className="label text-sm text-birch">Need help?</p>
+          <p className="mt-3 text-chalk/85">
+            For help, support or feedback, email{" "}
+            <a href={`mailto:${offer.supportEmail}`} className="text-chalk underline decoration-birch underline-offset-4">
+              {offer.supportEmail}
+            </a>
+            . That&apos;s the fastest way to get an answer. Please don&apos;t DM me on Instagram for support, messages get
+            buried there.
+          </p>
+        </div>
+        <p className="mt-10 text-sm text-chalk/65">{offer.guarantee}</p>
       </div>
     </Shell>
   );
@@ -96,7 +111,7 @@ export default async function AccountPage({
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-1 py-4 sm:flex-row sm:gap-8">
-      <dt className="label w-32 shrink-0 text-xs text-chalk/60">{label}</dt>
+      <dt className="label w-32 shrink-0 text-xs text-chalk/72">{label}</dt>
       <dd className="text-chalk/85">{children}</dd>
     </div>
   );

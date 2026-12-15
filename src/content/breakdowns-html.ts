@@ -2,7 +2,7 @@
 // Styles: src/app/landing.css. Motion: src/components/LandingFx.tsx.
 export const breakdownsHtml = `<div class="wrap topbar">
   <a class="home" href="/"><span class="c">CREATIVE</span> <span class="m">MODE</span></a>
-  <a class="pricing label" href="#pricing" data-scroll>Pricing</a>
+  <span class="tb-right"><a class="pricing label" href="#pricing" data-scroll>Pricing</a><a class="login label" href="/login">Log in</a></span>
 </div>
 
 <section class="cbhero">
@@ -16,7 +16,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
         <p class="label tagline" style="margin-top:14px">A weekly membership · 4 breakdowns a month</p>
         <h1>Turn any viral video into <em>your next Reel.</em></h1>
         <p class="subline">&hellip;without copying it and watching it flop.</p>
-        <p class="lead">It&rsquo;s a weekly system. I find what's working, I break down exactly why it went viral, and I give you a step by step to use it in your next Reel. So you're never copying. You're using what worked and <b>making it your own.</b></p>
+        <p class="lead">Every week you get an in-depth breakdown that tells you <b>EXACTLY</b> what to post, why it's working right now, and how to make it work in your niche. So you're never copying. You're using what worked and <b>making it your own.</b></p>
         <div class="cta">
           <!--open--><a class="pill solid plain" href="#pricing" data-scroll><span class="sq"></span><span>Join now</span><span aria-hidden="true">→</span></a>
           <span class="ends">30-day guarantee</span><!--/open-->
@@ -28,9 +28,9 @@ export const breakdownsHtml = `<div class="wrap topbar">
       <aside class="cred" aria-label="Who's behind this">
         <div class="who"><span class="label eyebrow">Built by Martin Wang</span><a href="https://www.instagram.com/martinwang.mp4/" target="_blank" rel="noreferrer">@martinwang.mp4</a></div>
         <div class="st">
-          <div><b>224K</b><small>followers in 30 days, after a 6-month plateau</small></div>
+          <div><b>302K</b><small>followers in 30 days (Oct 31 to Nov 29)</small></div>
           <div><b>8 / 11</b><small>Reels went viral on a brand-new account</small></div>
-          <div><b>200M</b><small>views on my own videos, 500M+ across my own videos and the clients I&rsquo;ve helped</small></div>
+          <div><b>200M</b><small>views on my own videos, 700M across my own videos and the clients I&rsquo;ve helped</small></div>
         </div>
         <p class="q">Everything I know about growing on Instagram came from breaking down other creators, not from a course. This is that process, done for you every week.</p>
       </aside>
@@ -60,7 +60,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
       </div>
       <div class="tell">
       <p>What does? Spotting the patterns that are working <b>right now</b> and breaking them down.</p>
-      <p class="win">Once I started doing that, I gained <em>224k followers in 30 days.</em></p>
+      <p class="win">Once I started doing that, I gained <em>302K followers in 30 days.</em></p>
       <p class="pull">Creator Breakdowns finds those patterns, shows you why they work, and gives you the step by step to use them in your niche.</p>
       </div>
     </div>
@@ -88,56 +88,65 @@ export const breakdownsHtml = `<div class="wrap topbar">
   <div class="wrap">
     <p class="label eyebrow">Proof</p>
     <h2 class="big">Patterns from other niches, applied to my own account.</h2>
-    <p class="lead">I broke down creators in completely different niches from mine, pulled out the patterns behind their best Reels, and put my own story into them. The before was taken on <b style="color:var(--chalk);font-weight:500">September 20</b>. The after on <b style="color:var(--chalk);font-weight:500">November 19</b>.</p>
-    <div class="ba">
-      <figure class="shot before"><img src="/landing/before.jpg" alt="Martin Wang's Instagram profile at 50K followers" width="760" height="446"><figcaption class="tag label">Before · Sept 20 · 50K</figcaption></figure>
-      <figure class="shot after"><img src="/landing/proof-profile.png" alt="Martin Wang's Instagram profile at 392K followers" width="1038" height="452"><figcaption class="tag label">After · Nov 19 · 392K</figcaption></figure>
+    <p class="lead">I broke down creators in completely different niches from mine, pulled out the patterns behind their best Reels, and put my own story into them. This is my Instagram dashboard for <b style="color:var(--chalk);font-weight:500">the 30 days from October 31 to November 29</b>.</p>
+    <div class="ba one">
+      <figure class="shot after"><img src="/landing/proof-30-days.jpg" alt="Martin Wang's Instagram dashboard, Oct 31 to Nov 29: 16,562,711 views, 482,504 followers, +302,710 net followers" width="1306" height="1180"><figcaption class="tag label">30 days · Oct 31 to Nov 29 · +302,710 followers</figcaption></figure>
     </div>
     <div class="stats">
-      <div class="stat"><b>+342K</b><small>followers gained in 2 months</small></div>
-      <div class="stat"><b>7.8x</b><small>the account size</small></div>
+      <div class="stat"><b>+302K</b><small>followers in 30 days</small></div>
+      <div class="stat"><b>16.5M</b><small>views in those same 30 days</small></div>
       <div class="stat"><b>0</b><small>courses. Just patterns from other niches</small></div>
     </div>
+    <div class="student">
+      <p class="label eyebrow">Not just me</p>
+      <h3>Lukas usually got around 2K views. Then he used the method.</h3>
+      <p class="lead">His first Reel built on a pattern from a breakdown hit 886K views. A few days later, the same pattern did it again: 1.1M. <b>Not luck. Twice in a row.</b></p>
+      <img src="/landing/lukas-results.jpg" alt="Lukas's usual Reels at around 2K views, then two Reels at 886K and 1.1M views" width="1500" height="1005" loading="lazy">
+    </div>
+    %%CTA%%
   </div>
 </section>
 
-<section class="band">
+<section class="band lana">
   <div class="wrap">
-    <p class="label eyebrow">Every week is different</p>
-    <h2 class="big">A different niche, a different style, a different strategy. Every single week.</h2>
-    <p class="lead">The best strategies rarely come from your own niche. They come from a corner of the industry you'd never think to look at. Every week, Creator Breakdowns brings you one of those.</p>
-    <div class="niche three two">
-      <div class="ncard">
-        <div class="from"><span>Solo lifestyle</span><i>→</i><span class="to">Fitness</span></div>
-        <h3>Label yourself before anyone else can.</h3>
-        <p>A lifestyle creator opens her Reels with one sentence that labels her: &ldquo;single, childfree, lives alone, no friends&rdquo;. That one pattern drove 72% of her views.</p>
-        <p class="res"><span class="label">Same pattern in fitness</span>&ldquo;pov: you&rsquo;re 34, just started lifting, and you&rsquo;re the weakest one in the gym.&rdquo;</p>
-      </div>
-      <div class="ncard">
-        <div class="from"><span>Learning</span><i>→</i><span class="to">Cooking</span></div>
-        <h3>Start a timer and learn it on camera.</h3>
-        <p>A creator names something he doesn&rsquo;t understand, starts a timer and learns it in 60 seconds. You stay to see if he pulls it off. One of these did 182x his usual views.</p>
-        <p class="res"><span class="label">Same pattern in cooking</span>&ldquo;Sourdough. I have no clue how it works. Starting timer now.&rdquo;</p>
-      </div>
+    <p class="label eyebrow">A free sample</p>
+    <h2 class="big">Here&rsquo;s ONE pattern from ONE breakdown.</h2>
+    <p class="lead"><b class="q">&ldquo;Single dude, never had a girlfriend, working a 9-5.&rdquo;</b> This kind of hook is making average people go insanely viral. My Trial Reel with it hit <b>1.1M views</b> and got me <b>28K followers</b>. Lukas went from around 2K views to <b>886K</b>, then <b>1.1M</b>.</p>
+    <div class="myreel">
+      <figure class="shot after reel"><img src="/landing/sample-reel.jpg" alt="Martin's Reel: POV you're a delusional 20-year-old dropout living in a basement with your girlfriend of 4.5 years, so this is how you spend your Friday night. 1.1M views" width="720" height="1198" loading="lazy"><figcaption class="tag label">My Reel · 1.1M views</figcaption></figure>
+      <div class="gain"><img src="/landing/sample-follows.jpg" alt="Instagram insights for this Reel: 28,584 follows" width="659" height="271" loading="lazy"><p>That&rsquo;s the follows from this <b>one Reel</b>. Four labels, one ordinary Friday night.</p></div>
     </div>
-    <div class="weekly stack">
-      <p class="onepct">Improve your content skills <em>1% every week,</em> just by reading about the top creators&rsquo; strategies.</p>
-      <p><b>That's exactly what you get from Creator Breakdowns:</b> a brand-new, fresh strategy from another part of the industry, every single week, broken down to the point where you can apply it to your own account.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band swap">
-  <div class="wrap">
-    <p class="label eyebrow">The method</p>
-    <h2 class="big">SWAP: swap your own story into a format that's already proven.</h2>
-    <p class="lead">Every breakdown runs on the same four steps. You learn them once in the free training, then practise them on a new creator every week.</p>
+    <p class="label howto">How to do it in 4 steps</p>
     <div class="steps4">
-      <div class="s4"><span class="k">S</span><h3>Spot it</h3><p>Find the Reels that did 10x or more of the creator's usual views. Check them against the 6 levers that make a video worth using. If it doesn't hit them, skip it.</p></div>
-      <div class="s4"><span class="k">W</span><h3>Why it worked</h3><p>Use the <b>DO &rarr; WHY &rarr; HOW</b> method: what the video DOES, WHY that works on people, and HOW you&rsquo;d do it in your niche. This is the part most people skip, and it's exactly why I break down whole accounts to spot the patterns.</p></div>
-      <div class="s4"><span class="k">A</span><h3>Adapt the structure</h3><p>Keep the hook, the format and the order. Not the video.</p></div>
-      <div class="s4"><span class="k">P</span><h3>Put yourself in</h3><p>Your own story, your niche, your face. Because you know why it worked, you can change everything else and keep what matters. That's why it's never copying.</p></div>
+      <div class="s4"><span class="k">1</span><h3>List your labels</h3><p>Write down about 10 labels people would put on you. Single, sober, child-free, lives in a basement. Ask your friends and family too. Your best friend and your mom will say very different things.</p></div>
+      <div class="s4"><span class="k">2</span><h3>Stack the judgy ones</h3><p>Pick the 3 or 4 most unique to you. Bonus points if people might judge you for them. Stack them, like &ldquo;dropout, living in a basement, girlfriend of 4.5 years.&rdquo;</p></div>
+      <div class="s4"><span class="k">3</span><h3>Show the opposite</h3><p><b>The most important part.</b> Show your day as the OPPOSITE of what people expect. Lukas&rsquo;s labels sound kinda sad. But when you watch, he&rsquo;s actually happy, living a cozy, comfortable life.</p></div>
+      <div class="s4"><span class="k">4</span><h3>Keep it ordinary</h3><p>Skip big holidays like Christmas. Use a Friday night, a Sunday reset, a lunch break. Then spam it in Trial Reels.</p></div>
     </div>
+    <div class="howknow">
+      <p class="label">How do I know? Is this just &ldquo;trust me bro&rdquo;?</p>
+      <p>Nuh uh. I spent 12 hours breaking down every Reel from Lana, who grew to <b>253K followers in just 68 posts</b>. One video can just be lucky. But this showed up across all of them, and her holiday videos did way worse.</p>
+    </div>
+    <p class="oneline">This is one pattern. <em>You get one like this every week.</em></p>
+    <p class="lead small">I don&rsquo;t guess. I do the studying and show you what&rsquo;s working, from a new creator every week, with the steps to make it yours.</p>
+    %%CTA%%
+  </div>
+</section>
+
+<section class="band peek">
+  <div class="wrap">
+    <p class="label eyebrow">Peek inside</p>
+    <h2 class="big">This is what a breakdown looks like.</h2>
+    <p class="lead">Every breakdown looks like this. The numbers, the charts, and the patterns nobody else noticed. These 4 pages are from a real one.</p>
+    <div class="pages">
+      <figure class="page"><img src="/landing/peek-01.jpg" alt="1 · What matters most (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">1 · What matters most</figcaption></figure>
+      <figure class="page"><img src="/landing/peek-02.jpg" alt="2 · The turn: one video split the account (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">2 · The turn: one video split the account</figcaption></figure>
+      <figure class="page"><img src="/landing/peek-03.jpg" alt="3 · The hook (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">3 · The hook</figcaption></figure>
+      <figure class="page"><img src="/landing/peek-04.jpg" alt="4 · Subtle pattern 1: a virtue plus mischief (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">4 · Subtle pattern 1: a virtue plus mischief</figcaption></figure>
+    </div>
+    <p class="swipe-hint">Swipe to see more →</p>
+    <p class="note">Every breakdown also covers the creator&rsquo;s best format in one line, how to apply it to your niche, the AI Script Button, and every Reel in a sortable table.</p>
+    %%CTA%%
   </div>
 </section>
 <section class="band flopped">
@@ -145,9 +154,22 @@ export const breakdownsHtml = `<div class="wrap topbar">
     <p class="label eyebrow">But I already tried that</p>
     <h2 class="big">Tried copying viral videos and they flopped?</h2>
     <div class="flop-copy">
-      <p class="big-line">That&rsquo;s because you copied the <em>WHAT</em> without the <em>WHY.</em></p>
-      <p class="pull">The <b>DO &rarr; WHY &rarr; HOW</b> method fixes that: see what the video does, understand why it worked, then work out how to make it yours. Creator Breakdowns does that for you every week, so you don&rsquo;t have to spend 12 hours analyzing videos and hunting for patterns.</p>
+      <p class="big-line">It&rsquo;s not your fault. You copied <em>ONE</em> video.</p>
+      <p class="one-video">One viral video can be luck. Good timing, a trend, a lucky push from the algorithm. When you copy it, you&rsquo;re guessing which part made it blow up. Most of the time you copy the wrong part, and it flops.</p>
+      <div class="flop-vs">
+        <div class="vs-card vs-no">
+          <p class="label">What most people do</p>
+          <ol><li>Find one viral video</li><li>Copy it</li><li>It flops</li><li>Wonder what went wrong</li></ol>
+        </div>
+        <div class="vs-card vs-yes">
+          <p class="label">What Creator Breakdowns does</p>
+          <ol><li>I go through <b>up to 100 Reels</b> from one creator</li><li>I find the pattern that goes viral <b>again and again</b></li><li>I explain <b>why</b> it works, in plain English</li><li>I show you <b>exactly how</b> to use it in your niche</li></ol>
+        </div>
+      </div>
+      <p class="big-line flop-end">Once can be luck. Over and over is a pattern. <em>That&rsquo;s the thing to copy.</em></p>
+      <p class="one-video flop-note">Doing this yourself takes 12+ hours a week. I do it for you, every week.</p>
     </div>
+    %%CTA%%
   </div>
 </section>
 <section class="band">
@@ -157,35 +179,16 @@ export const breakdownsHtml = `<div class="wrap topbar">
     <div class="notis">
       <div class="ni"><p class="n">This is NOT teaching you about branding.</p><p class="y">This IS teaching you how to take any viral format or concept that's working for someone else and make it go viral for you. That's how you get lots of attention for your brand.</p></div>
       <div class="ni"><p class="n">This is NOT a course teaching you how to write hooks and storytelling.</p><p class="y">This IS giving you the step by step process behind how to make each viral concept your own, and the underlying psychology of why it went viral.</p></div>
-      <div class="ni"><p class="n">This is NOT promising you money.</p><p class="y">This IS showing you exactly how I've been able to go viral 8 out of 11 times on a new account and grow 224k followers in 30 days.</p></div>
-      <div class="ni"><p class="n">This is NOT an “easy way out”.</p><p class="y">This DOES take some work, but it really works. I was stuck at a plateau for 6 months. Then I started doing this, and for the same 1 hour a day of effort I grew 224k followers in 30 days.</p></div>
+      <div class="ni"><p class="n">This is NOT promising you money.</p><p class="y">This IS showing you exactly how I've been able to go viral 8 out of 11 times on a new account and grow 302K followers in 30 days.</p></div>
+      <div class="ni"><p class="n">This is NOT an “easy way out”.</p><p class="y">This DOES take some work, but it really works. I was stuck at a plateau for 6 months. Then I started doing this, and for the same 1 hour a day of effort I grew 302K followers in 30 days.</p></div>
       <div class="ni"><p class="n">This is NOT about editing or gear.</p><p class="y">This IS strategy: what to post and why it works. Your phone is enough.</p></div>
       <div class="ni"><p class="n">This is NOT about brand deals or monetization.</p><p class="y">This IS about the part that comes before all of that: knowing what to post so people actually watch, share and follow.</p></div>
       <div class="ni"><p class="n">This is NOT 1:1 coaching.</p><p class="y">This IS a weekly breakdown you read on your own time, with the step by step to use it that night.</p></div>
     </div>
+    %%CTA%%
   </div>
 </section>
 
-<section class="band peek">
-  <div class="wrap">
-    <p class="label eyebrow">Peek inside</p>
-    <h2 class="big">This is what a breakdown looks like.</h2>
-    <p class="lead">Ten pages from the free breakdown. The numbers, the charts, and the subtle things the creator does that nobody else noticed. Every Reel it quotes links to the Reel.</p>
-    <div class="pages">
-      <figure class="page"><img src="/landing/peek-01.jpg" alt="1 · What matters most (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">1 · What matters most</figcaption></figure>
-      <figure class="page"><img src="/landing/peek-02.jpg" alt="2 · The turn: one video split the account (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">2 · The turn: one video split the account</figcaption></figure>
-      <figure class="page"><img src="/landing/peek-03.jpg" alt="3 · The hook (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">3 · The hook</figcaption></figure>
-      <figure class="page"><img src="/landing/peek-04.jpg" alt="4 · Subtle pattern 1: a virtue plus mischief (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">4 · Subtle pattern 1: a virtue plus mischief</figcaption></figure>
-      <figure class="page"><img src="/landing/peek-05.jpg" alt="5 · Subtle pattern 2: the job-title comparison (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">5 · Subtle pattern 2: the job-title comparison</figcaption></figure>
-      <figure class="page"><img src="/landing/peek-06.jpg" alt="6 · Subtle pattern 3: same trait, 32x the views (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">6 · Subtle pattern 3: same trait, 32x the views</figcaption></figure>
-      <figure class="page"><img src="/landing/peek-07.jpg" alt="7 · Where the views come from (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">7 · Where the views come from</figcaption></figure>
-      <figure class="page"><img src="/landing/peek-08.jpg" alt="8 · The core pattern (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">8 · The core pattern</figcaption></figure>
-      <figure class="page"><img src="/landing/peek-09.jpg" alt="9 · Share of Reels vs share of views (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">9 · Share of Reels vs share of views</figcaption></figure>
-      <figure class="page"><img src="/landing/peek-10.jpg" alt="10 · All 100 Reels, flop to 42.8x (page from a real breakdown)" width="1140" height="855" loading="lazy"><figcaption class="label">10 · All 100 Reels, flop to 42.8x</figcaption></figure>
-    </div>
-    <p class="note">Every breakdown also covers the creator&rsquo;s best format in one line, how to apply it to your niche, the AI Script Button, and every Reel in a sortable table.</p>
-  </div>
-</section>
 <section class="band fb">
   <div class="wrap">
     <p class="label eyebrow">From the free breakdown</p>
@@ -203,7 +206,9 @@ export const breakdownsHtml = `<div class="wrap topbar">
       <img src="/landing/fb-08.jpg" alt="DM: That freebie is cracked. Very very valuable." width="900" height="426" loading="lazy">
       <img src="/landing/fb-09.jpg" alt="DM: I just read through it, it's gold." width="900" height="229" loading="lazy">
     </div>
+    <p class="swipe-hint">Swipe to see more →</p>
     <p class="note">Real DMs. Names and photos hidden for privacy.</p>
+    %%CTA%%
   </div>
 </section>
 
@@ -214,18 +219,19 @@ export const breakdownsHtml = `<div class="wrap topbar">
     <div class="course">
       <figure class="shot"><img src="/landing/start.jpg" alt="Martin Wang's Instagram profile when he started: 35 posts, 44 followers" width="760" height="511"><figcaption class="tag label">35 posts in · 44 followers</figcaption></figure>
       <div class="copy">
-        <p>This is my account after my first 35 posts. By then I had already paid for two courses that cost me over $5,000 combined, and I still hadn't learned anything I could use.</p>
+        <p>This is my account after my first 35 posts. By then I had already paid for two courses that cost me over $5,000 combined, and I still hadn't learned anything I could use. I spent months studying hook theory while the algorithm was literally showing me what goes viral every day.</p>
         <p>Everything was <b>prerecorded</b>. Prerecorded means generic advice that won't stay up to date: just the fundamentals, the same ones you can find anywhere else for free.</p>
         <p>What actually worked was <b>breaking down other creators and watching their strategy in real time.</b> What's working for them right now is probably what's going to work for the next few months at least. I could take their strategy, study what was working, and study <b>why</b> they were doing what they were doing.</p>
-        <div class="pull">You don't need a course. Every creator's lessons are already in their content.</div>
+        <div class="pull">Courses teach you the theory of why videos go viral. Creator Breakdowns shows you exactly what's working right now, why it works, and how to make it yours.</div>
         <p>So that's what this is. I break down the creators, I explain why they're doing what they're doing, and you learn at the same time as you find out the best strategies from the best people in the industry.</p>
         <div class="receipts">
           <div><b>$5K+</b><small>on two courses. Nothing to show for it</small></div>
           <div><b>44</b><small>followers after 35 posts</small></div>
-          <div><b>392K</b><small>once I started breaking creators down</small></div>
+          <div><b>+302K</b><small>followers in 30 days once I started breaking creators down</small></div>
         </div>
       </div>
     </div>
+    %%CTA%%
   </div>
 </section>
 
@@ -234,7 +240,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
     <div class="wrap">
       <p class="label eyebrow">Okay but</p>
       <h2 class="omg-h">OMG this sounds SO good ✨ But how much is this going to cost?</h2>
-      <p class="lead" style="margin:-14px 0 26px">I want this to be accessible to everyone.</p>
+      <p class="lead" style="margin:-14px 0 26px">I spent over $5,000 on courses that didn&rsquo;t work. I want this to be accessible to everyone.</p>
       <p class="step label"></p>
       <div class="lines" aria-live="polite"></div>
     </div>
@@ -243,9 +249,9 @@ export const breakdownsHtml = `<div class="wrap topbar">
 </section><!--/open-->
 <!--open--><section class="bigmac">
   <div class="wrap">
-    <p class="lead">$19.99 a month for four breakdowns. Here's what that actually is.</p>
+    <p class="lead">$19.99 every 4 weeks for four breakdowns. Here's what that actually is.</p>
     <div class="grid">
-      <div class="tile"><b>1.5</b><span>Big Mac meals. That's the whole month.</span></div>
+      <div class="tile"><b>1.5</b><span>Big Mac meals. That's 4 whole weeks.</span></div>
       <div class="tile"><b>$5</b><span>per breakdown. Literally.</span></div>
       <div class="tile"><b>1 day</b><span>a week without Starbucks and you can afford this.</span></div>
     </div>
@@ -279,24 +285,30 @@ export const breakdownsHtml = `<div class="wrap topbar">
       </div>
       <div class="total"><span>Total value on annual</span><span>$642+</span></div>
       <div class="today">
-        <div><p class="label eyebrow">Founding price</p><p class="t" style="margin:8px 0 0">Today's price</p><p class="off">All of it for <em>$197 a year</em>. That&rsquo;s <em>$16.42 a month, 2 months free</em>, and every annual-only bonus is yours. Or $19.99 a month for the core and Bonuses 1 and 2.</p></div>
-        <p class="p" style="margin:0">$197<small>/year</small><span class="yr">$16.42/mo · or $19.99 monthly</span></p>
+        <div><p class="label eyebrow">Founding price</p><p class="t" style="margin:8px 0 0">Today's price</p><p class="off">All of it for <em>$197 a year</em>. That&rsquo;s <em>$3.79 a week, 24% off</em>, and every annual-only bonus is yours. Or $19.99 every 4 weeks for the core and Bonuses 1 and 2.</p></div>
+        <p class="p" style="margin:0">$197<small>/year</small><span class="yr">$3.79 a week · or $19.99 every 4 weeks</span></p>
       </div><!--/open-->
       <!--closed--><div class="today">
-        <div><p class="label eyebrow">Next launch</p><p class="t" style="margin:8px 0 0">Doors are closed</p><p class="off">When doors open again it's <em>$26.99 a month</em> or <em>$267 a year</em>. The waitlist hears first.</p></div>
-        <p class="p" style="margin:0">$26.99<small>/month</small><span class="yr">or $267/year</span></p>
+        <div><p class="label eyebrow">Next launch</p><p class="t" style="margin:8px 0 0">Doors are closed</p><p class="off">When doors open again it's <em>$26.99 every 4 weeks</em> or <em>$267 a year</em>. The waitlist hears first.</p></div>
+        <p class="p" style="margin:0">$26.99<small> every 4 weeks</small><span class="yr">or $267/year</span></p>
       </div><!--/closed-->
     </div>
     <!--closed--><a class="pill label solid" href="#waitlist" data-scroll style="margin-top:30px"><span class="sq"></span><span>Join the waitlist</span><span aria-hidden="true">→</span></a><!--/closed-->
     <!--open--><div class="doors wide" role="note"><span class="label">Doors close</span><b>Sun Dec 13 · 11:59pm ET</b><span class="sub">After that, nobody can join until the next launch. And I don't know when that is yet lol.</span></div>
-    <div class="plans">
+    <div class="plans" id="plans">
       <div class="plan best">
         <span class="best-tag label">Best deal</span>
         <p class="label">Annual</p>
-        <p class="price">$197<small>/year</small></p>
-        <p class="permo">That&rsquo;s $16.42/mo · 2 months free</p>
+        <p class="price">$197<small> every 52 weeks</small></p>
+        <p class="permo">That&rsquo;s $3.79 a week · save 24%</p>
         <p class="lock">$197 locked forever. $267 after Sunday.</p>
-        <p class="bonus">Includes every annual-only bonus: the Hook Vault, the Trial Reels Playbook and the Script Pack.</p>
+        <p class="plan-for">For when you&rsquo;re committed to 1 full year of learning and growth.</p>
+        <ul class="incl">
+          <li>Everything in monthly</li>
+          <li>Bonus 3: The Hook Vault</li>
+          <li>Bonus 4: The Trial Reels Playbook</li>
+          <li>Bonus 5: The Script Pack</li>
+        </ul>
         %%REVIEW_CARD%%
         <p class="newyear"><b>Start 2027 with a system.</b> It took me a full year of showing up, most of it stuck at 44 followers, before my account finally took off. The best gift you can give yourself is a year of turning what's working into your own Reels. One year, one price, one year of consistency.</p>
         %%PLAN_ANNUAL%%
@@ -305,11 +317,22 @@ export const breakdownsHtml = `<div class="wrap topbar">
       </div>
       <div class="plan">
         <p class="label">Monthly</p>
-        <p class="price">$19.99<small>/month</small></p>
-        <p class="was">$26.99/month next launch</p>
+        <p class="price">$19.99<small> every 4 weeks</small></p>
+        <p class="permo">About $5 a week · a new breakdown every week</p>
+        <p class="was">$26.99 every 4 weeks next launch</p>
         <p class="lock">Founding price, locked for life</p>
-        <p class="bonus">Cancel anytime from your account page. Bonuses 1 and 2 included. Bonuses 3, 4 and 5 are annual only.</p>
+        <p class="plan-for">The best place to start if you&rsquo;re iffy and just want to try it out.</p>
+        <ul class="incl">
+          <li>A new creator breakdown every week</li>
+          <li>The AI Script Button</li>
+          <li>The full library, tagged by difficulty and format</li>
+          <li>Bonus 1: The Founding Library</li>
+          <li>Bonus 2: Your First Viral Reel in 7 Days</li>
+          <li class="no">Bonuses 3, 4 and 5 are annual only</li>
+        </ul>
+        <p class="bonus">Cancel anytime from your account page.</p>
         %%PLAN_MONTHLY%%
+        <div class="mini-guar"><span class="seal-s">30</span><p><b>I-Gotchu Guarantee.</b> Read 4 breakdowns. Don&rsquo;t like it? Full refund within 30 days.</p></div>
       </div>
     </div><!--/open-->
     <div class="guar">
@@ -334,7 +357,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
       <div><b data-u="m">0</b><small>minutes</small></div>
       <div><b data-u="s">0</b><small>seconds</small></div>
     </div>
-    <p class="after">Whoever joins before then keeps $19.99 a month or $197 a year for as long as they stay a member. The next launch will be $26.99 a month or $267 a year.</p>
+    <p class="after">Whoever joins before then keeps $19.99 every 4 weeks or $197 a year for as long as they stay a member. The next launch will be $26.99 every 4 weeks or $267 a year.</p>
   </div>
 </section><!--/open-->
 <!--closed--><section class="deadline" id="waitlist">
@@ -376,6 +399,7 @@ export const breakdownsHtml = `<div class="wrap topbar">
         </ul>
       </div>
     </div>
+    %%CTA%%
   </div>
 </section>
 
@@ -383,36 +407,29 @@ export const breakdownsHtml = `<div class="wrap topbar">
   <div class="wrap">
     <h2 class="big" style="margin-top:0">Questions</h2>
     <div class="faq">
-      <details><summary><span>Does it work in my niche?</span><i>+</i></summary><p>Yes. The patterns aren&rsquo;t about the topic, they&rsquo;re about structure: the hook, the format, the order, and why people stop and share. That&rsquo;s why I pick creators from different niches on purpose. My biggest growth came from patterns I found in niches nothing like mine.</p></details>
-      <details><summary><span>Can I do this faceless?</span><i>+</i></summary><p>Yes. Plenty of the patterns are on-screen text, voiceover or B-roll, and the library is tagged by format so you can filter for the ones you can actually film. Some breakdowns will lean on face-to-camera, and the step by step shows you what to keep when you swap it for your own style.</p></details>
-      <details><summary><span>I&rsquo;m under 1K. Is this for me?</span><i>+</i></summary><p>Yes, most people who&rsquo;ve read the free breakdown are. Small accounts can go viral because Reels are shown to non-followers first. Start with Your First Viral Reel in 7 Days: it walks you from one breakdown to your first Reel.</p></details>
-      <details><summary><span>I&rsquo;ve tried copying viral videos before and they flopped.</span><i>+</i></summary><p>Same, honestly. Copying the surface (the words, the music) almost never works. Every breakdown shows you why a video worked, so you can make your own version. And real talk: not every video will hit, even mine don&rsquo;t. The point is to stack the odds so more of them do. If it&rsquo;s not for you, the I-Gotchu Guarantee gives you 30 days to get every cent back.</p></details>
-      <details><summary><span>How much time does it take each week?</span><i>+</i></summary><p>About 30 minutes to read a breakdown, then one night to write and film your version. Start with the &ldquo;Do this first&rdquo; summary if you&rsquo;re short on time.</p></details>
+      <details open><summary><span>What is Creator Breakdowns?</span><i>+</i></summary><p>Simplest way I can say it: courses teach you the <em>theory</em> of why videos go viral. Creator Breakdowns tells you exactly what&rsquo;s working <b>right now</b>, why it works, and how to make it yours.</p><p>Breaking down ONE viral video doesn&rsquo;t work. It might be luck, and you copy the wrong thing. So every week I break down up to 100 Reels from one creator and find the pattern that keeps showing up, so there&rsquo;s no way it&rsquo;s a coincidence. That&rsquo;s the pattern to copy.</p><p>I gave the method out for free, but most people have a life lol and can&rsquo;t spend 12 hours per creator. So I do it for you. Every week you get an in-depth breakdown that tells you EXACTLY what to post, why it&rsquo;s working right now, and how to make it work in your niche.</p></details>
+      <details><summary><span>Does it work in my niche?</span><i>+</i></summary><p>Yes. The patterns aren&rsquo;t about the topic, they&rsquo;re about structure: the hook, the format, the order, and why people stop and share. That&rsquo;s why I pick creators from different niches on purpose. My biggest growth came from patterns I found in niches nothing like mine. And it&rsquo;s not just Instagram: the same patterns carry to TikTok and Shorts.</p></details>
+      <details><summary><span>I&rsquo;m under 1K. Is this for me?</span><i>+</i></summary><p>Yes, most people who&rsquo;ve read the free breakdown are. Small accounts can go viral because Reels are shown to non-followers first. Lukas went from about 2,000 views a video to over 800K, then did it again with 1.1M. Start with Your First Viral Reel in 7 Days: it walks you from one breakdown to your first Reel.</p></details>
+      <details><summary><span>I&rsquo;ve tried copying viral videos before and they flopped.</span><i>+</i></summary><p>Same, honestly. That&rsquo;s usually because you copied ONE video, and one video can be luck. Copying the surface (the words, the music) almost never works either. Every breakdown finds the pattern that shows up over and over, and shows you why it works, so you can make your own version. Not every video will hit, even mine don&rsquo;t. The point is to stack the odds so more of them do.</p></details>
+      <details><summary><span>I don&rsquo;t have much time. How long does it take?</span><i>+</i></summary><p>About 10 minutes for the &ldquo;Do this first&rdquo; summary at the top, which takes you straight to the step by step. 20 to 30 minutes if you read the whole breakdown. Then one night to write and film your version.</p></details>
+      <details><summary><span>Can I do this faceless?</span><i>+</i></summary><p>Yes. Plenty of the patterns are on-screen text, voiceover or B-roll, and the library is tagged by format so you can filter for the ones you can actually film.</p></details>
       <details><summary><span>Will this help me make money or get brand deals?</span><i>+</i></summary><p>Not directly, and I won&rsquo;t pretend it does. This is about getting seen: more views, more shares, more followers. Money and brand deals come after attention, and this is how you get the attention.</p></details>
-      <details><summary><span>Who is this for?</span><i>+</i></summary><p>Creators building a personal brand on Instagram. Mostly beginners and intermediates, plus advanced creators with 100K+ followers who want fresh patterns to test.</p></details>
-      <details><summary><span>How long does a breakdown take to read?</span><i>+</i></summary><p>About 30 minutes, including the step by step at the end.</p></details>
-      <details><summary><span>Which creators do you break down?</span><i>+</i></summary><p>A different niche, style and strategy every week, on purpose. Fitness one week, finance the next, then comedy, then a niche you've never heard of. The best strategies usually come from outside your own corner, and I pick creators whose Reels are outperforming their own average so the pattern is real. Members vote on the Creator of the Month.</p></details>
-      <details><summary><span>Does the AI write my scripts?</span><i>+</i></summary><p>No, on purpose. You come up with the idea and the rough points, because you know yourself and your audience better than any AI. The AI Script Button helps you make them stronger: sharper hooks, tighter wording, line notes, all based on that creator's best scripts.</p></details>
-      <details><summary><span>What's in Your First Viral Reel in 7 Days?</span><i>+</i></summary><p>A short training that takes one breakdown and turns it into a Reel start to finish, a 7-day checklist, the Spot It Yourself guide, and the Viral Idea Scorecard. Every launch buyer gets it, monthly or annual.</p></details>
-      <details><summary><span>What do annual members get?</span><i>+</i></summary><p>The Hook Vault (50 proven hooks matched to each format, each with its views and outlier score), The Trial Reels Playbook (how I 10x my best videos&rsquo; performance without doing any extra recording) and The Script Pack (10 fill-in scripts built from the formats that keep winning). All three are annual only and go away when doors close.</p></details>
-      <details><summary><span>Do I get a say in who gets broken down?</span><i>+</i></summary><p>Yes. Members vote on a Creator of the Month, and that creator gets broken down at the end of the month.</p></details>
-      <details><summary><span>Is it just Instagram?</span><i>+</i></summary><p>The data comes from Instagram Reels. The hook, topic and format patterns carry to TikTok and Shorts.</p></details>
-      <details><summary><span>Can I cancel?</span><i>+</i></summary><p>Anytime, from your account page. No emails, no calls. You keep access until the end of the period you paid for.</p></details>
-      <details><summary><span>Is there a guarantee?</span><i>+</i></summary><p>Yes, the I-Gotchu Guarantee. Read 4 breakdowns and try it. If for any reason you don't like it, ask for a refund within 30 days and we'll handle it for you, on monthly or annual.</p></details>
-      <!--open--><details><summary><span>Does the founding price really stay the same?</span><i>+</i></summary><p>Yes. Join before doors close and you pay $19.99 a month or $197 a year for as long as you stay a member, even when the next launch is priced higher.</p></details><!--/open-->
+      <details><summary><span>Monthly or annual? Can I switch later?</span><i>+</i></summary><p>Start with whatever fits right now. Monthly gets you the main thing: a new breakdown every week, the full library and the AI Script Button. Annual adds the bonuses on top and works out cheaper per week.</p><p>You can upgrade from monthly to annual anytime from your account page, and you get credit for the part you already paid for. Upgrade before doors close Sunday and you still lock in $197 a year. After that, annual is $267.</p></details>
+      <details><summary><span>What if I don&rsquo;t like it?</span><i>+</i></summary><p>You&rsquo;re covered by the I-Gotchu Guarantee. Read 4 breakdowns and try it. If for any reason you don&rsquo;t like it, ask for a refund within 30 days and we&rsquo;ll handle it, monthly or annual. You can also cancel anytime from your account page. No emails, no calls.</p></details>
       <!--closed--><details><summary><span>When do doors open again?</span><i>+</i></summary><p>There's no date yet. Join the waitlist and you'll hear first.</p></details><!--/closed-->
     </div>
+    %%CTA%%
   </div>
 </section>
 
 <section class="cta-final">
   <div class="wrap">
     <!--open--><div class="doors wide" role="note"><span class="label">Doors close</span><b>Sun Dec 13 · 11:59pm ET</b><span class="sub">After that, nobody can join until the next launch. And I don't know when that is yet lol.</span></div>
-    <h2 class="big" style="margin-top:34px">Four breakdowns a month. $5 each.</h2>
+    <h2 class="big" style="margin-top:34px">One breakdown a week. $5 each.</h2>
     <p class="lead">A fresh strategy from a different niche every week. Lock in the founding price before doors close.</p>
     <a class="pill label solid" href="#pricing" data-scroll style="margin-top:30px"><span class="sq"></span><span>Join now</span><span aria-hidden="true">→</span></a><!--/open-->
     <!--closed--><p class="label eyebrow">Doors are closed</p>
-    <h2 class="big">Four breakdowns a month.</h2>
+    <h2 class="big">One breakdown a week.</h2>
     <p class="lead">A fresh strategy from a different niche every week. Join the waitlist and you'll hear first when doors open again.</p>
     <a class="pill label solid" href="#waitlist" data-scroll style="margin-top:30px"><span class="sq"></span><span>Join the waitlist</span><span aria-hidden="true">→</span></a><!--/closed-->
   </div>

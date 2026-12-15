@@ -4,6 +4,8 @@ import { getViewer } from "@/lib/members";
 import { createAdminClient } from "@/lib/supabase/server";
 import { validShareKey } from "@/lib/share";
 import { offer } from "@/lib/offer";
+import { isLive } from "@/lib/schedule";
+import { FRAME_SANDBOX, withFrameStore } from "@/lib/frame-store";
 
 // Serves a breakdown's HTML for the iframe on /library/[slug].
 // The sandbox header gives it its own throwaway origin, so the report's
@@ -14,23 +16,24 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
 
   const { data: breakdown } = await createAdminClient()
     .from("breakdowns")
-    .select("html, title, published, is_free")
+    .select("html, title, published, is_free, published_at")
     .eq("slug", slug)
     .maybeSingle();
   if (!breakdown) return new NextResponse("Not found", { status: 404 });
 
   const viewer = await getViewer();
   const shared = validShareKey(slug, request.nextUrl.searchParams.get("k"));
+  const live = isLive(breakdown);
   const allowed =
     shared ||
-    viewer?.isAdmin || (breakdown.published && (breakdown.is_free || viewer?.hasAccess));
+    viewer?.isAdmin || (live && (breakdown.is_free || viewer?.hasAccess));
   if (!allowed) return new NextResponse("Members only", { status: 403 });
-  const publicCopy = breakdown.published && breakdown.is_free && !request.nextUrl.search;
+  const publicCopy = live && breakdown.is_free && !request.nextUrl.search;
 
-  return new NextResponse(withEndSignal(wrap(breakdown.html, breakdown.title)), {
+  return new NextResponse(withFrameStore(withEndSignal(wrap(breakdown.html, breakdown.title))), {
     headers: {
       "content-type": "text/html; charset=utf-8",
-      "content-security-policy": "sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox",
+      "content-security-policy": FRAME_SANDBOX,
       // Free published breakdowns are the same for everyone, so Vercel's CDN keeps a copy and the
       // big file (embedded images) isn't re-sent from the server on every read. Re-uploads show within ~10 minutes.
       "cache-control": publicCopy ? "public, max-age=0, s-maxage=600, stale-while-revalidate=86400" : "private, no-store",

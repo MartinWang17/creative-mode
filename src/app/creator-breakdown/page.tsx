@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import LandingFx from "@/components/LandingFx";
 import { planButtonHtml } from "@/components/PlanButton";
 import { breakdownsHtml } from "@/content/breakdowns-html";
+import { breakdownsHtmlV2 } from "@/content/breakdowns-html-v2";
 import { cartClosed, offer } from "@/lib/offer";
 import { getSettings, reelReviewsLeft, REEL_REVIEWS, videoEmbedUrl } from "@/lib/settings";
 import { getViewer } from "@/lib/members";
@@ -27,41 +28,50 @@ const WL_NOTES: Record<string, string> = {
   error: "Something went wrong. Try again in a minute.",
 };
 
+// Phones only: a slim Join bar pinned to the bottom once the hero is scrolled away (hidden again at the plans).
+const STICKY_JOIN = `<!--open--><div class="mjoin" id="mjoin" aria-hidden="true"><span><b>Doors close Sunday</b><small>30-day guarantee</small></span><a class="pill label solid" href="#pricing" data-scroll><span>Join now</span><span aria-hidden="true">→</span></a></div><!--/open-->`;
+const MID_CTA = `<div class="mid-cta"><!--open--><a class="pill label solid" href="#pricing" data-scroll><span class="sq"></span><span>Join now</span><span aria-hidden="true">→</span></a><small>Founding price ends Sunday · 30-day I-Gotchu Guarantee</small><!--/open--><!--closed--><a class="pill label solid" href="#waitlist" data-scroll><span class="sq"></span><span>Join the waitlist</span><span aria-hidden="true">→</span></a><!--/closed--></div>`;
+
 // The page carries both versions of the launch copy; <!--open--> parts show until doors close,
 // <!--closed--> parts (waitlist) after.
 export default async function CreatorBreakdownPage({
   searchParams,
 }: {
-  searchParams: Promise<{ waitlist?: string }>;
+  searchParams: Promise<{ waitlist?: string; v?: string }>;
 }) {
-  const { waitlist } = await searchParams;
+  const { waitlist, v } = await searchParams;
   const closed = cartClosed();
   const isAdmin = !!(await getViewer())?.isAdmin;
   const settings = await getSettings();
   const note = waitlist && WL_NOTES[waitlist] ? `<p class="wl-note">${WL_NOTES[waitlist]}</p>` : "";
   const left = settings.reelReviewBonus ? await reelReviewsLeft() : 0;
   const review = settings.reelReviewBonus && left > 0;
-  const gone = settings.reelReviewBonus && left === 0;
   const pct = Math.round((left / REEL_REVIEWS) * 100);
+  // Martin (Dec 9): bar and real "x of 100 left" count are back, card copy is his line. Set to false to hide them again.
+  // The bonus copy disappears by itself once all 100 are claimed.
+  const SHOW_REVIEW_BAR = true;
   const reviewCard = review
-    ? `<div class="review"><p><b>First ${REEL_REVIEWS} annual members</b> get a Reel reviewed by me, delivered before January 1, 2027.</p><div class="left"><div class="bar" role="img" aria-label="${left} of ${REEL_REVIEWS} Reel reviews left"><i style="width:${pct}%"></i></div><span><b>${left}</b> of ${REEL_REVIEWS} left</span></div></div>`
-    : gone
-      ? `<p class="review gone">All ${REEL_REVIEWS} Reel reviews have been claimed.</p>`
-      : "";
-  const html = breakdownsHtml
+    ? `<div class="review"><p><b>100 more Reel reviews as a bonus 👀</b></p>${SHOW_REVIEW_BAR ? `<div class="left"><div class="bar" role="img" aria-label="${left} of ${REEL_REVIEWS} Reel reviews left"><i style="width:${pct}%"></i></div><span><b>${left}</b> of ${REEL_REVIEWS} left</span></div>` : ""}</div>`
+    : ""; // Once all 100 are claimed the card just disappears (Martin, Dec 12: a "claimed" note would put people off annual).
+  // The shorter page (v2) is the main page since Dec 11 (Martin). ?v=1 shows the old one.
+  // Kenzo's and Andrew's results show for everyone (Martin, Dec 11: both are OK with it).
+  const old = v === "1";
+  const html = ((old ? breakdownsHtml : breakdownsHtmlV2) + STICKY_JOIN)
+    // A Join button after most sections (Martin, Dec 8), so a buyer never has to scroll to find one.
+    .replaceAll("%%CTA%%", MID_CTA)
     .replace(closed ? /<!--open-->[\s\S]*?<!--\/open-->/g : /<!--closed-->[\s\S]*?<!--\/closed-->/g, "")
     .replace("%%PLAN_ANNUAL%%", planButtonHtml("annual", true, isAdmin))
     .replace("%%PLAN_MONTHLY%%", planButtonHtml("monthly", false, isAdmin))
     .replace("%%WL_NOTE%%", note)
     .replace(
       "%%REVIEW_ROW%%",
-      review ? `<div class="row hot"><span><b>First 100 annual members</b><small>A Reel of yours, reviewed by me before January 1, 2027</small></span><span>${left} left</span></div>` : "",
+      review ? `<div class="row hot"><span><b>First 100 annual members</b><small>A Reel of yours, reviewed by me before January 1, 2027</small></span>${SHOW_REVIEW_BAR ? `<span>${left} left</span>` : ""}</div>` : "",
     )
     .replace("%%REVIEW_CARD%%", reviewCard)
     .replace("%%PROOF%%", proofHtml(settings.proofQuotes, isAdmin))
     .replace("%%VIDEO%%", videoHtml(settings.salesVideoUrl, isAdmin));
   return (
-    <div className="cm">
+    <div className={old ? "cm" : "cm v2"}>
       <div dangerouslySetInnerHTML={{ __html: html }} />
       <LandingFx deadline={closed ? undefined : offer.cartCloses} />
     </div>

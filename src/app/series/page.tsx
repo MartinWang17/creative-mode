@@ -53,6 +53,9 @@ export default async function SeriesPage({ searchParams }: { searchParams: Promi
         <Link className="home" href="/">
           <span className="c">CREATIVE</span> <span className="m">MODE</span>
         </Link>
+        <Link className="login label" href="/login">
+          Log in
+        </Link>
       </div>
       {preview && (
         <div className="wrap">
@@ -62,7 +65,7 @@ export default async function SeriesPage({ searchParams }: { searchParams: Promi
       {doorsOpen(now) && (
         <div className="wrap">
           <a className="sr-doors" href="/creator-breakdown">
-            <b>Doors are open until Sunday, Dec 13.</b> <span>See Creator Breakdowns →</span>
+            <b>Doors are open until Sunday, Dec 13 at 11:59pm ET.</b> <span>Join Creator Breakdowns →</span>
           </a>
         </div>
       )}
@@ -77,7 +80,7 @@ export default async function SeriesPage({ searchParams }: { searchParams: Promi
         <div className="wrap">
           <p className="label eyebrow">Free series · {offer.series.length} episodes</p>
           <h1>
-            How I grew <em>224k followers in 30 days</em> after plateauing for 6 months.
+            How I grew <em>302K followers in 30 days</em>.
           </h1>
           <p className="lead">
             {started

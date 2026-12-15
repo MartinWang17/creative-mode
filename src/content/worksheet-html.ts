@@ -75,6 +75,7 @@ export const WORKSHEET_HTML = "<div class=\"wrap\">\n" +
   "    <div class=\"ex\">\n" +
   "      <p><i>FITNESS</i><span>\"Lower back hurts? Do these. Knees hurt? Do these.\"</span></p>\n" +
   "      <p><i>COOKING</i><span>\"10 minutes? Make this. 30 minutes? Make this.\"</span></p>\n" +
+  "      <p><i>FASHION</i><span>\"Wear these shoes if your outfit is casual, these if it's formal, these if it's streetwear.\"</span></p>\n" +
   "    </div>\n" +
   "  </section>\n" +
   "\n" +
