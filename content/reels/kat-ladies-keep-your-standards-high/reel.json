@@ -21,45 +21,46 @@
   "structure": "Storytelling",
   "format": "Talking head",
   "cover": "cover.jpg",
-  "frames": [
+  "video": "video.mp4",
+  "moments": [
     {
       "t": "0:00",
-      "img": "01.jpg",
+      "at": 0,
       "note": "She calls out who it's for and gives the lesson in the first 2 seconds. The story after is the proof.",
       "said": "Ladies, keep your standards high.",
       "onScreen": "ladies keep your standards high"
     },
     {
       "t": "0:02",
-      "img": "02.jpg",
+      "at": 2,
       "note": "'I just' makes it feel like it happened 5 minutes ago. Fresh stories feel more real.",
       "said": "I just ran into my little brother and his girlfriend at the mall",
       "onScreen": "I just ran into my little brother"
     },
     {
       "t": "0:07",
-      "img": "03.jpg",
+      "at": 7,
       "note": "She quotes him word for word. Real quotes are way more convincing than 'he's so sweet'.",
       "said": "and he goes and hands them to his girlfriend and says, 'Here, I thought this would be cute for you to try on.'",
       "onScreen": "and he goes and hands them to his girlfriend"
     },
     {
       "t": "0:11",
-      "img": "04.jpg",
+      "at": 11,
       "note": "She acts out her own reaction. The viewer gets to react with her.",
       "said": "Is he finding clothes for you to try on?",
       "onScreen": "is he finding clothes for you to try on"
     },
     {
       "t": "0:17",
-      "img": "05.jpg",
+      "at": 17,
       "note": "She points out what most guys would do, so the good behavior stands out even more.",
       "said": "So not only is he not frustrated at her for shopping and taking forever,",
       "onScreen": "So not only is he not frustrated at her for shopping"
     },
     {
       "t": "0:22",
-      "img": "06.jpg",
+      "at": 22,
       "note": "She ends on the same line she started with. Short, and it loops, so people watch it 2 or 3 times.",
       "said": "he's helping her find outfits. Keep your standards high.",
       "onScreen": "he's helping her find outfits"

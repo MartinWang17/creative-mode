@@ -21,52 +21,53 @@
   "structure": "Naming a type",
   "format": "Talking head",
   "cover": "cover.jpg",
-  "frames": [
+  "video": "video.mp4",
+  "moments": [
     {
       "t": "0:01",
-      "img": "01.jpg",
+      "at": 1,
       "note": "The whole idea is in the first line: a rare type of person who is both X and Y. The 2 traits are also written at the top of the screen.",
       "said": "There's a rare breed of person out there who is both empathetic and a strong pattern recognizer.",
       "onScreen": "Empath & Pattern Recognition"
     },
     {
       "t": "0:05",
-      "img": "02.jpg",
+      "at": 5,
       "note": "He gives the type a 'superpower' right away. Now people want to know if they're one of them.",
       "said": "And these people are usually always right when somebody is shady.",
       "onScreen": "Empath & Pattern Recognition"
     },
     {
       "t": "0:08",
-      "img": "03.jpg",
+      "at": 8,
       "note": "A quick series name. People who like it know there's more, so they follow.",
       "said": "Welcome to interesting people for curious humans.",
       "onScreen": "INTERESTING PEOPLE / For Curious Humans"
     },
     {
       "t": "0:16",
-      "img": "04.jpg",
+      "at": 16,
       "note": "A very specific detail ('six months before anybody else') makes the type feel real, like he's describing someone you know.",
       "said": "knows that somebody is fishy six months before anybody else does.",
       "onScreen": "fishy,"
     },
     {
       "t": "0:30",
-      "img": "05.jpg",
+      "at": 30,
       "note": "He explains why it's rare. People who see themselves in it feel understood (and a little special).",
       "said": "that crossover between empathy and pattern recognition is a sort of intelligence that just the majority of us don't have.",
       "onScreen": "empathy"
     },
     {
       "t": "0:54",
-      "img": "06.jpg",
+      "at": 54,
       "note": "He asks you to send it to someone. That's the main reason this kind of video spreads.",
       "said": "If you know somebody like this, send this video to them. Let them know how rare they are.",
       "onScreen": "before"
     },
     {
       "t": "1:01",
-      "img": "07.jpg",
+      "at": 61,
       "note": "He ends by welcoming the people who are the type. That's a follow without saying 'follow'.",
       "said": "And if this is you, welcome. I think you just found your people.",
       "onScreen": "love,"

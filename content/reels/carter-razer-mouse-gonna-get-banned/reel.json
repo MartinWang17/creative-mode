@@ -21,45 +21,46 @@
   "structure": "Hot take",
   "format": "Talking head",
   "cover": "cover.jpg",
-  "frames": [
+  "video": "video.mp4",
+  "moments": [
     {
       "t": "0:00",
-      "img": "01.jpg",
+      "at": 0,
       "note": "He talks straight to the brand, super close to the camera. It feels like you walked in on him calling them out.",
       "said": "Razer, you know this mouse is gonna get banned, right?",
       "onScreen": "RAZER YOU KNOW"
     },
     {
       "t": "0:03",
-      "img": "02.jpg",
+      "at": 3,
       "note": "A strong opinion in the first 3 seconds. Gamers instantly have an opinion back, so they stay to argue.",
       "said": "It's 100% cheating.",
       "onScreen": "IT'S 100% CHEATING"
     },
     {
       "t": "0:05",
-      "img": "03.jpg",
+      "at": 5,
       "note": "He shows a clean photo of the product at the top of the screen. You know exactly what he's talking about.",
       "said": "It's called the Basilisk V4.",
       "onScreen": "BASILISK V4"
     },
     {
       "t": "0:09",
-      "img": "04.jpg",
+      "at": 9,
       "note": "He shows the feature working in a real game. Seeing it is way more convincing than hearing about it.",
       "said": "you press the button, and it instantly looks behind you.",
       "onScreen": "YOU PRESS THE"
     },
     {
       "t": "0:16",
-      "img": "05.jpg",
+      "at": 16,
       "note": "He gives the brand's side too. That makes the video feel fair, which makes people trust him.",
       "said": "Razer says it's for people that play on low sensitivity",
       "onScreen": "RAZER SAYS IT'S"
     },
     {
       "t": "0:30",
-      "img": "06.jpg",
+      "at": 30,
       "note": "He ends with a question people want to answer. Comments push the video out to more people.",
       "said": "Maybe I'm tripping though. Let me know in the comments. Does this seem a little unfair?",
       "onScreen": "LET ME KNOW"
