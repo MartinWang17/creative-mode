@@ -10,13 +10,35 @@ export type Settings = {
   salesVideoUrl: string; // YouTube or Vimeo link for the video at the top of the sales page
   seriesEpisodes: SeriesEpisode[]; // /series: per episode, an optional title override and the video link
   whatsNew: WhatsNew; // Note to members at the top of the Library. Empty text hides it.
+  topRated: string[] | null; // Slugs of the "Top rated" breakdowns in the Library, in order. null = never picked (use the defaults).
 };
+
+// Until Martin picks in Admin, "Top rated" is these creators, in this order (matched on handle or slug).
+export const DEFAULT_TOP_RATED = ["nategaffney", "lanaisaa", "haileyvanrenen"];
+// false = only admins see the Top rated row in the Library.
+export const TOP_RATED_OPEN_TO_MEMBERS = false;
+export const TOP_RATED_MAX = 3;
+
+// The top rated breakdowns out of the ones that are live, in Martin's order.
+export function pickTopRated<T extends { slug: string; creator_handle: string | null }>(rows: T[], picked: string[] | null): T[] {
+  const clean = (v: string | null) => (v ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const out: T[] = [];
+  for (const want of picked ?? DEFAULT_TOP_RATED) {
+    const w = clean(want);
+    const hit = picked
+      ? rows.find((r) => r.slug === want)
+      : rows.find((r) => clean(r.creator_handle) === w || clean(r.slug) === w) ??
+        rows.find((r) => clean(r.slug).includes(w.slice(0, 6)) || clean(r.creator_handle).includes(w.slice(0, 6)));
+    if (hit && !out.includes(hit)) out.push(hit);
+  }
+  return out.slice(0, TOP_RATED_MAX);
+}
 
 export type WhatsNew = { text: string; date: string };
 
 export type SeriesEpisode = { title: string; video: string };
 
-const DEFAULTS: Settings = { reelReviewBonus: true, proofQuotes: [], salesVideoUrl: "", seriesEpisodes: [], whatsNew: { text: "", date: "" } };
+const DEFAULTS: Settings = { reelReviewBonus: true, proofQuotes: [], salesVideoUrl: "", seriesEpisodes: [], whatsNew: { text: "", date: "" }, topRated: null };
 
 export async function getSettings(): Promise<Settings> {
   if (!hasSupabase()) return DEFAULTS;
@@ -34,6 +56,9 @@ export async function getSettings(): Promise<Settings> {
         }))
       : [],
     whatsNew: readWhatsNew(map.get("whats_new")),
+    topRated: Array.isArray(map.get("top_rated"))
+      ? (map.get("top_rated") as unknown[]).filter((v): v is string => typeof v === "string")
+      : null,
   };
 }
 
@@ -43,7 +68,7 @@ function readWhatsNew(v: unknown): WhatsNew {
 }
 
 export async function setSetting(
-  key: "reel_review_bonus" | "proof_quotes" | "sales_video_url" | "series_episodes" | "whats_new",
+  key: "reel_review_bonus" | "proof_quotes" | "sales_video_url" | "series_episodes" | "whats_new" | "top_rated",
   value: unknown,
 ) {
   const { error } = await createAdminClient()
