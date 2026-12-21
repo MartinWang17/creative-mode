@@ -7,7 +7,7 @@ import { DIFFICULTIES, SIZES } from "@/lib/tags";
 import { foundingUpgrade, joinHref, offer } from "@/lib/offer";
 import LibraryGrid from "@/components/LibraryGrid";
 import { isLive } from "@/lib/schedule";
-import { getSettings, pickTopRated } from "@/lib/settings";
+import { getSettings, pickTopRated, TOP_RATED_OPEN_TO_MEMBERS } from "@/lib/settings";
 import { addMyInstagram } from "@/app/instagram-actions";
 
 export const dynamic = "force-dynamic";
@@ -128,7 +128,8 @@ export default async function LibraryPage({
   const whatsNew = viewer?.hasAccess ? settings.whatsNew : { text: "", date: "" };
   // "Top rated" row (Admin > Top rated). Hidden while a filter is on, so filtered results stay a plain list.
   const filtering = !!(picked || pickedSize || pickedLevel);
-  const topRated = filtering ? [] : pickTopRated(rows, settings.topRated);
+  // Admin-only preview for now. Set TOP_RATED_OPEN_TO_MEMBERS to true in settings.ts to show members.
+  const topRated = filtering || !(TOP_RATED_OPEN_TO_MEMBERS || viewer?.isAdmin) ? [] : pickTopRated(rows, settings.topRated);
 
   return (
     <Shell viewer={viewer}>

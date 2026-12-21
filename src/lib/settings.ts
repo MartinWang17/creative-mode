@@ -15,6 +15,8 @@ export type Settings = {
 
 // Until Martin picks in Admin, "Top rated" is these creators, in this order (matched on handle or slug).
 export const DEFAULT_TOP_RATED = ["nategaffney", "lanaisaa", "haileyvanrenen"];
+// false = only admins see the Top rated row in the Library.
+export const TOP_RATED_OPEN_TO_MEMBERS = false;
 export const TOP_RATED_MAX = 3;
 
 // The top rated breakdowns out of the ones that are live, in Martin's order.
