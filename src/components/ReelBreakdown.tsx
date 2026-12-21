@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import type { Reel } from "@/lib/reels";
 import { outlierLabel, shortDate, shortViews } from "@/lib/reel-format";
+import ReelAiButton from "@/components/ReelAiButton";
 
 const LANE_NAMES: Record<string, string> = { visual: "Visual", verbal: "Verbal", product: "Product" };
 
@@ -179,6 +180,8 @@ export default function ReelBreakdown({ reel }: { reel: Reel }) {
             <summary className="label cursor-pointer text-xs text-chalk/80">Show the full transcript</summary>
             <p className="mt-4 whitespace-pre-line text-sm text-chalk/80">{reel.transcript}</p>
           </details>
+
+          <ReelAiButton reel={reel} />
 
           <p className="mt-10 text-xs text-chalk/55">
             Creative Mode is not affiliated with @{reel.creator}. We study public Reels to learn why they worked.{" "}
