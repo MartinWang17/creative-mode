@@ -6,7 +6,6 @@
   "outlier": 24.3,
   "seconds": 131,
   "title": "POV: you're single, child-free and live alone. This is your Friday night",
-  "hit": "A label stack in the first line tells exactly who this is for, then cozy timestamped clips show the life they secretly want.",
   "lanes": [
     "visual"
   ],
@@ -75,9 +74,10 @@
     "She showed small cozy details: candle, snow, pizza, pajamas, a fancy glass, dessert, a journal."
   ],
   "why": [
-    "The label stack works because people in that exact situation feel seen, and people who aren't are curious if it's sad or happy.",
-    "The labels sound a bit sad, but the video is calm and happy. That surprise is what got people commenting.",
-    "Timestamps make it feel like a story with an ending, so people stay for 2 minutes."
+    "The first line stacks 4 labels people might judge her for (single, child-free, no friends, lives alone). Her 19 videos with a label stack like this brought in 72% of all her views.",
+    "'No friends' is the big one. Every one of her 14 videos that passed 2x her usual views had 'no friends' or 'friendless' in the hook.",
+    "The labels make you expect a sad video, then she shows a cozy, happy night. That flip is what makes people stay and comment.",
+    "It's silent, with a time on every clip. Her last silent video like this did about 10x her usual views, and the talking vlog she posted the next day did about 1x. After she switched to talking, her usual views fell from about 1.8M to about 180K."
   ],
   "how": {
     "template": "POV: you're a [label], [label], [label] [person] who [situation], so this is how you spend your [time].",
