@@ -1,0 +1,120 @@
+{
+  "creator": "jackkgriffith",
+  "url": "https://www.instagram.com/reel/DY7jc7CRZmp/",
+  "posted": "2026-05-29",
+  "views": 14131166,
+  "outlier": 13.6,
+  "seconds": 57,
+  "title": "If you lost your memory, who would you trust?",
+  "hit": "A question you can't scroll past without answering in your head, over calm mountain footage that keeps you watching while you think.",
+  "lanes": [
+    "verbal",
+    "visual"
+  ],
+  "niches": [
+    "Self-improvement",
+    "Relationships / Dating",
+    "Travel",
+    "Faith",
+    "Parenting",
+    "Books / Reading"
+  ],
+  "structure": "Big question",
+  "format": "Voiceover",
+  "cover": "cover.jpg",
+  "frames": [
+    {
+      "t": "0:01",
+      "img": "01.jpg",
+      "note": "He opens with a 'what if' that's impossible to scroll past. Your brain starts answering it before you decide to keep watching.",
+      "said": "If you lost your memory,",
+      "onScreen": "if you lost your memory"
+    },
+    {
+      "t": "0:02",
+      "img": "02.jpg",
+      "note": "The words curve along the mountain ridge. It's a small edit, but it makes the first frame look like art instead of a talking video.",
+      "said": "who would you trust to tell you who you are?",
+      "onScreen": "who would you trust to tell you who you are?"
+    },
+    {
+      "t": "0:07",
+      "img": "03.jpg",
+      "note": "He narrows the question twice. Each 'not this, but this' makes you think harder about your answer.",
+      "said": "Not who would show up, not who would claim you, but who would you trust to give you an honest picture of yourself?",
+      "onScreen": "trust"
+    },
+    {
+      "t": "0:17",
+      "img": "04.jpg",
+      "note": "The footage is slow and calm (hiking, lakes, sunsets). It doesn't fight the words for attention, it gives you room to think.",
+      "said": "the actual you, your values, your heart, the way you treat people when nobody's watching."
+    },
+    {
+      "t": "0:25",
+      "img": "05.jpg",
+      "note": "A turn halfway through: 'here's the scary part'. Just when you've got your answer, he makes you doubt it.",
+      "said": "And here's the scary part. Some of us would struggle to name that person.",
+      "onScreen": "person"
+    },
+    {
+      "t": "0:44",
+      "img": "06.jpg",
+      "note": "He ends with something you can do, so it feels useful and not just deep.",
+      "said": "So be someone worth describing honestly.",
+      "onScreen": "the"
+    },
+    {
+      "t": "0:53",
+      "img": "07.jpg",
+      "note": "It loops back to the same shot of him lying in the grass. That makes people rewatch without noticing.",
+      "said": "Be consistent enough that people closest to you all tell the same story"
+    }
+  ],
+  "transcript": "If you lost your memory, who would you trust to tell you who you are? Not who would show up, not who would claim you, but who would you trust to give you an honest picture of yourself? Because that person has to know the real you, not the virgin you perform at work or post online, the actual you, your values, your heart, the way you treat people when nobody's watching. And here's the scary part. Some of us would struggle to name that person. Because we've been so many different versions of ourselves for so many different people that nobody actually has the full picture. And maybe even scarier, would you like the person they described? Because the way people would fill in your stories says everything about the life you've actually been living, not the one you think you've been living, the real one. So be someone worth describing honestly. Be consistent enough that people closest to you all tell the same story, because that's who you actually [static",
+  "do": [
+    "He opened with one big 'what if' question about your own life.",
+    "He made the question sharper with 'not who would show up, not who would claim you, but...'.",
+    "He put the voice over slow, pretty outdoor footage with one word on screen at a time.",
+    "He ended on a simple thing to do: be someone worth describing honestly."
+  ],
+  "why": [
+    "A question like this is a little test. People stay because they want to know if their answer is 'right', and they comment their answer.",
+    "One word on screen at a time keeps your eyes busy, so you keep reading even though nothing is really happening in the video.",
+    "He never talks about himself. It's 100% about the person watching, which is why it got shared so much (people send it to the person they thought of)."
+  ],
+  "how": {
+    "template": "If [something drastic happened to you], who would [do the thing that shows who really matters]?",
+    "steps": [
+      "Think of a 'what if' that makes people picture their own life (losing your memory, your phone, your job, your voice).",
+      "Ask who or what they'd turn to. Then narrow it twice with 'not X, not Y, but Z'.",
+      "Add a 'here's the scary part' turn in the middle that makes them doubt their first answer.",
+      "End with one thing to do about it.",
+      "Film or use calm footage from your niche (a workout at sunrise, a quiet kitchen, a bookshelf) and put one word on screen at a time."
+    ],
+    "examples": [
+      {
+        "niche": "Relationships / Dating",
+        "line": "If your phone died for a week, who would actually come looking for you?"
+      },
+      {
+        "niche": "Parenting",
+        "line": "If your kids described you to their own kids one day, what would they say first?"
+      },
+      {
+        "niche": "Books / Reading",
+        "line": "If you could only keep 3 books for the rest of your life, which ones would still be on the shelf, and what does that say about you?"
+      },
+      {
+        "niche": "Faith",
+        "line": "If nobody could see you pray, would you still pray the same way?"
+      }
+    ]
+  },
+  "littleThings": [
+    "The video is square, not full phone size. That alone makes it look different from everything else in the feed.",
+    "The color is warm and a bit faded, like a film camera. It makes the whole thing feel calm and serious.",
+    "He doesn't show his face talking at all. Faceless creators can copy this one exactly.",
+    "The caption is just 'who?'. That makes people answer in the comments."
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "creator": "bitterbuilds",
+  "url": "https://www.instagram.com/reel/DbR5ERaMjev/",
+  "posted": "2026-07-27",
+  "views": 18844082,
+  "outlier": 160.8,
+  "seconds": 82,
+  "title": "Learning a random topic, then explaining it in 1 minute",
+  "hit": "A mini challenge with a timer on screen, so you stay to see if he pulls it off, and you learn something along the way.",
+  "lanes": [
+    "verbal",
+    "visual"
+  ],
+  "niches": [
+    "Psychology",
+    "Students",
+    "Self-improvement",
+    "Books / Reading",
+    "Cooking / Baking",
+    "Fitness"
+  ],
+  "structure": "Challenge",
+  "format": "Talking head",
+  "cover": "cover.jpg",
+  "frames": [
+    {
+      "t": "0:00",
+      "img": "01.jpg",
+      "note": "The challenge is on screen from frame 1. You know the rules before he even talks.",
+      "onScreen": "Speaking for 1 min on random topic"
+    },
+    {
+      "t": "0:03",
+      "img": "02.jpg",
+      "note": "He admits he has no idea what the topic means. Now you want to see if he can actually do it.",
+      "said": "Okay, I have no clue what that means.",
+      "onScreen": "The fundamental attribution error"
+    },
+    {
+      "t": "0:08",
+      "img": "03.jpg",
+      "note": "Clear rules make it feel like a real game, not just a guy talking.",
+      "onScreen": "RULES: NO AI / Must use only google scholar / Handwritten notes"
+    },
+    {
+      "t": "0:14",
+      "img": "04.jpg",
+      "note": "A fast research montage with dramatic music. It's short, so it builds hype without slowing things down.",
+      "onScreen": "Then 1 min presentation"
+    },
+    {
+      "t": "0:17",
+      "img": "05.jpg",
+      "note": "The timer is right in the middle of the screen. A countdown is one of the strongest reasons to keep watching.",
+      "said": "Starting timer, now.",
+      "onScreen": "1:00"
+    },
+    {
+      "t": "0:34",
+      "img": "06.jpg",
+      "note": "He counts his own 'uh's and 'like's on screen. That's a tiny second game, and people watch for the slip-ups.",
+      "said": "So if like someone trips over a pothole in front of you, we're much more likely to say they're clumsy",
+      "onScreen": "Uh count: 1 / Like count: 1"
+    },
+    {
+      "t": "1:19",
+      "img": "07.jpg",
+      "note": "He finishes right as the timer hits zero. The win at the end is the payoff, and you learned a psychology idea in a minute.",
+      "said": "We are much more likely to reach our potential when we realize that not every error is completely our fault.",
+      "onScreen": "0:00"
+    }
+  ],
+  "transcript": "(keyboard clicking) Okay, I have no clue what that means. (dramatic music) Starting timer, now. Okay, so the fundamental attribution error is basically this concept that we way over attribute someone's personality and the role of their decision-making and we wait under attribute the circumstances that they find themselves in. So if like someone trips over a pothole in front of you, we're much more likely to say they're clumsy than to consider the role that the pothole had to play in that scenario. Despite the fact that study after study, psychologists prove that our situations that we find ourselves in is the biggest predictor of how we're going to act. So I think realizing that we make this fundamental attribution error quite often in our daily lives, it does a couple of things. A, it allows us to have more empathy for others. When we attribute their actions not to who they are, but to the situations they find themselves in, we can be kinder with each other. I also think it allows us to be kinder with ourselves. We are much more likely to reach our potential when we realize that not every error is completely our fault.",
+  "do": [
+    "He set up a challenge: learn a random topic, then speak about it for 1 minute.",
+    "He said he had no clue what the topic meant, and showed the rules on screen.",
+    "He did a quick research montage, then talked with a 1-minute timer in the frame.",
+    "He counted his own filler words ('uh', 'like') on screen while he talked."
+  ],
+  "why": [
+    "A challenge with a timer is a built-in reason to stay until the end. You want to know if he makes it.",
+    "Starting with 'I have no clue what that means' makes him the underdog. People root for underdogs.",
+    "Underneath the game it's a real lesson, so people feel smart for watching and save or share it."
+  ],
+  "how": {
+    "template": "I have [time limit] to [learn or make something hard] with these rules: [rule], [rule], [rule].",
+    "steps": [
+      "Pick a challenge in your niche that has a clear finish line (a time, a number, a result).",
+      "Add 2-3 rules on screen to make it harder and more fun.",
+      "Admit something at the start that makes you the underdog ('I've never done this').",
+      "Keep a timer or counter on screen the whole time.",
+      "Make sure the viewer learns one real thing by the end, even if you fail."
+    ],
+    "examples": [
+      {
+        "niche": "Books / Reading",
+        "line": "I have 1 hour to read a book I've never heard of, then I'll sell it to you in 60 seconds. No summaries allowed."
+      },
+      {
+        "niche": "Cooking / Baking",
+        "line": "I have 10 minutes to cook a dinner with only what's in my fridge right now. No grocery store."
+      },
+      {
+        "niche": "Fitness",
+        "line": "I have 1 minute to explain the perfect squat, and I can't use the words 'knees' or 'back'."
+      },
+      {
+        "niche": "Students",
+        "line": "I have 30 minutes to learn a whole chapter of biology, then I'll teach it to you in 1 minute."
+      }
+    ]
+  },
+  "littleThings": [
+    "He films over his shoulder at a big desk with 2 screens. The setup looks like a 'mission'.",
+    "The timer is a real website on a laptop facing the camera, not an edited graphic.",
+    "The topics come from a random generator, so the series never runs out of ideas.",
+    "His cheeks are a bit red and he talks fast. It looks like real pressure, and that's the fun part."
+  ]
+}

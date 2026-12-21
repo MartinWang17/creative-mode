@@ -1,0 +1,120 @@
+{
+  "creator": "nategaffney",
+  "url": "https://www.instagram.com/reel/DccOgRZBmhB/",
+  "posted": "2026-08-24",
+  "views": 6078449,
+  "outlier": 42.8,
+  "seconds": 65,
+  "title": "The rare person who is both empathetic and a pattern recognizer",
+  "hit": "He named a rare type of person made of 2 traits, so viewers either saw themselves in it or sent it to the person they thought of.",
+  "lanes": [
+    "verbal"
+  ],
+  "niches": [
+    "Psychology",
+    "Relationships / Dating",
+    "Self-improvement",
+    "Fitness",
+    "Books / Reading",
+    "Business / Money"
+  ],
+  "structure": "Naming a type",
+  "format": "Talking head",
+  "cover": "cover.jpg",
+  "frames": [
+    {
+      "t": "0:01",
+      "img": "01.jpg",
+      "note": "The whole idea is in the first line: a rare type of person who is both X and Y. The 2 traits are also written at the top of the screen.",
+      "said": "There's a rare breed of person out there who is both empathetic and a strong pattern recognizer.",
+      "onScreen": "Empath & Pattern Recognition"
+    },
+    {
+      "t": "0:05",
+      "img": "02.jpg",
+      "note": "He gives the type a 'superpower' right away. Now people want to know if they're one of them.",
+      "said": "And these people are usually always right when somebody is shady.",
+      "onScreen": "Empath & Pattern Recognition"
+    },
+    {
+      "t": "0:08",
+      "img": "03.jpg",
+      "note": "A quick series name. People who like it know there's more, so they follow.",
+      "said": "Welcome to interesting people for curious humans.",
+      "onScreen": "INTERESTING PEOPLE / For Curious Humans"
+    },
+    {
+      "t": "0:16",
+      "img": "04.jpg",
+      "note": "A very specific detail ('six months before anybody else') makes the type feel real, like he's describing someone you know.",
+      "said": "knows that somebody is fishy six months before anybody else does.",
+      "onScreen": "fishy,"
+    },
+    {
+      "t": "0:30",
+      "img": "05.jpg",
+      "note": "He explains why it's rare. People who see themselves in it feel understood (and a little special).",
+      "said": "that crossover between empathy and pattern recognition is a sort of intelligence that just the majority of us don't have.",
+      "onScreen": "empathy"
+    },
+    {
+      "t": "0:54",
+      "img": "06.jpg",
+      "note": "He asks you to send it to someone. That's the main reason this kind of video spreads.",
+      "said": "If you know somebody like this, send this video to them. Let them know how rare they are.",
+      "onScreen": "before"
+    },
+    {
+      "t": "1:01",
+      "img": "07.jpg",
+      "note": "He ends by welcoming the people who are the type. That's a follow without saying 'follow'.",
+      "said": "And if this is you, welcome. I think you just found your people.",
+      "onScreen": "love,"
+    }
+  ],
+  "transcript": "There's a rare breed of person out there who is both empathetic and a strong pattern recognizer. And these people are usually always right when somebody is shady. Welcome to interesting people for curious humans. If you like thinking about thinking or talking about why people are the way that they are, this series is for you. The person who was both empathetic and has strong pattern recognition knows that somebody is fishy six months before anybody else does. They pick up on the smallest things, the subtleties that all of us tend to look over. And I think what makes this person so rare is that that crossover between empathy and pattern recognition is a sort of intelligence that just the majority of us don't have. You can be empathetic and understand what's going on around you and feel people's emotions. But to have their pattern recognition makes sense of the emotion and then they can take that information and make a sound decision. These people have an extremely strong detector. They're connecting dots that we don't even see. And I think over time these people just become so intensely intelligent and soon they're recognizing patterns that never existed before. These people are in a league of their own. If you know somebody like this, send this video to them. Let them know how rare they are. And if this is you, welcome. I think you just found your people. Big love. And I'll",
+  "do": [
+    "He named 'a rare breed of person who is both [trait A] and [trait B]'.",
+    "He gave the type a superpower and one very specific detail.",
+    "He explained why the mix of both traits is rare.",
+    "He ended with 'send this to them' and 'if this is you, welcome'."
+  ],
+  "why": [
+    "A named type works like a mirror. People watch to check if it's them, and 'it's me' feels good.",
+    "Two traits that don't usually go together makes it feel rare, and rare feels special. One trait alone would feel generic.",
+    "'Send this to them' gives people a reason to share it, and sharing is what pushed this to millions."
+  ],
+  "how": {
+    "template": "There's a rare type of person who is both [trait A] and [trait B], and they usually [superpower].",
+    "steps": [
+      "List traits people in your niche are proud of. Pick 2 that rarely go together.",
+      "Give the type one superpower and one very specific detail ('they know someone is fishy 6 months early').",
+      "Explain in 2-3 lines why having both is rare.",
+      "End with 'if you know someone like this, send it to them' and 'if this is you, welcome'."
+    ],
+    "examples": [
+      {
+        "niche": "Fitness",
+        "line": "There's a rare type of gym person who is both super strong and super flexible, and they never seem to get hurt."
+      },
+      {
+        "niche": "Books / Reading",
+        "line": "There's a rare type of reader who reads both fantasy and self-help, and they always give the best advice."
+      },
+      {
+        "niche": "Business / Money",
+        "line": "There's a rare type of person who is both a saver and a big spender on experiences, and they always seem happy with their money."
+      },
+      {
+        "niche": "Relationships / Dating",
+        "line": "There's a rare type of partner who is both really independent and really affectionate, and people never want to let them go."
+      }
+    ]
+  },
+  "littleThings": [
+    "The 2 traits stay pinned at the top of the screen, so anyone joining late knows exactly what it's about.",
+    "He films outside with trees behind him and a low angle. It feels like a chat on a walk, not a lecture.",
+    "The captions are one small word at a time in the middle of the screen, which keeps your eyes there.",
+    "He signs off with 'Big love'. A small, warm habit people start to recognize."
+  ]
+}

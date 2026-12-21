@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Wordmark from "@/components/Wordmark";
 import { offer } from "@/lib/offer";
+import { canSeeReels } from "@/lib/reels-access";
 
 // Header + footer used by every member page.
 export default function Shell({
@@ -34,6 +35,11 @@ export default function Shell({
           )}
           {pending ? null : viewer ? (
             <>
+              {canSeeReels(viewer) && (
+                <Link href="/reels" className="hover:text-chalk">
+                  Reels
+                </Link>
+              )}
               {viewer.isAdmin && (
                 <Link href="/admin" className="hover:text-chalk">
                   Admin

@@ -1,0 +1,114 @@
+{
+  "creator": "jadesprake",
+  "url": "https://www.instagram.com/reel/DYqgg7NN2YF/",
+  "posted": "2026-05-23",
+  "views": 1986419,
+  "outlier": 101.6,
+  "seconds": 66,
+  "title": "Not proud of it, but woman enough to say it",
+  "hit": "A small, funny confession that flips what people expect from her, told like she's spilling a secret to a friend.",
+  "lanes": [
+    "verbal"
+  ],
+  "niches": [
+    "Tech",
+    "Business / Money",
+    "Lifestyle",
+    "Fitness",
+    "Books / Reading",
+    "Gaming"
+  ],
+  "structure": "Storytelling",
+  "format": "Talking head",
+  "cover": "cover.jpg",
+  "frames": [
+    {
+      "t": "0:00",
+      "img": "01.jpg",
+      "note": "A confession hook. 'Not proud of it' tells you a slightly embarrassing secret is coming, and nobody scrolls past a secret.",
+      "said": "Not proud of it? Woman enough to say it?",
+      "onScreen": "not proud of it / women enough to say it"
+    },
+    {
+      "t": "0:08",
+      "img": "02.jpg",
+      "note": "She sets the scene fast: a cafe, her laptop, minding her own business. You can picture it right away.",
+      "said": "When I'm out in public in a cafe working on my computer minding my own business",
+      "onScreen": "cafe"
+    },
+    {
+      "t": "0:14",
+      "img": "03.jpg",
+      "note": "The twist starts: a guy sits near her. Now there's a little bit of drama.",
+      "said": "and I notice that like a young man sits next to me",
+      "onScreen": "young"
+    },
+    {
+      "t": "0:28",
+      "img": "04.jpg",
+      "note": "She acts out switching screens with her hands. Hand gestures do the job of B-roll when you only have one shot.",
+      "said": "Whatever I'm working on I will stop. and I will start working on whatever current project I have going in Claude code",
+      "onScreen": "will"
+    },
+    {
+      "t": "0:50",
+      "img": "05.jpg",
+      "note": "She names what people expect from a girl like her, so the surprise lands harder.",
+      "said": "me doing like a little graphic design work that's what you'd expect",
+      "onScreen": "like"
+    },
+    {
+      "t": "0:58",
+      "img": "06.jpg",
+      "note": "The payoff. The 'surprising person in a surprising world' moment is why people commented and shared.",
+      "said": "Get repository, superbase, terminal, and cloud code open all back to back, boom.",
+      "onScreen": "Superbase"
+    }
+  ],
+  "transcript": "Not proud of it? Woman enough to say it? When I'm out in public in a cafe working on my computer minding my own business and I notice that like a young man sits next to me is around me somewhere in my vicinity of the cafe. Maybe he's in his 20s you can usually tell. Whatever I'm working on I will stop. and I will start working on whatever current project I have going in Claude code or like tinkering in my terminal or like in my git repository just so they know that I know ball like I always have like to-do list items to do inside of that stuff so it's not like fake work but I'm like you know like me doing like a little graphic design work that's what you'd expect but But when you look at my screen and it's like, \"Get repository, superbase, terminal, and cloud code open all back to back,\" boom. Surprise! Like, you maybe wouldn't expect that from me.",
+  "do": [
+    "She opened with a confession line: 'not proud of it, woman enough to say it'.",
+    "She told a tiny, very specific story (a cafe, a young guy sits nearby, she switches to her coding screen).",
+    "She named what people would expect from her before showing the opposite.",
+    "She filmed one simple shot at her desk and used her hands to act it out."
+  ],
+  "why": [
+    "Confessions feel honest and a bit risky, and that makes people curious enough to stay.",
+    "It flips what people expect (a girl in a cafe is 'supposed' to be doing graphic design, not coding). Surprise makes people share.",
+    "It's relatable even if you don't code. Everyone has a little thing they do to look cool in public."
+  ],
+  "how": {
+    "template": "Not proud of it, but [person] enough to say it: when [situation], I [small funny thing I do so people know I'm not what they expect].",
+    "steps": [
+      "Write down what people usually expect from someone like you in your niche.",
+      "Think of a small, real habit that proves them wrong (and is a little embarrassing).",
+      "Set the scene in 1-2 lines: where you are, who shows up.",
+      "Say what they'd expect, then show what you actually do.",
+      "Film one shot and act it out with your hands and face."
+    ],
+    "examples": [
+      {
+        "niche": "Fitness",
+        "line": "Not proud of it, but man enough to say it: when a big guy starts warming up next to me, I quietly add 10 pounds to the bar."
+      },
+      {
+        "niche": "Books / Reading",
+        "line": "Not proud of it, but reader enough to say it: when someone sits next to me on the train, I switch to the hardest-looking book in my bag."
+      },
+      {
+        "niche": "Gaming",
+        "line": "Not proud of it, but gamer enough to say it: when my little cousin watches me play, I turn the difficulty all the way up."
+      },
+      {
+        "niche": "Lifestyle",
+        "line": "Not proud of it, but mom enough to say it: when another mom is at the playground, I suddenly pull out the organic snacks."
+      }
+    ]
+  },
+  "littleThings": [
+    "The camera sits low on the desk behind a pink keyboard, so the keyboard frames the bottom of every shot.",
+    "She wears lots of rings and moves her hands a ton. Your eyes always have something to follow.",
+    "The text on screen is tiny and lowercase. It doesn't look like an ad, it looks like a friend's video.",
+    "She says 'boom, surprise!' at the end, which is the exact line people repeat in the comments."
+  ]
+}

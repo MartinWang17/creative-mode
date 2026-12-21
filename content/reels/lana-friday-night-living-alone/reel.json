@@ -1,0 +1,115 @@
+{
+  "creator": "lanaisaa",
+  "url": "https://www.instagram.com/reel/DTmSm_iDAYM/",
+  "posted": "2026-01-17",
+  "views": 8716705,
+  "outlier": 24.3,
+  "seconds": 131,
+  "title": "POV: you're single, child-free and live alone. This is your Friday night",
+  "hit": "A label stack in the first line tells exactly who this is for, then cozy timestamped clips show the life they secretly want.",
+  "lanes": [
+    "visual"
+  ],
+  "niches": [
+    "Lifestyle",
+    "Home / Interior",
+    "Cooking / Baking",
+    "Books / Reading",
+    "Fitness",
+    "Travel"
+  ],
+  "structure": "Day in the life",
+  "format": "Visual",
+  "cover": "cover.jpg",
+  "frames": [
+    {
+      "t": "0:02",
+      "img": "01.jpg",
+      "note": "The hook is a stack of labels (child-free, single, no friends, lives alone). Each one makes the right people say 'that's me'.",
+      "onScreen": "pov you're a childfree and single girl that has no friends and lives alone so this is how you spend your friday night"
+    },
+    {
+      "t": "0:06",
+      "img": "02.jpg",
+      "note": "Every clip has a timestamp. It turns a normal evening into a story you want to follow to the end.",
+      "onScreen": "5:44 PM arrive home to a silent and clean apartment"
+    },
+    {
+      "t": "0:22",
+      "img": "03.jpg",
+      "note": "Simple, cozy moments that feel calm. This is the 'life I want' part, not the 'look how cool I am' part.",
+      "onScreen": "5:55 PM start preparing dinner, friday is pizza night in this household"
+    },
+    {
+      "t": "0:44",
+      "img": "04.jpg",
+      "note": "A candle and snow outside the window. The small details are the whole point of this kind of video.",
+      "onScreen": "6:19 PM set the vibe for a cozy snowy night in"
+    },
+    {
+      "t": "1:11",
+      "img": "05.jpg",
+      "note": "A funny little line keeps it from feeling too perfect.",
+      "onScreen": "6:41 PM crispy diet coke with lime in a wine glass because we're fancy"
+    },
+    {
+      "t": "1:29",
+      "img": "06.jpg",
+      "note": "This line quietly answers the 'no friends' hook. She's not sad, she's happy. That flip is why people commented so much.",
+      "onScreen": "8:37 PM clean my kitchen while facetiming my mom for the 4th time today"
+    },
+    {
+      "t": "2:05",
+      "img": "07.jpg",
+      "note": "It ends on dessert and a journal. Cozy ending, then it loops.",
+      "said": "Bye! Love you!",
+      "onScreen": "9:24 PM enjoy my sweet treat, relax and journal"
+    }
+  ],
+  "transcript": "Bye! Love you!",
+  "do": [
+    "She opened with a POV that stacks 4 labels: child-free, single, no friends, lives alone.",
+    "She filmed her real Friday night as short clips, each with a timestamp and one line of text.",
+    "She didn't talk to the camera at all, only music and text.",
+    "She showed small cozy details: candle, snow, pizza, pajamas, a fancy glass, dessert, a journal."
+  ],
+  "why": [
+    "The label stack works because people in that exact situation feel seen, and people who aren't are curious if it's sad or happy.",
+    "The labels sound a bit sad, but the video is calm and happy. That surprise is what got people commenting.",
+    "Timestamps make it feel like a story with an ending, so people stay for 2 minutes."
+  ],
+  "how": {
+    "template": "POV: you're a [label], [label], [label] [person] who [situation], so this is how you spend your [time].",
+    "steps": [
+      "Write 3-4 labels that describe you (or your viewer). At least one should sound a little sad or 'weird' to outsiders.",
+      "Film a real evening, morning or weekend in short clips.",
+      "Put a timestamp and one short line on every clip.",
+      "Add at least one funny line so it doesn't feel too perfect.",
+      "End on the coziest moment of the day."
+    ],
+    "examples": [
+      {
+        "niche": "Books / Reading",
+        "line": "POV: you're a 26 year old introvert with no plans and a library card, so this is how you spend your Saturday."
+      },
+      {
+        "niche": "Fitness",
+        "line": "POV: you're a single, 5am gym girl who meal preps on Sundays, so this is how you spend your Friday night."
+      },
+      {
+        "niche": "Home / Interior",
+        "line": "POV: you're a first-time homeowner with no furniture budget, so this is how you decorate your living room."
+      },
+      {
+        "niche": "Travel",
+        "line": "POV: you're a solo traveler with no itinerary and 2 days in Rome, so this is how you spend them."
+      }
+    ]
+  },
+  "littleThings": [
+    "Her pajamas match the season (gingerbread print in winter). It makes it feel like a cozy movie.",
+    "The diet coke in a wine glass is a tiny joke that people tag their friends on.",
+    "The text is small and centered, with a little emoji at the end of most lines.",
+    "She doesn't say a single word until 'Bye! Love you!' to her mom at the end."
+  ]
+}
