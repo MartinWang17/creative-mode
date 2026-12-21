@@ -7,7 +7,7 @@ import { DIFFICULTIES, SIZES } from "@/lib/tags";
 import { foundingUpgrade, joinHref, offer } from "@/lib/offer";
 import LibraryGrid from "@/components/LibraryGrid";
 import { isLive } from "@/lib/schedule";
-import { getSettings } from "@/lib/settings";
+import { getSettings, pickTopRated } from "@/lib/settings";
 import { addMyInstagram } from "@/app/instagram-actions";
 
 export const dynamic = "force-dynamic";
@@ -124,7 +124,11 @@ export default async function LibraryPage({
   }
 
   // Martin's note to members (Admin > What's new). Members only.
-  const whatsNew = viewer?.hasAccess ? (await getSettings()).whatsNew : { text: "", date: "" };
+  const settings = await getSettings();
+  const whatsNew = viewer?.hasAccess ? settings.whatsNew : { text: "", date: "" };
+  // "Top rated" row (Admin > Top rated). Hidden while a filter is on, so filtered results stay a plain list.
+  const filtering = !!(picked || pickedSize || pickedLevel);
+  const topRated = filtering ? [] : pickTopRated(rows, settings.topRated);
 
   return (
     <Shell viewer={viewer}>
@@ -252,6 +256,7 @@ export default async function LibraryPage({
       )}
       <LibraryGrid
         rows={shown}
+        topRated={topRated}
         hasAccess={!!viewer?.hasAccess}
         empty={picked || pickedSize || pickedLevel ? "No breakdowns match that yet." : "No breakdowns published yet."}
       />

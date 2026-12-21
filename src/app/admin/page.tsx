@@ -15,7 +15,7 @@ import { createAdminClient } from "@/lib/supabase/server";
 import { SIZES } from "@/lib/tags";
 import { offer } from "@/lib/offer";
 import { easternToIso, isLive, isScheduled } from "@/lib/schedule";
-import { getSettings, setSetting, videoEmbedUrl } from "@/lib/settings";
+import { getSettings, pickTopRated, setSetting, videoEmbedUrl } from "@/lib/settings";
 import { REQUESTS_SLUG } from "@/lib/feedback";
 import { deleteResource, toggleResource } from "./resources/actions";
 import { markReelReview } from "./reel-reviews/actions";
@@ -277,6 +277,15 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     const text = String(formData.get("text") ?? "").trim().slice(0, 1200);
     const error = await setSetting("whats_new", { text, date: text ? new Date().toISOString() : "" });
     redirect("/admin?" + (error ? "news=missing" : "news=ok") + "#whats-new");
+  }
+
+  // The three "Top rated" breakdowns in the Library, in the order picked (1st, 2nd, 3rd).
+  async function saveTopRated(formData: FormData) {
+    "use server";
+    await requireAdmin();
+    const slugs = ["top1", "top2", "top3"].map((k) => String(formData.get(k) ?? "")).filter(Boolean);
+    const error = await setSetting("top_rated", [...new Set(slugs)]);
+    redirect("/admin?" + (error ? "news=missing" : "news=top") + "#top-rated");
   }
 
   async function sandboxToFree(formData: FormData) {
@@ -600,7 +609,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         </ul>
       </Section>
 
-      <Section id="whats-new" title="What's new (note to members)" open={!!newsStatus}>
+      <Section id="whats-new" title="What's new (note to members)" open={!!newsStatus && newsStatus !== "top"}>
         <p className="mt-2 text-sm text-chalk/70">
           Shows in a box at the top of the Library for members, with today&apos;s date. Use it for things like &quot;New
           breakdown is up&quot; or &quot;Next one drops Sunday&quot;. Links you paste become clickable. Save it empty to hide the box.
@@ -619,6 +628,36 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             className="w-full border-2 border-oak bg-bedrock p-3 text-sm text-chalk"
           />
           <button className="label mt-2 border-2 border-birch px-4 py-2 text-sm text-birch hover:bg-forest">Save note</button>
+        </form>
+      </Section>
+
+      <Section id="top-rated" title="Top rated (Library)" open={newsStatus === "top"}>
+        <p className="mt-2 text-sm text-chalk/70">
+          The three breakdowns shown as &quot;Top rated&quot; in the Library, right under the newest one. Pick &quot;None&quot; on all three to hide the row.
+        </p>
+        {newsStatus === "top" && <p className="mt-3 text-birch">Saved.</p>}
+        <form action={saveTopRated} className="mt-3 grid gap-3 sm:max-w-md">
+          {[0, 1, 2].map((n) => (
+            <label key={n} className="label text-xs text-chalk/72">
+              {["First", "Second", "Third"][n]}
+              <select
+                name={`top${n + 1}`}
+                defaultValue={pickTopRated(((breakdowns ?? []) as Row[]).filter((b) => isLive(b)), settings.topRated)[n]?.slug ?? ""}
+                className="mt-1 block w-full border-2 border-oak bg-bedrock p-2 font-sans text-sm normal-case tracking-normal text-chalk"
+              >
+                <option value="">None</option>
+                {((breakdowns ?? []) as Row[])
+                  .filter((b) => isLive(b))
+                  .map((b) => (
+                    <option key={b.slug} value={b.slug}>
+                      {b.creator_handle ? `@${b.creator_handle} · ` : ""}
+                      {b.title}
+                    </option>
+                  ))}
+              </select>
+            </label>
+          ))}
+          <button className="label mt-1 w-fit border-2 border-birch px-4 py-2 text-sm text-birch hover:bg-forest">Save top rated</button>
         </form>
       </Section>
 
