@@ -22,49 +22,50 @@
   "structure": "Challenge",
   "format": "Talking head",
   "cover": "cover.jpg",
-  "frames": [
+  "video": "video.mp4",
+  "moments": [
     {
       "t": "0:00",
-      "img": "01.jpg",
+      "at": 0,
       "note": "The challenge is on screen from frame 1. You know the rules before he even talks.",
       "onScreen": "Speaking for 1 min on random topic"
     },
     {
       "t": "0:03",
-      "img": "02.jpg",
+      "at": 3,
       "note": "He admits he has no idea what the topic means. Now you want to see if he can actually do it.",
       "said": "Okay, I have no clue what that means.",
       "onScreen": "The fundamental attribution error"
     },
     {
       "t": "0:08",
-      "img": "03.jpg",
+      "at": 8,
       "note": "Clear rules make it feel like a real game, not just a guy talking.",
       "onScreen": "RULES: NO AI / Must use only google scholar / Handwritten notes"
     },
     {
       "t": "0:14",
-      "img": "04.jpg",
+      "at": 14,
       "note": "A fast research montage with dramatic music. It's short, so it builds hype without slowing things down.",
       "onScreen": "Then 1 min presentation"
     },
     {
       "t": "0:17",
-      "img": "05.jpg",
+      "at": 17,
       "note": "The timer is right in the middle of the screen. A countdown is one of the strongest reasons to keep watching.",
       "said": "Starting timer, now.",
       "onScreen": "1:00"
     },
     {
       "t": "0:34",
-      "img": "06.jpg",
+      "at": 34,
       "note": "He counts his own 'uh's and 'like's on screen. That's a tiny second game, and people watch for the slip-ups.",
       "said": "So if like someone trips over a pothole in front of you, we're much more likely to say they're clumsy",
       "onScreen": "Uh count: 1 / Like count: 1"
     },
     {
       "t": "1:19",
-      "img": "07.jpg",
+      "at": 79,
       "note": "He finishes right as the timer hits zero. The win at the end is the payoff, and you learned a psychology idea in a minute.",
       "said": "We are much more likely to reach our potential when we realize that not every error is completely our fault.",
       "onScreen": "0:00"

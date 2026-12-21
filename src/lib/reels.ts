@@ -15,10 +15,11 @@ export const LANES = [
 
 export type LaneId = (typeof LANES)[number]["id"];
 
-export type ReelFrame = {
+// A moment in the video worth pointing out. Tapping it jumps the player there.
+export type ReelMoment = {
   t: string; // "0:03"
-  img: string; // file name in the Reel's folder
-  said?: string; // what's said over this moment (transcript)
+  at: number; // seconds, for seeking
+  said?: string; // what's said at this moment (transcript)
   onScreen?: string; // text on screen
   note: string; // what's happening and why it matters
 };
@@ -37,8 +38,9 @@ export type Reel = {
   niches: string[];
   structure: string;
   format: string;
-  cover: string; // file name of the card still
-  frames: ReelFrame[];
+  cover: string; // file name of the card still (also the video poster)
+  video: string; // file name of the Reel itself (small mp4, ~480px wide)
+  moments: ReelMoment[];
   transcript: string;
   do: string[]; // what they did
   why: string[]; // why it worked
@@ -57,7 +59,7 @@ export type ReelCard = Pick<
 
 const ROOT = path.join(process.cwd(), "content", "reels");
 const SAFE = /^[a-z0-9][a-z0-9_-]{0,80}$/i;
-const SAFE_FILE = /^[a-z0-9][a-z0-9_.-]{0,80}\.(jpg|jpeg|webp|png)$/i;
+const SAFE_FILE = /^[a-z0-9][a-z0-9_.-]{0,80}\.(jpg|jpeg|webp|png|mp4)$/i;
 
 export function mediaUrl(slug: string, file: string) {
   return `/api/reels/media/${encodeURIComponent(slug)}/${encodeURIComponent(file)}`;
@@ -100,20 +102,16 @@ export async function listReels(): Promise<ReelCard[]> {
     }));
 }
 
-export async function readMedia(slug: string, file: string) {
+export function mediaPath(slug: string, file: string) {
   if (!SAFE.test(slug) || !SAFE_FILE.test(file)) return null;
-  try {
-    return await fs.readFile(path.join(ROOT, slug, file));
-  } catch {
-    return null;
-  }
+  return path.join(ROOT, slug, file);
 }
 
-// The same Reel with image names turned into URLs, for the page and the slide-over panel.
+// The same Reel with file names turned into URLs, for the page and the slide-over panel.
 export function withUrls(reel: Reel): Reel {
   return {
     ...reel,
     cover: mediaUrl(reel.slug, reel.cover),
-    frames: reel.frames.map((f) => ({ ...f, img: mediaUrl(reel.slug, f.img) })),
+    video: mediaUrl(reel.slug, reel.video),
   };
 }

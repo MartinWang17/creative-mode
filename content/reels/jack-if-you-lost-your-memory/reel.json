@@ -22,51 +22,52 @@
   "structure": "Big question",
   "format": "Voiceover",
   "cover": "cover.jpg",
-  "frames": [
+  "video": "video.mp4",
+  "moments": [
     {
       "t": "0:01",
-      "img": "01.jpg",
+      "at": 1,
       "note": "He opens with a 'what if' that's impossible to scroll past. Your brain starts answering it before you decide to keep watching.",
       "said": "If you lost your memory,",
       "onScreen": "if you lost your memory"
     },
     {
       "t": "0:02",
-      "img": "02.jpg",
+      "at": 2,
       "note": "The words curve along the mountain ridge. It's a small edit, but it makes the first frame look like art instead of a talking video.",
       "said": "who would you trust to tell you who you are?",
       "onScreen": "who would you trust to tell you who you are?"
     },
     {
       "t": "0:07",
-      "img": "03.jpg",
+      "at": 7,
       "note": "He narrows the question twice. Each 'not this, but this' makes you think harder about your answer.",
       "said": "Not who would show up, not who would claim you, but who would you trust to give you an honest picture of yourself?",
       "onScreen": "trust"
     },
     {
       "t": "0:17",
-      "img": "04.jpg",
+      "at": 17,
       "note": "The footage is slow and calm (hiking, lakes, sunsets). It doesn't fight the words for attention, it gives you room to think.",
       "said": "the actual you, your values, your heart, the way you treat people when nobody's watching."
     },
     {
       "t": "0:25",
-      "img": "05.jpg",
+      "at": 25,
       "note": "A turn halfway through: 'here's the scary part'. Just when you've got your answer, he makes you doubt it.",
       "said": "And here's the scary part. Some of us would struggle to name that person.",
       "onScreen": "person"
     },
     {
       "t": "0:44",
-      "img": "06.jpg",
+      "at": 44,
       "note": "He ends with something you can do, so it feels useful and not just deep.",
       "said": "So be someone worth describing honestly.",
       "onScreen": "the"
     },
     {
       "t": "0:53",
-      "img": "07.jpg",
+      "at": 53,
       "note": "It loops back to the same shot of him lying in the grass. That makes people rewatch without noticing.",
       "said": "Be consistent enough that people closest to you all tell the same story"
     }

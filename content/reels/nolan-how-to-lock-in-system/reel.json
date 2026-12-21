@@ -22,52 +22,53 @@
   "structure": "Tutorials",
   "format": "Shot/angle changes",
   "cover": "cover.jpg",
-  "frames": [
+  "video": "video.mp4",
+  "moments": [
     {
       "t": "0:01",
-      "img": "01.jpg",
+      "at": 1,
       "note": "The 'if I lost everything, here's what I'd do first' hook. It promises the shortest, most important version of his whole routine.",
       "said": "If I woke up tomorrow and lost my ability to lock in, this would be the exact system I would rebuild first",
       "onScreen": "How to systematically lock in (Follow this protocol every time)"
     },
     {
       "t": "0:06",
-      "img": "02.jpg",
+      "at": 6,
       "note": "Quick proof he's busy, with a cut to his huge stack of books. You believe him before step 1.",
       "said": "For reference, I run a full-time analyst job, I build a personal brand, I study philosophy every day, and I train or lift every single day.",
       "onScreen": "For reference"
     },
     {
       "t": "0:19",
-      "img": "03.jpg",
+      "at": 19,
       "note": "Each step gets a big number on screen and its own shot. You always know where you are in the list.",
       "said": "The first step is to conduct an environment scan.",
       "onScreen": "1) Environment Scan"
     },
     {
       "t": "0:25",
-      "img": "04.jpg",
+      "at": 25,
       "note": "He actually does each step on camera (writing in a notebook). Showing beats telling.",
       "said": "Then we are going to write down our one simple objective on paper",
       "onScreen": "3) Write it down"
     },
     {
       "t": "0:33",
-      "img": "05.jpg",
+      "at": 33,
       "note": "He drops a real study and a real law on screen. It makes the steps feel backed up, not just his opinion.",
       "said": "set a time limit. This allows us to use something called Parkinson's law",
       "onScreen": "PARKINSON'S LAW"
     },
     {
       "t": "0:42",
-      "img": "06.jpg",
+      "at": 42,
       "note": "He physically carries his phone out of the room. It's a little funny, and it's the step people remember.",
       "said": "we must take this little guy, put him on do not disturb and keep him out of this room.",
       "onScreen": "6) Remove the Distraction"
     },
     {
       "t": "1:04",
-      "img": "07.jpg",
+      "at": 64,
       "note": "The last step is just 'go do it', which ends on energy and makes people want to start right away.",
       "said": "And for step number eight, go lock in bro. You got this. Peace.",
       "onScreen": "Go lock in"

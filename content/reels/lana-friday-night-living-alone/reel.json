@@ -21,46 +21,47 @@
   "structure": "Day in the life",
   "format": "Visual",
   "cover": "cover.jpg",
-  "frames": [
+  "video": "video.mp4",
+  "moments": [
     {
       "t": "0:02",
-      "img": "01.jpg",
+      "at": 2,
       "note": "The hook is a stack of labels (child-free, single, no friends, lives alone). Each one makes the right people say 'that's me'.",
       "onScreen": "pov you're a childfree and single girl that has no friends and lives alone so this is how you spend your friday night"
     },
     {
       "t": "0:06",
-      "img": "02.jpg",
+      "at": 6,
       "note": "Every clip has a timestamp. It turns a normal evening into a story you want to follow to the end.",
       "onScreen": "5:44 PM arrive home to a silent and clean apartment"
     },
     {
       "t": "0:22",
-      "img": "03.jpg",
+      "at": 22,
       "note": "Simple, cozy moments that feel calm. This is the 'life I want' part, not the 'look how cool I am' part.",
       "onScreen": "5:55 PM start preparing dinner, friday is pizza night in this household"
     },
     {
       "t": "0:44",
-      "img": "04.jpg",
+      "at": 44,
       "note": "A candle and snow outside the window. The small details are the whole point of this kind of video.",
       "onScreen": "6:19 PM set the vibe for a cozy snowy night in"
     },
     {
       "t": "1:11",
-      "img": "05.jpg",
+      "at": 71,
       "note": "A funny little line keeps it from feeling too perfect.",
       "onScreen": "6:41 PM crispy diet coke with lime in a wine glass because we're fancy"
     },
     {
       "t": "1:29",
-      "img": "06.jpg",
+      "at": 89,
       "note": "This line quietly answers the 'no friends' hook. She's not sad, she's happy. That flip is why people commented so much.",
       "onScreen": "8:37 PM clean my kitchen while facetiming my mom for the 4th time today"
     },
     {
       "t": "2:05",
-      "img": "07.jpg",
+      "at": 125,
       "note": "It ends on dessert and a journal. Cozy ending, then it loops.",
       "said": "Bye! Love you!",
       "onScreen": "9:24 PM enjoy my sweet treat, relax and journal"

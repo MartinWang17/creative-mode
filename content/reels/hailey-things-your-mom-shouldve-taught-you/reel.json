@@ -22,51 +22,52 @@
   "structure": "Tips/Hacks",
   "format": "Talking head",
   "cover": "cover.jpg",
-  "frames": [
+  "video": "video.mp4",
+  "moments": [
     {
       "t": "0:00",
-      "img": "01.jpg",
+      "at": 0,
       "note": "The hook names a person who was supposed to teach you this and didn't. Everyone has a gap like that, so every viewer feels like this video is about them.",
       "said": "Things your mother should have taught you, but since she didn't, I will.",
       "onScreen": "Things Your Mom Should've Taught You…"
     },
     {
       "t": "0:04",
-      "img": "02.jpg",
+      "at": 4,
       "note": "She gives herself a role in the first 5 seconds: the big sister. Now she's not a random girl giving tips, she's someone on your side.",
       "said": "Welcome to class. I'm your new mother, or rather the sister that you didn't know you needed."
     },
     {
       "t": "0:06",
-      "img": "03.jpg",
+      "at": 6,
       "note": "Each tip gets a tiny label on screen, so people who watch on mute can still follow along and know a new point just started.",
       "said": "If you have oily hair, shampoo it twice.",
       "onScreen": "Shampoo 2x"
     },
     {
       "t": "0:19",
-      "img": "04.jpg",
+      "at": 19,
       "note": "The tips are slightly private stuff people are too shy to ask about. That's why people send it to friends and save it.",
       "said": "When shaving down there, shave downward, side to side, and then up.",
       "onScreen": "Shaving"
     },
     {
       "t": "0:30",
-      "img": "05.jpg",
+      "at": 30,
       "note": "She holds up the real product while she talks. A prop in hand gives your eyes something new to look at every few seconds.",
       "said": "Your mascara, the one you've had for six months. Yeah, that expired three months ago, girl.",
       "onScreen": "Mascara"
     },
     {
       "t": "0:47",
-      "img": "06.jpg",
+      "at": 47,
       "note": "The topics get more and more 'wait, really?' as it goes, which keeps people watching to see what's next.",
       "said": "Clean your belly button when you are in the shower.",
       "onScreen": "Your Bellybutton"
     },
     {
       "t": "1:03",
-      "img": "07.jpg",
+      "at": 63,
       "note": "She ends on a funny, blunt line instead of a 'follow for more'. People laugh, rewatch and share it.",
       "said": "And your butt. Please wash your butt."
     }

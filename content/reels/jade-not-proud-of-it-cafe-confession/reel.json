@@ -21,45 +21,46 @@
   "structure": "Storytelling",
   "format": "Talking head",
   "cover": "cover.jpg",
-  "frames": [
+  "video": "video.mp4",
+  "moments": [
     {
       "t": "0:00",
-      "img": "01.jpg",
+      "at": 0,
       "note": "A confession hook. 'Not proud of it' tells you a slightly embarrassing secret is coming, and nobody scrolls past a secret.",
       "said": "Not proud of it? Woman enough to say it?",
       "onScreen": "not proud of it / women enough to say it"
     },
     {
       "t": "0:08",
-      "img": "02.jpg",
+      "at": 8,
       "note": "She sets the scene fast: a cafe, her laptop, minding her own business. You can picture it right away.",
       "said": "When I'm out in public in a cafe working on my computer minding my own business",
       "onScreen": "cafe"
     },
     {
       "t": "0:14",
-      "img": "03.jpg",
+      "at": 14,
       "note": "The twist starts: a guy sits near her. Now there's a little bit of drama.",
       "said": "and I notice that like a young man sits next to me",
       "onScreen": "young"
     },
     {
       "t": "0:28",
-      "img": "04.jpg",
+      "at": 28,
       "note": "She acts out switching screens with her hands. Hand gestures do the job of B-roll when you only have one shot.",
       "said": "Whatever I'm working on I will stop. and I will start working on whatever current project I have going in Claude code",
       "onScreen": "will"
     },
     {
       "t": "0:50",
-      "img": "05.jpg",
+      "at": 50,
       "note": "She names what people expect from a girl like her, so the surprise lands harder.",
       "said": "me doing like a little graphic design work that's what you'd expect",
       "onScreen": "like"
     },
     {
       "t": "0:58",
-      "img": "06.jpg",
+      "at": 58,
       "note": "The payoff. The 'surprising person in a surprising world' moment is why people commented and shared.",
       "said": "Get repository, superbase, terminal, and cloud code open all back to back, boom.",
       "onScreen": "Superbase"

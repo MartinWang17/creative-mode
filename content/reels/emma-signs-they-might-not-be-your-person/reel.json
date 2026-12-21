@@ -21,52 +21,53 @@
   "structure": "Signs list",
   "format": "Talking head",
   "cover": "cover.jpg",
-  "frames": [
+  "video": "video.mp4",
+  "moments": [
     {
       "t": "0:03",
-      "img": "01.jpg",
+      "at": 3,
       "note": "Wide eyes, leaning into the camera, pointing at you. She says the whole hook in one breath before you can scroll.",
       "said": "If your body has any of these reactions when they're around you, they might not be your person.",
       "onScreen": "they might not be your person."
     },
     {
       "t": "0:08",
-      "img": "02.jpg",
+      "at": 8,
       "note": "She says the last one went viral. That's social proof: it tells you other people already cared about this.",
       "said": "Last time I posted on this, it went viral because I think there is a collective epidemic of people not listening to their bodies.",
       "onScreen": "it went viral because"
     },
     {
       "t": "0:20",
-      "img": "03.jpg",
+      "at": 20,
       "note": "One line about her own story makes her believable, then she goes right back to you.",
       "said": "But somatic therapy completely changed my life.",
       "onScreen": "But somatic therapy completely changed my life"
     },
     {
       "t": "0:52",
-      "img": "04.jpg",
+      "at": 52,
       "note": "She quotes a known expert for the first sign. Borrowing someone else's authority makes the point land harder.",
       "said": "The first thing is they leave you ruminating after interactions and you never know where you stand with them.",
       "onScreen": "Vanessa Van Edwards, and she said something,"
     },
     {
       "t": "1:25",
-      "img": "05.jpg",
+      "at": 85,
       "note": "Every sign is something you can feel in your own body right now. People test it on themselves while watching.",
       "said": "when your body is tense, you start making yourself smaller",
       "onScreen": "you start making yourself smaller,"
     },
     {
       "t": "1:41",
-      "img": "06.jpg",
+      "at": 101,
       "note": "She shows the good version too. Now you have something to compare your own relationships to.",
       "said": "Like when I'm with my partner, we literally fall asleep so easily when we're around each other",
       "onScreen": "we literally fall asleep so easily when we're around each other"
     },
     {
       "t": "2:25",
-      "img": "07.jpg",
+      "at": 145,
       "note": "A short TLDR at the end for people who skipped ahead. It's also the line people quote in the comments.",
       "said": "TLDR, trust the voice in you that inspires you and that lights you up.",
       "onScreen": "And please T L D R. Trust the voice in You."

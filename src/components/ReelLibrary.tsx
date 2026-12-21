@@ -191,7 +191,6 @@ export default function ReelLibrary({ reels, lanes }: { reels: ReelCard[]; lanes
                   @{open.creator} · {shortDate(open.posted)}
                 </p>
                 <h1 className="font-display mt-3 text-5xl leading-none">{open.title}</h1>
-                <p className="mt-4 text-lg text-chalk/85">{open.hit}</p>
                 <p className="label mt-8 text-xs text-chalk/65">{failed ? "Couldn't load this one. Try again in a minute." : "Loading the breakdown…"}</p>
               </div>
             )}
