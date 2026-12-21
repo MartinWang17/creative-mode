@@ -1,0 +1,122 @@
+{
+  "creator": "nolan_killeen",
+  "url": "https://www.instagram.com/reel/Dd9YOj_oanp/",
+  "posted": "2026-10-01",
+  "views": 7774039,
+  "outlier": 131.0,
+  "seconds": 66,
+  "title": "The exact system I'd use to lock in from zero",
+  "hit": "A numbered, step-by-step system where every step is shown on camera, so it feels like a real routine you can steal today.",
+  "lanes": [
+    "visual",
+    "verbal"
+  ],
+  "niches": [
+    "Productivity",
+    "Students",
+    "Self-improvement",
+    "Fitness",
+    "Books / Reading",
+    "Cooking / Baking"
+  ],
+  "structure": "Tutorials",
+  "format": "Shot/angle changes",
+  "cover": "cover.jpg",
+  "frames": [
+    {
+      "t": "0:01",
+      "img": "01.jpg",
+      "note": "The 'if I lost everything, here's what I'd do first' hook. It promises the shortest, most important version of his whole routine.",
+      "said": "If I woke up tomorrow and lost my ability to lock in, this would be the exact system I would rebuild first",
+      "onScreen": "How to systematically lock in (Follow this protocol every time)"
+    },
+    {
+      "t": "0:06",
+      "img": "02.jpg",
+      "note": "Quick proof he's busy, with a cut to his huge stack of books. You believe him before step 1.",
+      "said": "For reference, I run a full-time analyst job, I build a personal brand, I study philosophy every day, and I train or lift every single day.",
+      "onScreen": "For reference"
+    },
+    {
+      "t": "0:19",
+      "img": "03.jpg",
+      "note": "Each step gets a big number on screen and its own shot. You always know where you are in the list.",
+      "said": "The first step is to conduct an environment scan.",
+      "onScreen": "1) Environment Scan"
+    },
+    {
+      "t": "0:25",
+      "img": "04.jpg",
+      "note": "He actually does each step on camera (writing in a notebook). Showing beats telling.",
+      "said": "Then we are going to write down our one simple objective on paper",
+      "onScreen": "3) Write it down"
+    },
+    {
+      "t": "0:33",
+      "img": "05.jpg",
+      "note": "He drops a real study and a real law on screen. It makes the steps feel backed up, not just his opinion.",
+      "said": "set a time limit. This allows us to use something called Parkinson's law",
+      "onScreen": "PARKINSON'S LAW"
+    },
+    {
+      "t": "0:42",
+      "img": "06.jpg",
+      "note": "He physically carries his phone out of the room. It's a little funny, and it's the step people remember.",
+      "said": "we must take this little guy, put him on do not disturb and keep him out of this room.",
+      "onScreen": "6) Remove the Distraction"
+    },
+    {
+      "t": "1:04",
+      "img": "07.jpg",
+      "note": "The last step is just 'go do it', which ends on energy and makes people want to start right away.",
+      "said": "And for step number eight, go lock in bro. You got this. Peace.",
+      "onScreen": "Go lock in"
+    }
+  ],
+  "transcript": "If I woke up tomorrow and lost my ability to lock in, this would be the exact system I would rebuild first to do it all over again. For reference, I run a full-time analyst job, I build a personal brand, I study philosophy every day, and I train or lift every single day. So if I've mastered one thing more than anything else, it's locking it on command. The quality of these work sessions are going to shape your future, so it's very important you pay attention. The first step is to conduct an environment scan. Every visible distraction must be cleared from your workspace. The second thing I do is read this sheet. Now would be the perfect time to screenshot the video. Then we are going to write down our one simple object. on paper because we know we are 42% more likely to achieve something when it's written down on paper. Now the fourth thing we need to do is set a time limit. This allows us to use something called Parkinson's law or the idea that work expands to fill the time that you give it. Then we close out of any tabs we are not using to prevent any task switching. And number six, we must take this little guy, put him on too-not-to-sturb and keep him out of this room. I do not care how disciplined you are, this is going out. Onto step number seven, people are easily distracted and therefore we need to remove the noise. I live at home with my family and there's a highway right across my street. So go grab a pair of your favorite headphones or noise blockers. I prefer listening to classical music, white noise, natural sounds, or brown noise. And for step number eight, go lock in bro. You got this. Peace.",
+  "do": [
+    "He opened with 'if I woke up tomorrow and lost my ability to lock in, this is the exact system I'd rebuild first'.",
+    "He gave one line of proof (job, brand, studying, training every day).",
+    "He listed 8 numbered steps, with a big number on screen and a new shot for every step.",
+    "He did each step on camera, and added a real study or law for 2 of them."
+  ],
+  "why": [
+    "The hook promises the 'only what matters' version. People love a short list from someone who clearly does a lot.",
+    "A new shot every 2-3 seconds plus a number on screen keeps the video moving, so 66 seconds feels short.",
+    "It's a list you want to follow later, so people save it. The caption even says 'don't save this and forget'."
+  ],
+  "how": {
+    "template": "If I woke up tomorrow and lost my [skill], this is the exact system I'd use to rebuild it.",
+    "steps": [
+      "Pick a skill people in your niche wish they had on command (focus, cooking fast, reading more, staying consistent at the gym).",
+      "Write 5-8 steps. Each one has to be something you can actually do on camera.",
+      "Add 1 line of proof about why you can teach it.",
+      "Film each step as its own shot, with the step number big on screen.",
+      "Back up 1 or 2 steps with a real study, rule or number."
+    ],
+    "examples": [
+      {
+        "niche": "Books / Reading",
+        "line": "If I woke up tomorrow and couldn't focus on a book anymore, this is the exact system I'd use to read 50 books a year again."
+      },
+      {
+        "niche": "Fitness",
+        "line": "If I woke up tomorrow and lost all my gym motivation, this is the exact system I'd use to never miss a workout."
+      },
+      {
+        "niche": "Cooking / Baking",
+        "line": "If I woke up tomorrow and forgot how to meal prep, this is the exact system I'd use to cook a week of food in 1 hour."
+      },
+      {
+        "niche": "Students",
+        "line": "If I woke up tomorrow and had a test in 3 days, this is the exact system I'd use to study for it."
+      }
+    ]
+  },
+  "littleThings": [
+    "He holds a small mic in his hand the whole time. It looks like a podcast, which feels more serious.",
+    "His wall is covered in sticky notes and pinned papers. The background proves he's a 'systems' guy without saying it.",
+    "The 30-minute timer is a real physical timer he holds up. Real objects beat text on screen.",
+    "He jokes that his family is blasting the TV. One honest detail like that makes him feel like a real person."
+  ]
+}

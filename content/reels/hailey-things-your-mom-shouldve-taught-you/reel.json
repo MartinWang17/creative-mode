@@ -1,0 +1,120 @@
+{
+  "creator": "haileyvanrenen",
+  "url": "https://www.instagram.com/reel/Dd9IufrRMjd/",
+  "posted": "2026-10-01",
+  "views": 12204905,
+  "outlier": 18.6,
+  "seconds": 66,
+  "title": "Things your mom should've taught you",
+  "hit": "She turned basic hygiene tips into a lesson from the big sister you never had, and talked to you instead of about herself.",
+  "lanes": [
+    "verbal",
+    "visual"
+  ],
+  "niches": [
+    "Beauty / Skincare",
+    "Lifestyle",
+    "Fitness",
+    "Cooking / Baking",
+    "Books / Reading",
+    "Parenting"
+  ],
+  "structure": "Tips/Hacks",
+  "format": "Talking head",
+  "cover": "cover.jpg",
+  "frames": [
+    {
+      "t": "0:00",
+      "img": "01.jpg",
+      "note": "The hook names a person who was supposed to teach you this and didn't. Everyone has a gap like that, so every viewer feels like this video is about them.",
+      "said": "Things your mother should have taught you, but since she didn't, I will.",
+      "onScreen": "Things Your Mom Should've Taught You…"
+    },
+    {
+      "t": "0:04",
+      "img": "02.jpg",
+      "note": "She gives herself a role in the first 5 seconds: the big sister. Now she's not a random girl giving tips, she's someone on your side.",
+      "said": "Welcome to class. I'm your new mother, or rather the sister that you didn't know you needed."
+    },
+    {
+      "t": "0:06",
+      "img": "03.jpg",
+      "note": "Each tip gets a tiny label on screen, so people who watch on mute can still follow along and know a new point just started.",
+      "said": "If you have oily hair, shampoo it twice.",
+      "onScreen": "Shampoo 2x"
+    },
+    {
+      "t": "0:19",
+      "img": "04.jpg",
+      "note": "The tips are slightly private stuff people are too shy to ask about. That's why people send it to friends and save it.",
+      "said": "When shaving down there, shave downward, side to side, and then up.",
+      "onScreen": "Shaving"
+    },
+    {
+      "t": "0:30",
+      "img": "05.jpg",
+      "note": "She holds up the real product while she talks. A prop in hand gives your eyes something new to look at every few seconds.",
+      "said": "Your mascara, the one you've had for six months. Yeah, that expired three months ago, girl.",
+      "onScreen": "Mascara"
+    },
+    {
+      "t": "0:47",
+      "img": "06.jpg",
+      "note": "The topics get more and more 'wait, really?' as it goes, which keeps people watching to see what's next.",
+      "said": "Clean your belly button when you are in the shower.",
+      "onScreen": "Your Bellybutton"
+    },
+    {
+      "t": "1:03",
+      "img": "07.jpg",
+      "note": "She ends on a funny, blunt line instead of a 'follow for more'. People laugh, rewatch and share it.",
+      "said": "And your butt. Please wash your butt."
+    }
+  ],
+  "transcript": "Things your mother should have taught you, but since she didn't, I will. Welcome to class. I'm your new mother, or rather the sister that you didn't know you needed. If you have oily hair, shampoo it twice. The first time removes the oil, and the second time actually cleanses your scalp. You don't always have to do that, but if you're having an extra oily day, it might help. Make sure after, though, you put oil back in the ends of your hair so you don't strip it. When shaving down there, shave downward, side to side, and then up. And if you're really ingrown prone, don't shave up at all. For your legs, shave up, and for your armpits, shave down and then up. Your mascara, the one you've had for six months. Yeah, that expired three months ago, girl. And even if it didn't, it's time for a new one. Because of how close this is going to your eye every single day, I recommend changing it every three months. And honestly, sometimes even sooner. And do not share mascara, that's how you get pink eye or a sty. Clean your belly button when you are in the shower. Just do a little swirl in there with some soap. Lint, oil, dead skin, that can all build up in your belly button. It's the same thing as when you'll hear about people who don't wash their legs. The water running down it is not enough. You do actually have to clean your legs and your belly button. And your butt. Please wash your butt.",
+  "do": [
+    "She opened with a line about someone who should have taught you something, and said she'd teach it instead.",
+    "She gave herself a clear role in the first few seconds (the big sister you didn't know you needed).",
+    "She filmed close up, holding a mirror and doing her brows, so it feels like you're sitting with her while she gets ready.",
+    "She gave 4 short tips, each with a small label on screen and the product in her hand."
+  ],
+  "why": [
+    "The hook is about YOU, not her. Her older Reel 'Things you might not know about me' got a tiny fraction of her usual views with the same face and room. The only real change was making it about the viewer.",
+    "Everyone has something they 'should've been taught'. That small feeling of 'nobody told me this' makes people watch to the end and send it to a friend.",
+    "The big sister role makes the tips feel caring instead of preachy. You'd take advice from a sister way easier than from a stranger."
+  ],
+  "how": {
+    "template": "Things your [person who should've taught you] should've taught you about [topic], but since they didn't, I will.",
+    "steps": [
+      "Pick the person in your niche who 'should have' taught this stuff (a coach, a dad, a teacher, an older sibling, the person who sold you the thing).",
+      "Write down 4 tips most people get wrong. Pick the ones that make people go 'wait, really?', not the ones everyone already knows.",
+      "Give yourself a role in the second line, like 'I'm your new gym big brother' or 'I'm the librarian you never had'.",
+      "Film close up and hold something from your niche in your hand. Put a 2-word label on screen for each tip.",
+      "End on the most surprising or funny tip instead of a 'follow for more'."
+    ],
+    "examples": [
+      {
+        "niche": "Fitness",
+        "line": "Things your PE teacher should've taught you about lifting, but since they didn't, I will."
+      },
+      {
+        "niche": "Cooking / Baking",
+        "line": "Things your grandma should've taught you about baking bread, but since she didn't, I will."
+      },
+      {
+        "niche": "Books / Reading",
+        "line": "Things your English teacher should've taught you about reading more books, but since they didn't, I will."
+      },
+      {
+        "niche": "Parenting",
+        "line": "Things the hospital should've told you before sending you home with a newborn, but since they didn't, I will."
+      }
+    ]
+  },
+  "littleThings": [
+    "The mirror is a big pink mirror with a bow on the handle. It's a small, pretty prop that makes you stop for half a second.",
+    "She's doing her brows in the first frame, so it looks like she started filming in the middle of her routine.",
+    "She says 'girl' and 'please wash your butt'. It sounds like a real sister talking, not a script.",
+    "Every tip has a quick 'why' (the first wash removes oil, the second cleans your scalp), so it feels smart and not just random rules."
+  ]
+}

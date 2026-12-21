@@ -1,0 +1,114 @@
+{
+  "creator": "carterpcs_",
+  "url": "https://www.instagram.com/reel/DeVtcRID5yb/",
+  "posted": "2026-10-11",
+  "views": 3649552,
+  "outlier": 5.2,
+  "seconds": 33,
+  "title": "Razer, this mouse is gonna get banned",
+  "hit": "He talked straight to the brand and called their new product 'cheating', which turned a product explainer into a debate in the comments.",
+  "lanes": [
+    "product"
+  ],
+  "niches": [
+    "Tech",
+    "Gaming",
+    "Beauty / Skincare",
+    "Fitness",
+    "Cooking / Baking",
+    "Books / Reading"
+  ],
+  "structure": "Hot take",
+  "format": "Talking head",
+  "cover": "cover.jpg",
+  "frames": [
+    {
+      "t": "0:00",
+      "img": "01.jpg",
+      "note": "He talks straight to the brand, super close to the camera. It feels like you walked in on him calling them out.",
+      "said": "Razer, you know this mouse is gonna get banned, right?",
+      "onScreen": "RAZER YOU KNOW"
+    },
+    {
+      "t": "0:03",
+      "img": "02.jpg",
+      "note": "A strong opinion in the first 3 seconds. Gamers instantly have an opinion back, so they stay to argue.",
+      "said": "It's 100% cheating.",
+      "onScreen": "IT'S 100% CHEATING"
+    },
+    {
+      "t": "0:05",
+      "img": "03.jpg",
+      "note": "He shows a clean photo of the product at the top of the screen. You know exactly what he's talking about.",
+      "said": "It's called the Basilisk V4.",
+      "onScreen": "BASILISK V4"
+    },
+    {
+      "t": "0:09",
+      "img": "04.jpg",
+      "note": "He shows the feature working in a real game. Seeing it is way more convincing than hearing about it.",
+      "said": "you press the button, and it instantly looks behind you.",
+      "onScreen": "YOU PRESS THE"
+    },
+    {
+      "t": "0:16",
+      "img": "05.jpg",
+      "note": "He gives the brand's side too. That makes the video feel fair, which makes people trust him.",
+      "said": "Razer says it's for people that play on low sensitivity",
+      "onScreen": "RAZER SAYS IT'S"
+    },
+    {
+      "t": "0:30",
+      "img": "06.jpg",
+      "note": "He ends with a question people want to answer. Comments push the video out to more people.",
+      "said": "Maybe I'm tripping though. Let me know in the comments. Does this seem a little unfair?",
+      "onScreen": "LET ME KNOW"
+    }
+  ],
+  "transcript": "Razer, you know this mouse is gonna get banned, right? It's 100% cheating. It's called the Basilisk V4. And it just launched with a feature called Perfect 180. And the way it works is you press the button, and it instantly looks behind you. It lets you do a Perfect 180 degree flick without having to move your mouse. Razer says it's for people that play on low sensitivity, so instead of having to make multiple big mouse movements to turn around, they can just click the button. I guess it makes sense. Turning around on low sensitivity is annoying, but like... You can't just do it for them. Maybe I'm tripping though. Let me know in the comments. Does this seem a little unfair?",
+  "do": [
+    "He opened by talking directly to the brand: 'Razer, you know this mouse is gonna get banned, right?'.",
+    "He called the product '100% cheating' in the first 3 seconds.",
+    "He showed the product photo, then the feature working in a game.",
+    "He gave the brand's side, then asked viewers if it seems unfair."
+  ],
+  "why": [
+    "Talking to a brand by name feels like drama, and people love a bit of drama, even about a mouse.",
+    "A strong opinion makes people pick a side. Both sides comment, and comments push the video further.",
+    "It's still useful: you learn what the new product does in 30 seconds."
+  ],
+  "how": {
+    "template": "[Brand], you know this [product] is gonna [get banned / ruin X / be a problem], right?",
+    "steps": [
+      "Find a new product in your niche with a feature that feels a little 'too good' or unfair.",
+      "Open by talking straight to the brand, with your strongest opinion in the first line.",
+      "Show the product, then show the feature actually working.",
+      "Give the brand's side in one line so you sound fair.",
+      "End with a yes/no question for the comments."
+    ],
+    "examples": [
+      {
+        "niche": "Beauty / Skincare",
+        "line": "Rare Beauty, you know this blush is gonna make every other blush pointless, right?"
+      },
+      {
+        "niche": "Fitness",
+        "line": "Peloton, you know this new bike is basically cheating on leg day, right?"
+      },
+      {
+        "niche": "Cooking / Baking",
+        "line": "Ninja, you know this air fryer is gonna make my oven jealous, right?"
+      },
+      {
+        "niche": "Books / Reading",
+        "line": "Kindle, you know this new e-reader is gonna kill paper books, right?"
+      }
+    ]
+  },
+  "littleThings": [
+    "The first frame is his face super close and a bit fish-eyed. It looks like a reaction, not a review.",
+    "Purple gamer lights in the background tell gamers 'this guy is one of us' before he says anything.",
+    "Captions are big, bold and all caps, with key words in yellow.",
+    "He says 'maybe I'm tripping though', which makes him sound humble and makes people want to tell him he's right (or wrong)."
+  ]
+}
