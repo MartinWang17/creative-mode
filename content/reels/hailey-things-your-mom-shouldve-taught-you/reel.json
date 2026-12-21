@@ -6,7 +6,6 @@
   "outlier": 18.6,
   "seconds": 66,
   "title": "Things your mom should've taught you",
-  "hit": "She turned basic hygiene tips into a lesson from the big sister you never had, and talked to you instead of about herself.",
   "lanes": [
     "verbal",
     "visual"
@@ -80,9 +79,10 @@
     "She gave 4 short tips, each with a small label on screen and the product in her hand."
   ],
   "why": [
-    "The hook is about YOU, not her. Her older Reel 'Things you might not know about me' got a tiny fraction of her usual views with the same face and room. The only real change was making it about the viewer.",
-    "Everyone has something they 'should've been taught'. That small feeling of 'nobody told me this' makes people watch to the end and send it to a friend.",
-    "The big sister role makes the tips feel caring instead of preachy. You'd take advice from a sister way easier than from a stranger."
+    "The hook is about you, not her. Her 14 'Things I...' videos never once hit 2x her usual views. Hooks about 'you' or someone in your life brought in 87% of all her views.",
+    "The person in the hook matters a lot. The 'mom' version did about 18x her usual views, the brother version about 5x, dad about 3x, and grandma, sister and therapist only about 1x. Mom works best because almost everyone has a 'my mom never told me this' feeling.",
+    "She gives herself a role in the first seconds ('the big sister you didn't know you needed'). Her videos with a role line did about 1.4x her usual views, and the ones without did about 0.9x.",
+    "The tips are a bit private (washing your butt, double shampoo). Her private, slightly TMI topics were 16 videos but more than half of all her views, because people send them to a friend instead of saying it out loud."
   ],
   "how": {
     "template": "Things your [person who should've taught you] should've taught you about [topic], but since they didn't, I will.",

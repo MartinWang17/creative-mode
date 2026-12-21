@@ -27,7 +27,6 @@ Link: ${r.url}
 ${r.transcript}
 
 === WHY IT WORKED ===
-${r.hit}
 ${list(r.why)}
 
 === WHAT THEY DID ===
