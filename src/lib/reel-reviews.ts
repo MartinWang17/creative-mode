@@ -27,6 +27,11 @@ export async function firstHundredEmails(): Promise<Set<string>> {
   return new Set((data ?? []).map((m) => String(m.email).toLowerCase()));
 }
 
+// True when this member is one of the first 100 annual members (the only people who get a review).
+export async function inFirstHundred(email: string): Promise<boolean> {
+  return (await firstHundredEmails()).has(email.toLowerCase());
+}
+
 export async function myReviews(email: string) {
   const { data, error } = await createAdminClient()
     .from("reel_reviews")

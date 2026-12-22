@@ -964,7 +964,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                 <a href={r.reel_url} target="_blank" rel="noreferrer" className="break-all text-chalk underline-offset-4 hover:underline">
                   {r.reel_url}
                 </a>
-                {r.question && <p className="mt-1 text-chalk/80">&ldquo;{r.question}&rdquo;</p>}
+                {r.question && <p className="mt-1 whitespace-pre-wrap text-chalk/80">&ldquo;{r.question}&rdquo;</p>}
                 <p className="mt-1 text-xs text-chalk/50">
                   {r.email} · {new Date(r.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
                   {!firstHundred.has(r.email) && <span className="ml-2 text-birch">Not in first 100</span>}
