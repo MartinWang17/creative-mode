@@ -35,5 +35,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/library/:path*", "/resources/:path*", "/api/resources/:path*", "/account/:path*", "/admin/:path*", "/api/breakdowns/:path*", "/api/portal", "/([gG][rR][oO][wW]-1[pP][lL][cC][12]-[fF][rR][eE][eE]-[rR][eE][sS][oO][uU][rR][cC][eE])"],
+  matcher: ["/library/:path*", "/resources/:path*", "/api/resources/:path*", "/account/:path*", "/admin/:path*", "/vote/:path*", "/reel-review/:path*", "/reels/:path*", "/welcome", "/login", "/api/breakdowns/:path*", "/api/portal", "/([gG][rR][oO][wW]-1[pP][lL][cC][12]-[fF][rR][eE][eE]-[rR][eE][sS][oO][uU][rR][cC][eE])"],
 };
