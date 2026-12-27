@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Shell from "@/components/Shell";
+import HowToUse from "@/components/HowToUse";
 import { hasSupabase } from "@/lib/env";
 import { getViewer } from "@/lib/members";
 import { createAdminClient } from "@/lib/supabase/server";
@@ -136,6 +137,7 @@ export default async function LibraryPage({
       <div className="pt-10">
         <p className="label text-sm text-birch">Library</p>
         <h1 className="font-display mt-3 text-6xl sm:text-7xl">Creator breakdowns</h1>
+        {viewer?.hasAccess && <HowToUse />}
         {whatsNew.text && (
           <div className="mt-6 max-w-xl border-l-4 border-birch pl-4">
             <p className="label text-[11px] text-birch">

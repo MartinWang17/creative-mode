@@ -49,6 +49,11 @@ export default async function WelcomePage({ searchParams }: { searchParams: Sear
             my first 11 went viral.</b> You won&apos;t need anywhere near as many tries as I did, but you do need to keep
             showing up.
           </p>
+          <p>
+            One rule for using the breakdowns: <b className="text-chalk">make at least 3 videos with a breakdown before you judge it.</b>{" "}
+            The first one is you learning how they do it. By the third you&apos;ll know if you actually like making it. If
+            you do, keep going, because every pattern in here is proven to work.
+          </p>
           <p>Here&apos;s how to start:</p>
         </div>
         <ol className="mt-6 divide-y-2 divide-oak border-y-2 border-oak">
