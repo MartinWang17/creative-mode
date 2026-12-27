@@ -27,6 +27,7 @@ type Row = {
   slug: string;
   title: string;
   creator_handle: string | null;
+  summary?: string | null;
   published: boolean;
   is_free: boolean;
   published_at: string | null;
@@ -75,7 +76,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   const [{ data: taggedBreakdowns }, { data: sizeRows }, { count: active }, { count: total }, { count: waitlist }, { data: resources }, { data: survey }, { data: feedbackAll }] = await Promise.all([
     db
       .from("breakdowns")
-      .select("slug, title, creator_handle, published, is_free, published_at, format, difficulty")
+      .select("slug, title, creator_handle, summary, published, is_free, published_at, format, difficulty")
       .order("created_at", { ascending: false }),
     db.from("breakdowns").select("slug, size, growth"),
     db.from("members").select("*", { count: "exact", head: true }).in("status", ["active", "trialing", "past_due"]),
@@ -164,6 +165,29 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     revalidatePath("/library");
     if (error) redirect("/admin?upload=error&msg=" + encodeURIComponent(error.message));
     redirect("/admin?upload=ok&msg=" + encodeURIComponent(`Uploaded "${title}" to /library/${slug}.${note}`));
+  }
+
+  // Edit a breakdown's title, handle and card line in place (no re-upload). A new HTML file is optional.
+  async function editBreakdown(formData: FormData) {
+    "use server";
+    await requireAdmin();
+    const slug = String(formData.get("slug"));
+    const title = String(formData.get("title") ?? "").trim();
+    const handle = String(formData.get("handle") ?? "").trim().replace(/^@/, "");
+    const summary = String(formData.get("summary") ?? "").trim();
+    const file = formData.get("file");
+    if (!slug || !title) redirect("/admin?schedule=notitle#breakdowns");
+    const change: Record<string, string | null> = { title, creator_handle: handle || null, summary: summary || null };
+    if (file instanceof File && file.size > 0) change.html = stripWrapper(await file.text());
+    const { error } = await createAdminClient().from("breakdowns").update(change).eq("slug", slug);
+    revalidatePath("/admin");
+    revalidatePath("/library");
+    revalidatePath(`/library/${slug}`);
+    if (error) {
+      console.error("editBreakdown failed", error.message);
+      redirect("/admin?schedule=editerror#breakdowns");
+    }
+    redirect("/admin?schedule=edited#breakdowns");
   }
 
   async function setTags(formData: FormData) {
@@ -484,7 +508,13 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <Section id="breakdowns" title="Breakdowns" count={(breakdowns ?? []).length} open={!!scheduleStatus}>
         {scheduleStatus && (
           <p className="mt-4 text-sm text-birch">
-            {scheduleStatus === "ok"
+            {scheduleStatus === "edited"
+              ? "Saved. The new details are live."
+              : scheduleStatus === "notitle"
+                ? "A breakdown needs a title. Nothing was changed."
+                : scheduleStatus === "editerror"
+                  ? "Couldn't save that. Nothing was changed, try again."
+                  : scheduleStatus === "ok"
               ? "Scheduled. It goes live by itself at that time, you don't need to be here."
               : scheduleStatus === "past"
                 ? "That time has already passed. Pick a later time, or press Publish now."
@@ -539,6 +569,53 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                     </button>
                   </form>
                 )}
+                <details className="mt-2">
+                  <summary className="label inline-block cursor-pointer list-none border-2 border-oak px-3 py-1 text-xs text-chalk hover:border-birch [&::-webkit-details-marker]:hidden">
+                    Edit title and details
+                  </summary>
+                  <form action={editBreakdown} className="mt-3 flex max-w-xl flex-col gap-3 border-l-4 border-birch pl-4">
+                    <input type="hidden" name="slug" value={b.slug} />
+                    <label className="label text-xs text-chalk/50" htmlFor={`title-${b.slug}`}>
+                      Title
+                    </label>
+                    <input
+                      id={`title-${b.slug}`}
+                      name="title"
+                      required
+                      defaultValue={b.title}
+                      className="border-2 border-oak bg-bedrock px-3 py-2 text-chalk outline-none focus:border-birch"
+                    />
+                    <label className="label text-xs text-chalk/50" htmlFor={`handle-${b.slug}`}>
+                      Instagram handle
+                    </label>
+                    <input
+                      id={`handle-${b.slug}`}
+                      name="handle"
+                      defaultValue={b.creator_handle ?? ""}
+                      placeholder="@creator"
+                      autoCapitalize="none"
+                      className="border-2 border-oak bg-bedrock px-3 py-2 text-chalk outline-none focus:border-birch"
+                    />
+                    <label className="label text-xs text-chalk/50" htmlFor={`summary-${b.slug}`}>
+                      One-line summary (shown on the library card)
+                    </label>
+                    <textarea
+                      id={`summary-${b.slug}`}
+                      name="summary"
+                      rows={2}
+                      defaultValue={b.summary ?? ""}
+                      className="border-2 border-oak bg-bedrock px-3 py-2 text-chalk outline-none focus:border-birch"
+                    />
+                    <label className="label text-xs text-chalk/50" htmlFor={`file-${b.slug}`}>
+                      Replace the breakdown file (optional, leave empty to keep the current one)
+                    </label>
+                    <input id={`file-${b.slug}`} type="file" name="file" accept=".html,text/html" className="text-sm text-chalk/80" />
+                    <p className="text-sm text-chalk/60">The link (/library/{b.slug}) stays the same.</p>
+                    <button type="submit" className="label self-start border-2 border-birch px-4 py-2 text-xs text-birch hover:bg-forest">
+                      Save changes
+                    </button>
+                  </form>
+                </details>
                 <form action={setTags} className="mt-2 flex flex-wrap items-center gap-2">
                   <input type="hidden" name="slug" value={b.slug} />
                   <input
