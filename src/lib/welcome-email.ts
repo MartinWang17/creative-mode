@@ -34,6 +34,8 @@ export function welcomeEmailContent(name: string) {
     `2. Open "Your First Viral Reel in 7 Days" under Resources and do Day 1 today. It takes 20 minutes.`,
     "3. Read your first breakdown and pick the creator whose style fits you.",
     "",
+    "One rule: make at least 3 videos with a breakdown before you judge it. The first one is you learning how they do it. By the third you'll know if you actually like making it. If you do, keep going, because every pattern in here is proven to work.",
+    "",
     "One favour 🙏",
     `${STORY_ASK.replace("open your library", `open your library (${LIBRARY})`)} ${REPOST}`,
     "",
@@ -57,6 +59,7 @@ export function welcomeEmailContent(name: string) {
       <li ${li}>Open &ldquo;Your First Viral Reel in 7 Days&rdquo; under Resources and do Day 1 today. It takes 20 minutes.</li>
       <li ${li}>Read your first breakdown and pick the creator whose style fits you.</li>
     </ol>
+    <p ${p}><b style="color:#D6BC8E">One rule:</b> make at least 3 videos with a breakdown before you judge it. The first one is you learning how they do it. By the third you&rsquo;ll know if you actually like making it. If you do, keep going, because every pattern in here is proven to work.</p>
     <a href="${LIBRARY}" style="display:inline-block;background:#D6BC8E;color:#121411;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:999px;margin:0 0 24px">Log in to start</a>
     <div style="border:2px solid #1F4A33;background:#1F4A33;padding:18px 20px;margin:0 0 24px">
       <p style="font-size:17px;line-height:1.5;margin:0 0 8px;font-weight:700;color:#D6BC8E">One favour 🙏</p>
