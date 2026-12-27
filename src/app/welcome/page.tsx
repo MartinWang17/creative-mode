@@ -2,6 +2,7 @@ import Link from "next/link";
 import Shell from "@/components/Shell";
 import { hasStripe } from "@/lib/env";
 import { getStripe } from "@/lib/stripe";
+import { getSettings, reelReviewsLeft } from "@/lib/settings";
 import { addInstagramAfterCheckout } from "@/app/instagram-actions";
 
 type Search = Promise<{ session_id?: string; email_moved?: string; email_error?: string; ig?: string }>;
@@ -17,6 +18,8 @@ const EMAIL_ERRORS: Record<string, string> = {
 // Stripe sends buyers here after paying.
 export default async function WelcomePage({ searchParams }: { searchParams: Search }) {
   const { session_id, email_moved, email_error, ig } = await searchParams;
+  // Only mention the Reel review while some of the first 100 spots are still open.
+  const reviewOpen = (await getSettings()).reelReviewBonus && (await reelReviewsLeft()) > 0;
   let email: string | null = null;
   if (session_id && hasStripe()) {
     try {
@@ -138,13 +141,15 @@ export default async function WelcomePage({ searchParams }: { searchParams: Sear
             )}
           </div>
         )}
-        <p className="mt-6 text-chalk/85">
-          <b className="text-birch">Joined annual?</b> Send me the Reel you want reviewed from{" "}
-          <Link href="/reel-review" className="text-birch underline">
-            Get your Reel reviewed
-          </Link>{" "}
-          once you&apos;re logged in.
-        </p>
+        {reviewOpen && (
+          <p className="mt-6 text-chalk/85">
+            <b className="text-birch">Joined annual?</b> Send me the Reel you want reviewed from{" "}
+            <Link href="/reel-review" className="text-birch underline">
+              Get your Reel reviewed
+            </Link>{" "}
+            once you&apos;re logged in.
+          </p>
+        )}
         <Link
           href="/login"
           className="label mt-8 inline-block rounded-full border-2 border-chalk px-6 py-4 text-sm text-chalk hover:bg-chalk hover:text-bedrock"
