@@ -6,7 +6,6 @@
   "outlier": 131.0,
   "seconds": 66,
   "title": "The exact system I'd use to lock in from zero",
-  "hit": "A numbered, step-by-step system where every step is shown on camera, so it feels like a real routine you can steal today.",
   "lanes": [
     "visual",
     "verbal"
@@ -82,9 +81,10 @@
     "He did each step on camera, and added a real study or law for 2 of them."
   ],
   "why": [
-    "The hook promises the 'only what matters' version. People love a short list from someone who clearly does a lot.",
-    "A new shot every 2-3 seconds plus a number on screen keeps the video moving, so 66 seconds feels short.",
-    "It's a list you want to follow later, so people save it. The caption even says 'don't save this and forget'."
+    "The hook 'if I woke up tomorrow and lost X, this is the exact system I'd rebuild' worked every time he used it. All 5 of those videos did over 6x his usual views.",
+    "It's a system, not a pep talk. His step-by-step systems typically did about 9x his usual. His 35 mindset lesson videos typically did about half his usual, and none reached 5x.",
+    "He shows every step on camera instead of just saying it (the real timer, the notebook, the gym). His show-and-tell videos passed 5x 9 times out of 10.",
+    "It's numbered and has a new shot every few seconds, so people know how much is left and save it to follow later."
   ],
   "how": {
     "template": "If I woke up tomorrow and lost my [skill], this is the exact system I'd use to rebuild it.",

@@ -6,7 +6,6 @@
   "outlier": 101.6,
   "seconds": 66,
   "title": "Not proud of it, but woman enough to say it",
-  "hit": "A small, funny confession that flips what people expect from her, told like she's spilling a secret to a friend.",
   "lanes": [
     "verbal"
   ],
@@ -74,9 +73,9 @@
     "She filmed one simple shot at her desk and used her hands to act it out."
   ],
   "why": [
-    "Confessions feel honest and a bit risky, and that makes people curious enough to stay.",
-    "It flips what people expect (a girl in a cafe is 'supposed' to be doing graphic design, not coding). Surprise makes people share.",
-    "It's relatable even if you don't code. Everyone has a little thing they do to look cool in public."
+    "It's a brag dressed up as a confession. Across her videos, the funny 'brag' confessions did well and the really sad confessions flopped. People want the fun kind of secret.",
+    "She's the unexpected person in the unexpected place: a girl in a cafe opening a coding screen so boys think she 'knows ball'. Her videos about her coffee company, where a girl and coffee is what you'd expect, typically did only about her usual views.",
+    "The story is tiny and exact (one cafe, one guy, one screen switch). People can picture it and say 'I do that too' even if they don't code."
   ],
   "how": {
     "template": "Not proud of it, but [person] enough to say it: when [situation], I [small funny thing I do so people know I'm not what they expect].",

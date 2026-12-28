@@ -33,7 +33,6 @@ export type Reel = {
   outlier: number; // views / the creator's usual views
   seconds?: number;
   title: string; // short card headline
-  hit: string; // one line on why it hit (card + panel)
   lanes: LaneId[];
   niches: string[];
   structure: string;
@@ -54,7 +53,7 @@ export type Reel = {
 
 export type ReelCard = Pick<
   Reel,
-  "slug" | "creator" | "posted" | "views" | "outlier" | "title" | "hit" | "lanes" | "niches" | "structure" | "format"
+  "slug" | "creator" | "posted" | "views" | "outlier" | "title" | "lanes" | "niches" | "structure" | "format"
 > & { coverUrl: string };
 
 const ROOT = path.join(process.cwd(), "content", "reels");
@@ -93,7 +92,6 @@ export async function listReels(): Promise<ReelCard[]> {
       views: r.views,
       outlier: r.outlier,
       title: r.title,
-      hit: r.hit,
       lanes: r.lanes,
       niches: r.niches,
       structure: r.structure,

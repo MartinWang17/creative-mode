@@ -74,8 +74,7 @@ export default function ReelBreakdown({ reel }: { reel: Reel }) {
         <>
           <section className="mt-12">
             <p className="label text-xs text-birch">Step 2 · Why it worked</p>
-            <p className="font-display mt-2 text-3xl leading-tight sm:text-4xl">{reel.hit}</p>
-            <ul className="mt-6 grid gap-3">
+            <ul className="mt-4 grid gap-3">
               {reel.why.map((x, i) => (
                 <li key={i} className="border-l-4 border-birch pl-4 text-chalk/90">
                   {x}

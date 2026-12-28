@@ -6,7 +6,6 @@
   "outlier": 1730,
   "seconds": 57,
   "title": "If you lost your memory, who would you trust?",
-  "hit": "A question you can't scroll past without answering in your head, over calm mountain footage that keeps you watching while you think.",
   "lanes": [
     "verbal",
     "visual"
@@ -48,7 +47,7 @@
     {
       "t": "0:17",
       "at": 17,
-      "note": "The footage is slow and calm (hiking, lakes, sunsets). It doesn't fight the words for attention, it gives you room to think.",
+      "note": "The calm clips give you room to think, but they aren't the reason it worked. He'd used the same clips before on a video that flopped. The words did the work.",
       "said": "the actual you, your values, your heart, the way you treat people when nobody's watching."
     },
     {
@@ -76,13 +75,14 @@
   "do": [
     "He opened with one big 'what if' question about your own life.",
     "He made the question sharper with 'not who would show up, not who would claim you, but...'.",
-    "He put the voice over slow, pretty outdoor footage with one word on screen at a time.",
+    "He put the voice over calm outdoor clips with one word on screen at a time, so nothing pulls you away from the words.",
     "He ended on a simple thing to do: be someone worth describing honestly."
   ],
   "why": [
-    "A question like this is a little test. People stay because they want to know if their answer is 'right', and they comment their answer.",
-    "One word on screen at a time keeps your eyes busy, so you keep reading even though nothing is really happening in the video.",
-    "He never talks about himself. It's 100% about the person watching, which is why it got shared so much (people send it to the person they thought of)."
+    "The hook is about the people in your life, not about Jack. Across his last 362 scripts, hooks about another person hit 1M views about 1 in 4 times. Hooks about himself or 'life' hit 1M only about 1 in 12 times.",
+    "The footage is not why it worked. His Oct 16, 2025 video used almost exactly the clips, opening shot and captions of his Oct 22 video. The first got 19K views and the second got 1.96M. The only real change was the words.",
+    "The question makes you picture one real person right away. That's why it got 1.47M likes and 21K comments: people answer with a name, or send it to the person they thought of.",
+    "He narrows the question twice ('not who would show up, not who would claim you') so your first easy answer stops working and you keep thinking. Then 'here's the scary part' makes you doubt the answer you just picked."
   ],
   "how": {
     "template": "If [something drastic happened to you], who would [do the thing that shows who really matters]?",

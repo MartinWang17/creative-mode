@@ -6,7 +6,6 @@
   "outlier": 5.2,
   "seconds": 33,
   "title": "Razer, this mouse is gonna get banned",
-  "hit": "He talked straight to the brand and called their new product 'cheating', which turned a product explainer into a debate in the comments.",
   "lanes": [
     "product"
   ],
@@ -74,9 +73,10 @@
     "He gave the brand's side, then asked viewers if it seems unfair."
   ],
   "why": [
-    "Talking to a brand by name feels like drama, and people love a bit of drama, even about a mouse.",
-    "A strong opinion makes people pick a side. Both sides comment, and comments push the video further.",
-    "It's still useful: you learn what the new product does in 30 seconds."
+    "He says something wild in the first line ('this mouse is gonna get banned'). His 18 videos that open with something wild got 8 of his 10 biggest hits. His normal videos never once hit 2x his usual.",
+    "He's talking to the camera, close up, the whole time. 9 of his 10 biggest hits were selfie talking videos, and his 16 hands-on demo videos had zero hits.",
+    "Calling it 'cheating' makes people pick a side, and both sides comment. He also asks 'does this seem unfair?' at the end to start the fight.",
+    "Telling the same story again doesn't work. His later retelling of this Razer video did only about 1x. The surprise only lands the first time."
   ],
   "how": {
     "template": "[Brand], you know this [product] is gonna [get banned / ruin X / be a problem], right?",
