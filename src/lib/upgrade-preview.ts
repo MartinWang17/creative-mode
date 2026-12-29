@@ -35,6 +35,8 @@ export async function previewAnnualUpgrade(subscriptionId: string) {
   const periodEnd = Math.max(0, ...lines.filter((l) => l.amount > 0).map((l) => l.period?.end ?? 0));
   return {
     amountDue: preview.amount_due,
+    // Tax only exists on subscriptions started with Stripe Tax on (Canadian buyers); 0 for everyone else.
+    tax: Math.max(0, preview.total - (preview.total_excluding_tax ?? preview.total)),
     founding,
     card,
     credit,
