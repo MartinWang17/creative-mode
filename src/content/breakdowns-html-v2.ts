@@ -323,6 +323,7 @@ export const breakdownsHtmlV2 = `<div class="wrap topbar">
       <li><b>Annual</b> renews at the same $197 a year for as long as you stay a member.</li>
       <li><b>Upgrading</b> from monthly to annual later takes one click on your account page, and the unused part of your current period is credited. Annual is $197 until Sunday and $267 after.</li>
       <li><b>Refunds:</b> email martin@joincreativemode.com within 30 days of your first payment and you get the full amount back.</li>
+      <li><b>Prices</b> are in US dollars. If you&rsquo;re in Canada, GST/HST is added at checkout.</li>
     </ul><!--/open-->
     <div class="guar">
       <div class="seal">30<small>days</small></div>

@@ -20,7 +20,9 @@ export async function POST(request: NextRequest) {
   }
 
   const price = await getPriceId(plan as PlanId, foundingPricing());
-  const tax = process.env.STRIPE_AUTOMATIC_TAX === "true";
+  // Stripe Tax adds GST/HST on top of the price for buyers in places where we're registered (Canada).
+  // Everyone else sees no tax line. Set STRIPE_AUTOMATIC_TAX=false in Vercel to switch it off.
+  const tax = process.env.STRIPE_AUTOMATIC_TAX !== "false";
   const session = await getStripe().checkout.sessions.create({
     mode: "subscription",
     line_items: [{ price, quantity: 1 }],
@@ -28,7 +30,8 @@ export async function POST(request: NextRequest) {
     // Logged-in visitors buy on the email they log in with (stops Apple Pay swapping in another one).
     ...(viewer?.email ? { customer_email: viewer.email } : {}),
     automatic_tax: { enabled: tax },
-    billing_address_collection: tax ? "required" : "auto",
+    // "auto" lets Checkout ask only for what the tax calculation needs (country and postal code).
+    billing_address_collection: "auto",
     // Buyer Instagram tracker: optional handle so Martin can cheer on (and spot) members who pop off.
     custom_fields: [
       { key: "instagram", label: { type: "custom", custom: "Your Instagram handle (optional)" }, type: "text", optional: true },

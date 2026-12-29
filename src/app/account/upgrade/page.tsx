@@ -48,6 +48,7 @@ export default async function ConfirmUpgradePage({
               ? `-${money(preview.credit, preview.currency)} for the unused part of your current billing period`
               : "None"}
           </Row>
+          {preview.tax > 0 && <Row label="GST/HST">{money(preview.tax, preview.currency)}</Row>}
           <Row label="Charged today">
             <b className="text-birch">{money(preview.amountDue, preview.currency)}</b> to{" "}
             {preview.card ? `your ${preview.card.brand} ending ${preview.card.last4}` : "the card you joined with"}
